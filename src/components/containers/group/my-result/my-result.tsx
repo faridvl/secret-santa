@@ -3,6 +3,11 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { Gift } from 'lucide-react';
+import { ChristmasTree } from '@/components/common/christmas/christmas-tree';
+import { EmptyHint } from '@/components/common/christmas/empty-hint';
+import { GiftBox, GiftBoxTone } from '@/components/common/christmas/gift-box';
+import { Ornament } from '@/components/common/christmas/ornament';
+import { SectionHeading } from '@/components/common/christmas/section-heading';
 import { Card } from '@/components/common/card/card';
 import { Typography, TypographyVariant } from '@/components/common/typography/typography';
 import { useConfettiBurst } from '@/components/containers/group/my-result/use-confetti-burst';
@@ -32,9 +37,11 @@ export const MyResult: React.FC<MyResultProps> = ({ slug, group, me }) => {
       <>
         <GroupSummary group={group} />
         <Card>
-          <Typography variant={TypographyVariant.BODY}>
-            {t(TEXT.GROUP.ME.NOT_DRAWN, { name: me.name })}
-          </Typography>
+          <EmptyHint illustration={<ChristmasTree />}>
+            <Typography variant={TypographyVariant.BODY}>
+              {t(TEXT.GROUP.ME.NOT_DRAWN, { name: me.name })}
+            </Typography>
+          </EmptyHint>
         </Card>
         <WishlistEditor slug={slug} initialWishlist={me.wishlist} />
       </>
@@ -53,8 +60,10 @@ export const MyResult: React.FC<MyResultProps> = ({ slug, group, me }) => {
       <Typography variant={TypographyVariant.HEADLINE} className="break-words">
         {group.name}
       </Typography>
-      <section className="flex flex-col items-center gap-2 rounded-card bg-brand p-6 text-center text-white motion-safe:animate-pop-in">
-        <Gift className="h-8 w-8" aria-hidden />
+      <section className="relative flex flex-col items-center gap-2 overflow-hidden rounded-card bg-brand p-6 text-center text-white motion-safe:animate-pop-in">
+        <Ornament fillClassName="fill-gold" className="absolute left-4 top-0" />
+        <Ornament fillClassName="fill-pine-400" className="absolute right-4 top-0 h-10" />
+        <GiftBox tone={GiftBoxTone.ON_BRAND} className="h-24 w-24" />
         <Typography variant={TypographyVariant.EYEBROW} as="p" className="text-white">
           {t(TEXT.GROUP.ME.RESULT_EYEBROW)}
         </Typography>
@@ -63,17 +72,19 @@ export const MyResult: React.FC<MyResultProps> = ({ slug, group, me }) => {
       </section>
 
       <Card className="flex flex-col gap-2">
-        <Typography variant={TypographyVariant.SUBTITLE} as="h2">
+        <SectionHeading icon={<Gift className="h-5 w-5 shrink-0" aria-hidden />}>
           {t(TEXT.GROUP.ME.RECEIVER_WISHLIST_TITLE, { name: receiver.name })}
-        </Typography>
+        </SectionHeading>
         {receiver.wishlist ? (
           <Typography variant={TypographyVariant.BODY} className="whitespace-pre-wrap break-words">
             {receiver.wishlist}
           </Typography>
         ) : (
-          <Typography variant={TypographyVariant.HELPER}>
-            {t(TEXT.GROUP.ME.RECEIVER_WISHLIST_EMPTY, { name: receiver.name })}
-          </Typography>
+          <EmptyHint illustration={<GiftBox className="h-12 w-12" />}>
+            <Typography variant={TypographyVariant.HELPER}>
+              {t(TEXT.GROUP.ME.RECEIVER_WISHLIST_EMPTY, { name: receiver.name })}
+            </Typography>
+          </EmptyHint>
         )}
       </Card>
 

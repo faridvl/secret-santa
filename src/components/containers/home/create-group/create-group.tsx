@@ -3,10 +3,11 @@
 import React from 'react';
 import { FormProvider } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
-import { Gift } from 'lucide-react';
+import { Gift, TreePine } from 'lucide-react';
 import { Button } from '@/components/common/button/button';
 import { ButtonLink } from '@/components/common/button/button-link';
 import { ButtonVariant } from '@/components/common/button/button';
+import { ChristmasTree } from '@/components/common/christmas/christmas-tree';
 import { CopyField } from '@/components/common/copy-field/copy-field';
 import { FormField } from '@/components/common/input/form-field';
 import { PageShell } from '@/components/common/page-shell/page-shell';
@@ -24,13 +25,16 @@ export const CreateGroup: React.FC = () => {
 
   return (
     <PageShell heading={t(TEXT.GENERAL.APP_NAME)} icon={<Gift className="h-5 w-5" aria-hidden />}>
-      <div className="flex flex-col gap-1">
-        <Typography variant={TypographyVariant.HEADER} as="h1">
-          {t(TEXT.HOME.TITLE)}
-        </Typography>
-        <Typography variant={TypographyVariant.BODY} className="text-ink-600">
-          {t(TEXT.HOME.SUBTITLE)}
-        </Typography>
+      <div className="flex items-center gap-3">
+        <div className="flex min-w-0 flex-1 flex-col gap-1">
+          <Typography variant={TypographyVariant.HEADER} as="h1">
+            {t(TEXT.HOME.TITLE)}
+          </Typography>
+          <Typography variant={TypographyVariant.BODY} className="text-ink-600">
+            {t(TEXT.HOME.SUBTITLE)}
+          </Typography>
+        </div>
+        <ChristmasTree />
       </div>
 
       {!createdGroup && (
@@ -57,7 +61,11 @@ export const CreateGroup: React.FC = () => {
               label={t(TEXT.HOME.FORM.DATE_LABEL)}
               optional
             />
-            <Button type="submit" isLoading={isLoading}>
+            <Button
+              type="submit"
+              isLoading={isLoading}
+              icon={<TreePine className="h-5 w-5" aria-hidden />}
+            >
               {t(TEXT.HOME.FORM.SUBMIT)}
             </Button>
           </form>

@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { Settings } from 'lucide-react';
+import { Bell } from 'lucide-react';
 import { PageShell } from '@/components/common/page-shell/page-shell';
 import { PageState, PageStateKind } from '@/components/common/page-state/page-state';
 import { useAdminGroup } from '@/components/containers/admin/admin-group/use-admin-group';
@@ -72,7 +72,7 @@ export const AdminGroup: React.FC<AdminGroupProps> = ({ token }) => {
   };
 
   return (
-    <PageShell heading={t(TEXT.ADMIN.TITLE)} icon={<Settings className="h-5 w-5" aria-hidden />}>
+    <PageShell heading={t(TEXT.ADMIN.TITLE)} icon={<Bell className="h-5 w-5" aria-hidden />}>
       {renderContent()}
     </PageShell>
   );

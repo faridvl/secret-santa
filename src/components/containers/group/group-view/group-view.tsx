@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { Gift } from 'lucide-react';
+import { Gift, TreePine } from 'lucide-react';
 import { PageShell } from '@/components/common/page-shell/page-shell';
 import { PageState, PageStateKind } from '@/components/common/page-state/page-state';
 import { ClaimName } from '@/components/containers/group/claim-name/claim-name';
@@ -47,7 +47,16 @@ export const GroupView: React.FC<GroupViewProps> = ({ slug }) => {
   };
 
   return (
-    <PageShell heading={heading} icon={<Gift className="h-5 w-5" aria-hidden />}>
+    <PageShell
+      heading={heading}
+      icon={
+        hasResult ? (
+          <Gift className="h-5 w-5" aria-hidden />
+        ) : (
+          <TreePine className="h-5 w-5" aria-hidden />
+        )
+      }
+    >
       {renderContent()}
     </PageShell>
   );

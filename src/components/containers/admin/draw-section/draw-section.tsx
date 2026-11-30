@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { CheckCircle2, Shuffle } from 'lucide-react';
+import { Gift, Sparkles } from 'lucide-react';
 import { Button, ButtonVariant } from '@/components/common/button/button';
 import { Card } from '@/components/common/card/card';
 import { ConfirmDialog } from '@/components/common/confirm-dialog/confirm-dialog';
@@ -47,7 +47,7 @@ export const DrawSection: React.FC<DrawSectionProps> = ({
     return (
       <Card className="flex flex-col gap-3">
         <div className="flex items-center gap-2 text-pine-700">
-          <CheckCircle2 className="h-5 w-5" aria-hidden />
+          <Sparkles className="h-5 w-5" aria-hidden />
           <Typography variant={TypographyVariant.SUBTITLE} as="h2" className="text-pine-700">
             {t(TEXT.ADMIN.DRAW.DONE_TITLE)}
           </Typography>
@@ -80,7 +80,7 @@ export const DrawSection: React.FC<DrawSectionProps> = ({
         onClick={draw}
         disabled={!canDraw || hasPendingParticipants}
         isLoading={isDrawing}
-        icon={<Shuffle className="h-5 w-5" aria-hidden />}
+        icon={<Gift className="h-5 w-5" aria-hidden />}
       >
         {t(TEXT.ADMIN.DRAW.BUTTON)}
       </Button>

@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import { Mountains_of_Christmas, Quicksand } from 'next/font/google';
+import { Snowfall } from '@/components/common/christmas/snowfall';
 import { AppProviders } from '@/components/providers/app-providers';
 import { DEFAULT_LANGUAGE } from '@/shared/i18n/i18n-config';
 import { buildOpenGraph } from '@/shared/og/build-open-graph';
@@ -39,6 +40,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
     <html lang={DEFAULT_LANGUAGE} className={`${appFont.variable} ${displayFont.variable}`}>
       <body>
+        <Snowfall />
         <AppProviders>{children}</AppProviders>
       </body>
     </html>

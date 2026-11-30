@@ -2,7 +2,10 @@
 
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { Plus, X } from 'lucide-react';
+import { Plus, TreePine, X } from 'lucide-react';
+import { ChristmasTree } from '@/components/common/christmas/christmas-tree';
+import { EmptyHint } from '@/components/common/christmas/empty-hint';
+import { SectionHeading } from '@/components/common/christmas/section-heading';
 import { Badge, BadgeTone } from '@/components/common/badge/badge';
 import { Button, ButtonVariant } from '@/components/common/button/button';
 import { Card } from '@/components/common/card/card';
@@ -64,14 +67,16 @@ export const ParticipantsSection: React.FC<ParticipantsSectionProps> = ({
 
   return (
     <Card className="flex flex-col gap-3">
-      <Typography variant={TypographyVariant.SUBTITLE} as="h2">
+      <SectionHeading icon={<TreePine className="h-5 w-5 shrink-0" aria-hidden />}>
         {t(TEXT.ADMIN.PARTICIPANTS.TITLE)}
-      </Typography>
+      </SectionHeading>
 
       {participants.length === 0 && pendingParticipants.length === 0 ? (
-        <Typography variant={TypographyVariant.HELPER}>
-          {t(TEXT.ADMIN.PARTICIPANTS.EMPTY)}
-        </Typography>
+        <EmptyHint illustration={<ChristmasTree className="h-14 w-12" />}>
+          <Typography variant={TypographyVariant.HELPER}>
+            {t(TEXT.ADMIN.PARTICIPANTS.EMPTY)}
+          </Typography>
+        </EmptyHint>
       ) : (
         <ul className="flex flex-col divide-y divide-ink-100">
           {participants.map((participant) => (

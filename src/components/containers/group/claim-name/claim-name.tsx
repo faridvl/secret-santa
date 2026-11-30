@@ -2,6 +2,8 @@
 
 import React from 'react';
 import { useTranslation } from 'react-i18next';
+import { EmptyHint } from '@/components/common/christmas/empty-hint';
+import { Snowman } from '@/components/common/christmas/snowman';
 import { ConfirmDialog } from '@/components/common/confirm-dialog/confirm-dialog';
 import { inputBaseClasses } from '@/components/common/input/form-field';
 import { Typography, TypographyVariant } from '@/components/common/typography/typography';
@@ -33,7 +35,7 @@ export const ClaimName: React.FC<ClaimNameProps> = ({ slug, freeParticipants }) 
   return (
     <section className="flex flex-col gap-3">
       {freeParticipants.length === 0 ? (
-        <>
+        <EmptyHint illustration={<Snowman />}>
           <Typography variant={TypographyVariant.HEADER} as="h2">
             {t(TEXT.GROUP.CLAIM.TITLE)}
           </Typography>
@@ -41,7 +43,7 @@ export const ClaimName: React.FC<ClaimNameProps> = ({ slug, freeParticipants }) 
           <Typography variant={TypographyVariant.BODY}>
             {t(TEXT.GROUP.CLAIM.NONE_FREE_HINT)}
           </Typography>
-        </>
+        </EmptyHint>
       ) : (
         <div className="flex flex-col gap-1.5">
           <label htmlFor={SELECT_ID}>

@@ -3,6 +3,7 @@
 import React from 'react';
 import { FormProvider } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
+import { Star } from 'lucide-react';
 import { Button, ButtonVariant } from '@/components/common/button/button';
 import { Card } from '@/components/common/card/card';
 import { FormField, FormFieldElement } from '@/components/common/input/form-field';
@@ -42,6 +43,7 @@ export const WishlistEditor: React.FC<WishlistEditorProps> = ({ slug, initialWis
               variant={ButtonVariant.SECONDARY}
               isLoading={isLoading}
               disabled={!isDirty}
+              icon={<Star className="h-5 w-5" aria-hidden />}
             >
               {t(TEXT.GENERAL.BUTTONS.SAVE)}
             </Button>

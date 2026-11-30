@@ -2,6 +2,8 @@
 
 import React from 'react';
 import { useTranslation } from 'react-i18next';
+import { CandyCane } from 'lucide-react';
+import { SectionHeading } from '@/components/common/christmas/section-heading';
 import { Button, ButtonVariant } from '@/components/common/button/button';
 import { ButtonLink } from '@/components/common/button/button-link';
 import { Card } from '@/components/common/card/card';
@@ -19,9 +21,9 @@ export const MyGroups: React.FC = () => {
   return (
     <Card className="flex flex-col gap-3">
       <div className="flex flex-col gap-1">
-        <Typography variant={TypographyVariant.SUBTITLE} as="h2">
+        <SectionHeading icon={<CandyCane className="h-5 w-5 shrink-0" aria-hidden />}>
           {t(TEXT.HOME.MY_GROUPS.TITLE)}
-        </Typography>
+        </SectionHeading>
         <Typography variant={TypographyVariant.HELPER}>{t(TEXT.HOME.MY_GROUPS.HELP)}</Typography>
       </div>
       <ul className="flex flex-col gap-3">

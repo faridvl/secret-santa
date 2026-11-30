@@ -3,7 +3,10 @@
 import React from 'react';
 import { FormProvider } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
-import { ArrowLeftRight, X } from 'lucide-react';
+import { ArrowLeftRight, Snowflake, X } from 'lucide-react';
+import { EmptyHint } from '@/components/common/christmas/empty-hint';
+import { SectionHeading } from '@/components/common/christmas/section-heading';
+import { Snowman } from '@/components/common/christmas/snowman';
 import { Button, ButtonVariant } from '@/components/common/button/button';
 import { Card } from '@/components/common/card/card';
 import { FormField, FormFieldElement } from '@/components/common/input/form-field';
@@ -45,16 +48,20 @@ export const ExclusionsSection: React.FC<ExclusionsSectionProps> = ({ token, gro
   return (
     <Card className="flex flex-col gap-3">
       <div>
-        <Typography variant={TypographyVariant.SUBTITLE} as="h2">
+        <SectionHeading icon={<Snowflake className="h-5 w-5 shrink-0" aria-hidden />}>
           {t(TEXT.ADMIN.EXCLUSIONS.TITLE)}
-        </Typography>
+        </SectionHeading>
         <Typography variant={TypographyVariant.HELPER}>
           {t(TEXT.ADMIN.EXCLUSIONS.HELPER)}
         </Typography>
       </div>
 
       {pairs.length === 0 ? (
-        <Typography variant={TypographyVariant.HELPER}>{t(TEXT.ADMIN.EXCLUSIONS.EMPTY)}</Typography>
+        <EmptyHint illustration={<Snowman className="h-14 w-12" />}>
+          <Typography variant={TypographyVariant.HELPER}>
+            {t(TEXT.ADMIN.EXCLUSIONS.EMPTY)}
+          </Typography>
+        </EmptyHint>
       ) : (
         <ul className="flex flex-col divide-y divide-ink-100">
           {pairs.map((pair) => (

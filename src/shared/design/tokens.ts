@@ -4,7 +4,8 @@
  *
  * `brand` (rojo navideño) es el único acento de acción: botones primarios, foco, activo.
  * `pine` (verde) es apoyo: confirmaciones y detalles del regalo. `cream` es el fondo y las
- * tarjetas; `ink` es el texto y los bordes, en grises cálidos.
+ * tarjetas; `ink` es el texto y los bordes, en grises cálidos. `gold` (dorado) y `frost`
+ * (escarcha) son solo decoración navideña: estrellas, lazos, luces y copos; nunca texto.
  */
 
 export enum SurfaceToken {
