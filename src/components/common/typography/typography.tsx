@@ -27,12 +27,12 @@ export enum TypographyVariant {
 type TypographyTag = keyof React.JSX.IntrinsicElements;
 
 const VARIANT_STYLES: Record<TypographyVariant, string> = {
-  [TypographyVariant.DISPLAY]: 'text-4xl leading-[1.05] xs:text-5xl md:text-7xl text-ink-900',
-  [TypographyVariant.TITLE]: 'text-3xl leading-tight md:text-5xl text-ink-900',
+  [TypographyVariant.DISPLAY]: 'font-display font-bold text-5xl leading-[1.05] xs:text-6xl md:text-7xl text-ink-900',
+  [TypographyVariant.TITLE]: 'font-display font-bold text-4xl leading-tight md:text-5xl text-ink-900',
   [TypographyVariant.EYEBROW]:
     'font-semibold text-xs md:text-sm uppercase tracking-[0.25em] text-ink-500',
-  [TypographyVariant.HEADER]: 'font-bold text-xl md:text-2xl text-ink-900',
-  [TypographyVariant.HEADLINE]: 'font-medium text-xl text-ink-900',
+  [TypographyVariant.HEADER]: 'font-display font-bold text-3xl leading-tight md:text-4xl text-ink-900',
+  [TypographyVariant.HEADLINE]: 'font-display font-bold text-3xl leading-tight text-ink-900',
   [TypographyVariant.SUBTITLE]: 'font-semibold text-base md:text-lg text-ink-900',
   [TypographyVariant.ACCENT]: 'font-semibold text-sm md:text-base text-ink-800',
   [TypographyVariant.BODY]: 'font-normal text-sm md:text-base text-ink-700',

@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Inter } from 'next/font/google';
+import { Mountains_of_Christmas, Quicksand } from 'next/font/google';
 import { AppProviders } from '@/components/providers/app-providers';
 import { DEFAULT_LANGUAGE } from '@/shared/i18n/i18n-config';
 import { buildOpenGraph } from '@/shared/og/build-open-graph';
@@ -7,9 +7,15 @@ import { getT } from '@/shared/i18n/server';
 import { TEXT } from '@/static/texts/i18n';
 import './globals.css';
 
-const appFont = Inter({
+const appFont = Quicksand({
   variable: '--font-app',
   subsets: ['latin'],
+});
+
+const displayFont = Mountains_of_Christmas({
+  variable: '--font-display-app',
+  subsets: ['latin'],
+  weight: '700',
 });
 
 export function generateMetadata(): Metadata {
@@ -31,7 +37,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
-    <html lang={DEFAULT_LANGUAGE} className={appFont.variable}>
+    <html lang={DEFAULT_LANGUAGE} className={`${appFont.variable} ${displayFont.variable}`}>
       <body>
         <AppProviders>{children}</AppProviders>
       </body>

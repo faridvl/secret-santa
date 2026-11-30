@@ -63,6 +63,8 @@
   --color-whatsapp: #25d366;
 
   --font-sans: var(--font-app), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  /* Solo títulos: es decorativa y a tamaño de texto corrido se lee mal. */
+  --font-display: var(--font-display-app), ui-serif, Georgia, serif;
 
   --radius-card: 1rem;
 
