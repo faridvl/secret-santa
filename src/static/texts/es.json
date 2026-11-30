@@ -83,6 +83,14 @@
       "another": "Crear otro grupo"
     }
   },
+  "og": {
+    "tagline": "Organiza tu intercambio con un solo link",
+    "invitedTo": "Te invitaron a",
+    "groupTitle": "{{name}} · Amigo secreto",
+    "groupDescription": "Elige tu nombre y descubre a quién le regalas.",
+    "budget": "Presupuesto {{amount}} colones",
+    "date": "Intercambio {{date}}"
+  },
   "share": {
     "linkLabel": "Link para compartir",
     "copyAria": "Copiar link",

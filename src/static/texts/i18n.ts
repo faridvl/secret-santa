@@ -157,6 +157,14 @@ export const TEXT = {
       PENDING_WAIT: 'admin.draw.pendingWait',
     },
   },
+  OG: {
+    TAGLINE: 'og.tagline',
+    INVITED_TO: 'og.invitedTo',
+    GROUP_TITLE: 'og.groupTitle',
+    GROUP_DESCRIPTION: 'og.groupDescription',
+    BUDGET: 'og.budget',
+    DATE: 'og.date',
+  },
   GROUP: {
     NOT_FOUND: {
       TITLE: 'group.notFound.title',

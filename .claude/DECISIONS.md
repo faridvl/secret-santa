@@ -138,3 +138,10 @@ exclusión sin orden (`group_id, least(a, b), greatest(a, b)`, generado por driz
 `withErrorHandling` registra solo `name`, `code` y `message`; de un error de base, un mensaje fijo y el
 código de Postgres. Nunca la consulta ni sus parámetros (revelarían quién le regala a quién). Una cookie
 `ss_{slug}` mal codificada se trata como ausente.
+
+
+## Vista previa al compartir y colores de las imágenes (2026-11-30)
+
+`/` y `/g/{slug}` traen Open Graph y Twitter card con imagen generada (`opengraph-image.tsx`; `twitter-image.tsx` la reexporta). La del grupo muestra su nombre, presupuesto y fecha, y cae a la genérica si el slug no existe o la base falla. `metadataBase` no se fija: Next lo deduce en Vercel de `VERCEL_PROJECT_PRODUCTION_URL`.
+
+Excepción a "ningún hex": `ImageResponse` usa Satori, que no lee CSS ni Tailwind, así que `src/shared/design/og-palette.ts` copia los valores de `globals.css` como constantes nombradas. Solo las imágenes OG las usan; si cambia un tono en `globals.css`, se cambia también ahí.
