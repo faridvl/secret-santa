@@ -1,0 +1,20 @@
+export const API_ENDPOINTS = {
+  groups: {
+    create: '/groups',
+    detail: (slug: string) => `/groups/${slug}`,
+    claim: (slug: string) => `/groups/${slug}/claim`,
+    myWishlist: (slug: string) => `/groups/${slug}/me/wishlist`,
+  },
+  admin: {
+    detail: (token: string) => `/admin/${token}`,
+    participants: (token: string) => `/admin/${token}/participants`,
+    participant: (token: string, participantId: string) =>
+      `/admin/${token}/participants/${participantId}`,
+    releaseParticipant: (token: string, participantId: string) =>
+      `/admin/${token}/participants/${participantId}/release`,
+    exclusions: (token: string) => `/admin/${token}/exclusions`,
+    exclusion: (token: string, exclusionId: string) => `/admin/${token}/exclusions/${exclusionId}`,
+    draw: (token: string) => `/admin/${token}/draw`,
+    undoDraw: (token: string) => `/admin/${token}/undo-draw`,
+  },
+} as const;

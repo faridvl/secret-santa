@@ -11,6 +11,15 @@ export enum ErrorCode {
   DRAW_MIN_PARTICIPANTS = 'DRAW_MIN_PARTICIPANTS',
   /** Las exclusiones no dejan ninguna asignación válida. */
   DRAW_IMPOSSIBLE = 'DRAW_IMPOSSIBLE',
+  /** Otra persona ya reclamó ese nombre. */
+  NAME_ALREADY_CLAIMED = 'NAME_ALREADY_CLAIMED',
+  /** Este dispositivo ya tiene un nombre reclamado en el grupo. */
+  DEVICE_ALREADY_CLAIMED = 'DEVICE_ALREADY_CLAIMED',
+  /** El grupo ya se sorteó: participantes y exclusiones no se tocan. */
+  GROUP_ALREADY_DRAWN = 'GROUP_ALREADY_DRAWN',
+  GROUP_NOT_DRAWN = 'GROUP_NOT_DRAWN',
+  DUPLICATE_NAME = 'DUPLICATE_NAME',
+  DUPLICATE_EXCLUSION = 'DUPLICATE_EXCLUSION',
 }
 
 export const ERROR_HTTP_STATUS: Record<ErrorCode, HttpStatus> = {
@@ -21,6 +30,12 @@ export const ERROR_HTTP_STATUS: Record<ErrorCode, HttpStatus> = {
   [ErrorCode.INTERNAL]: HttpStatus.INTERNAL_SERVER_ERROR,
   [ErrorCode.DRAW_MIN_PARTICIPANTS]: HttpStatus.UNPROCESSABLE,
   [ErrorCode.DRAW_IMPOSSIBLE]: HttpStatus.UNPROCESSABLE,
+  [ErrorCode.NAME_ALREADY_CLAIMED]: HttpStatus.CONFLICT,
+  [ErrorCode.DEVICE_ALREADY_CLAIMED]: HttpStatus.CONFLICT,
+  [ErrorCode.GROUP_ALREADY_DRAWN]: HttpStatus.CONFLICT,
+  [ErrorCode.GROUP_NOT_DRAWN]: HttpStatus.CONFLICT,
+  [ErrorCode.DUPLICATE_NAME]: HttpStatus.CONFLICT,
+  [ErrorCode.DUPLICATE_EXCLUSION]: HttpStatus.CONFLICT,
 };
 
 /** Error de negocio lanzado por services y repositories; el mensaje ya es texto visible. */

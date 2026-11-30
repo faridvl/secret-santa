@@ -1,0 +1,162 @@
+import { and, asc, eq, isNull } from 'drizzle-orm';
+import type { Database } from '@/db/client';
+import { participants } from '@/db/schema';
+
+export type AdminParticipantRow = { id: string; name: string; claimed: boolean };
+export type MyParticipantRow = {
+  id: string;
+  name: string;
+  wishlist: string;
+  receiverId: string | null;
+};
+
+export async function listParticipantsForAdmin(
+  db: Database,
+  groupId: string,
+): Promise<AdminParticipantRow[]> {
+  const rows = await db
+    .select({
+      id: participants.id,
+      name: participants.name,
+      claimTokenHash: participants.claimTokenHash,
+    })
+    .from(participants)
+    .where(eq(participants.groupId, groupId))
+    .orderBy(asc(participants.createdAt), asc(participants.name));
+  return rows.map(({ claimTokenHash, ...row }) => ({ ...row, claimed: claimTokenHash !== null }));
+}
+
+export function listFreeParticipants(db: Database, groupId: string) {
+  return db
+    .select({ id: participants.id, name: participants.name })
+    .from(participants)
+    .where(and(eq(participants.groupId, groupId), isNull(participants.claimTokenHash)))
+    .orderBy(asc(participants.name));
+}
+
+export function listParticipantIds(db: Database, groupId: string) {
+  return db
+    .select({ id: participants.id })
+    .from(participants)
+    .where(eq(participants.groupId, groupId));
+}
+
+/** La persona dueña de una cookie de reclamo, dentro de ese grupo. */
+export async function findParticipantByClaimHash(
+  db: Database,
+  groupId: string,
+  claimTokenHash: string,
+): Promise<MyParticipantRow | undefined> {
+  const [row] = await db
+    .select({
+      id: participants.id,
+      name: participants.name,
+      wishlist: participants.wishlist,
+      receiverId: participants.receiverId,
+    })
+    .from(participants)
+    .where(and(eq(participants.groupId, groupId), eq(participants.claimTokenHash, claimTokenHash)));
+  return row;
+}
+
+export async function findParticipantInGroup(
+  db: Database,
+  groupId: string,
+  participantId: string,
+): Promise<{ id: string; name: string; wishlist: string } | undefined> {
+  const [row] = await db
+    .select({ id: participants.id, name: participants.name, wishlist: participants.wishlist })
+    .from(participants)
+    .where(and(eq(participants.id, participantId), eq(participants.groupId, groupId)));
+  return row;
+}
+
+/** Sin fila si el nombre ya existía en el grupo (índice único sobre `name_key`). */
+export async function insertParticipant(
+  db: Database,
+  values: { groupId: string; name: string; nameKey: string },
+): Promise<{ id: string; name: string } | undefined> {
+  const [row] = await db
+    .insert(participants)
+    .values(values)
+    .onConflictDoNothing()
+    .returning({ id: participants.id, name: participants.name });
+  return row;
+}
+
+export async function deleteParticipant(
+  db: Database,
+  groupId: string,
+  participantId: string,
+): Promise<boolean> {
+  const rows = await db
+    .delete(participants)
+    .where(and(eq(participants.id, participantId), eq(participants.groupId, groupId)))
+    .returning({ id: participants.id });
+  return rows.length > 0;
+}
+
+/** El `WHERE claim_token_hash IS NULL` hace de candado: de dos reclamos simultáneos gana uno. */
+export async function claimParticipant(
+  db: Database,
+  groupId: string,
+  participantId: string,
+  claimTokenHash: string,
+): Promise<boolean> {
+  const rows = await db
+    .update(participants)
+    .set({ claimTokenHash, claimedAt: new Date() })
+    .where(
+      and(
+        eq(participants.id, participantId),
+        eq(participants.groupId, groupId),
+        isNull(participants.claimTokenHash),
+      ),
+    )
+    .returning({ id: participants.id });
+  return rows.length > 0;
+}
+
+/** Libera el nombre y conserva la lista de deseos. */
+export async function releaseParticipant(
+  db: Database,
+  groupId: string,
+  participantId: string,
+): Promise<boolean> {
+  const rows = await db
+    .update(participants)
+    .set({ claimTokenHash: null, claimedAt: null })
+    .where(and(eq(participants.id, participantId), eq(participants.groupId, groupId)))
+    .returning({ id: participants.id });
+  return rows.length > 0;
+}
+
+export async function updateWishlistByClaimHash(
+  db: Database,
+  groupId: string,
+  claimTokenHash: string,
+  wishlist: string,
+): Promise<boolean> {
+  const rows = await db
+    .update(participants)
+    .set({ wishlist })
+    .where(and(eq(participants.groupId, groupId), eq(participants.claimTokenHash, claimTokenHash)))
+    .returning({ id: participants.id });
+  return rows.length > 0;
+}
+
+export function setReceiverQuery(
+  db: Database,
+  groupId: string,
+  giverId: string,
+  receiverId: string | null,
+) {
+  return db
+    .update(participants)
+    .set({ receiverId })
+    .where(and(eq(participants.id, giverId), eq(participants.groupId, groupId)));
+}
+
+export function clearReceiversQuery(db: Database, groupId: string) {
+  return db.update(participants).set({ receiverId: null }).where(eq(participants.groupId, groupId));
+}

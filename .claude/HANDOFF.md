@@ -14,12 +14,12 @@ lista de deseos. Diseño completo en `.claude/DESIGN.md`.
 
 ## En qué estamos
 
-Fase 1 (base) hecha: estructura, tokens, i18n, providers, esquema Drizzle con su migración,
-`drawAssignments` con pruebas, docs. `/` es un placeholder.
+Fase 1 (base) y fase 2 (API) hechas: route handlers, services, repositories, queries y mutations
+de TanStack Query (contrato en `.claude/ENDPOINTS.md`). Services probados con vitest contra PGlite
+(sin HTTP real ni Neon). `/` sigue siendo un placeholder.
 
 ## Qué sigue
 
-- Fase 2: API (route handlers, services, repositories, tokens, cookie de reclamo).
 - Fase 3: pantallas (portada, admin, participante).
 - Fase 4: deploy en Vercel con Neon real (el usuario crea las cuentas).
 

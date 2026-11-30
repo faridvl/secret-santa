@@ -1,0 +1,87 @@
+import { z } from 'zod';
+import { AppError, ErrorCode } from '@/shared/errors/app-error';
+import { getT } from '@/shared/i18n/server';
+import { TEXT } from '@/static/texts/i18n';
+
+export const GROUP_NAME_MAX_LENGTH = 80;
+export const PARTICIPANT_NAME_MAX_LENGTH = 60;
+export const WISHLIST_MAX_LENGTH = 500;
+const BUDGET_MAX_AMOUNT = 100_000_000;
+
+function requiredText(maxLength: number) {
+  const t = getT();
+  return z
+    .string(t(TEXT.GENERAL.VALIDATION.REQUIRED))
+    .trim()
+    .min(1, t(TEXT.GENERAL.VALIDATION.REQUIRED))
+    .max(maxLength, t(TEXT.GENERAL.VALIDATION.MAX_LENGTH, { max: maxLength }));
+}
+
+function optionalBudget() {
+  const t = getT();
+  return z
+    .number(t(TEXT.GROUPS.VALIDATION.BUDGET_INVALID))
+    .int(t(TEXT.GROUPS.VALIDATION.BUDGET_INVALID))
+    .positive(t(TEXT.GROUPS.VALIDATION.BUDGET_INVALID))
+    .max(BUDGET_MAX_AMOUNT, t(TEXT.GROUPS.VALIDATION.BUDGET_INVALID))
+    .nullish();
+}
+
+function optionalDate() {
+  return z.iso.date(getT()(TEXT.GROUPS.VALIDATION.DATE_INVALID)).nullish();
+}
+
+export function buildCreateGroupSchema() {
+  return z.object({
+    name: requiredText(GROUP_NAME_MAX_LENGTH),
+    budgetAmount: optionalBudget(),
+    exchangeDate: optionalDate(),
+  });
+}
+
+export function buildUpdateGroupSchema() {
+  return z.object({
+    name: requiredText(GROUP_NAME_MAX_LENGTH).optional(),
+    budgetAmount: optionalBudget(),
+    exchangeDate: optionalDate(),
+  });
+}
+
+export function buildParticipantSchema() {
+  return z.object({ name: requiredText(PARTICIPANT_NAME_MAX_LENGTH) });
+}
+
+export function buildWishlistSchema() {
+  const t = getT();
+  return z.object({
+    wishlist: z
+      .string(t(TEXT.GENERAL.VALIDATION.INVALID))
+      .trim()
+      .max(
+        WISHLIST_MAX_LENGTH,
+        t(TEXT.GENERAL.VALIDATION.MAX_LENGTH, { max: WISHLIST_MAX_LENGTH }),
+      ),
+  });
+}
+
+/** Un id inválido es "no existe" (404), no un 500 por un uuid mal formado en la consulta. */
+export function parseUuidOrNotFound(value: string, notFoundMessage: string): string {
+  const parsed = z.uuid().safeParse(value);
+  if (!parsed.success) throw new AppError(ErrorCode.NOT_FOUND, notFoundMessage);
+  return parsed.data;
+}
+
+export function buildUuidField() {
+  return z.uuid(getT()(TEXT.GENERAL.VALIDATION.INVALID));
+}
+
+export function buildClaimSchema() {
+  return z.object({ participantId: buildUuidField() });
+}
+
+export function buildExclusionSchema() {
+  return z.object({
+    participantAId: buildUuidField(),
+    participantBId: buildUuidField(),
+  });
+}

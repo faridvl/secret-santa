@@ -1,0 +1,29 @@
+# ENDPOINTS.md
+
+Respuesta exitosa: `{ "data": ... }` (204 sin cuerpo). Error: `{ "message", "code" }`; el estado sale de
+`ERROR_HTTP_STATUS`. Base: `/api`.
+
+## Participante
+
+| Método y ruta | Cuerpo | Respuesta |
+|---|---|---|
+| `POST /groups` | `{ name, budgetAmount?, exchangeDate? }` | 201 `{ slug, adminToken }` (el token solo se muestra aquí; en la base va su SHA-256) |
+| `GET /groups/{slug}` | | Datos públicos y nombres libres. Con cookie `ss_{slug}` válida agrega `me` y, si hay sorteo, `receiver` (nombre y lista de deseos). Nunca hashes ni asignaciones ajenas |
+| `POST /groups/{slug}/claim` | `{ participantId }` | Reclama el nombre y pone la cookie (httpOnly, SameSite=Lax, Secure en producción, 1 año). 409 `NAME_ALREADY_CLAIMED` si ya lo tomaron; 409 `DEVICE_ALREADY_CLAIMED` si el dispositivo ya tiene un reclamo válido en ese grupo |
+| `PUT /groups/{slug}/me/wishlist` | `{ wishlist }` (máx. 500) | Solo con cookie válida; sin ella 401 `UNAUTHORIZED` |
+
+## Admin (`{token}` en la ruta, comparado por hash; token inválido: 404 `GROUP_NOT_FOUND`)
+
+| Método y ruta | Cuerpo | Notas |
+|---|---|---|
+| `GET /admin/{token}` | | Grupo, participantes (con `claimed`) y exclusiones. Sin quién le regala a quién |
+| `PATCH /admin/{token}` | `{ name?, budgetAmount?, exchangeDate? }` | Permitido aun sorteado |
+| `POST /admin/{token}/participants` | `{ name }` | 201. 409 `DUPLICATE_NAME`; 409 `GROUP_ALREADY_DRAWN` |
+| `DELETE /admin/{token}/participants/{id}` | | 204. 409 `GROUP_ALREADY_DRAWN` |
+| `POST /admin/{token}/participants/{id}/release` | | 204. Borra hash y `claimed_at`; conserva la lista de deseos |
+| `POST /admin/{token}/exclusions` | `{ participantAId, participantBId }` | 201. 400 si A=B; 404 si alguno es de otro grupo; 409 `DUPLICATE_EXCLUSION` (cualquier orden); 409 `GROUP_ALREADY_DRAWN` |
+| `DELETE /admin/{token}/exclusions/{id}` | | 204. 409 `GROUP_ALREADY_DRAWN` |
+| `POST /admin/{token}/draw` | | 409 `GROUP_ALREADY_DRAWN`; 422 `DRAW_MIN_PARTICIPANTS`; 422 `DRAW_IMPOSSIBLE` |
+| `POST /admin/{token}/undo-draw` | | 409 `GROUP_NOT_DRAWN` si no había sorteo |
+
+Todo id de la ruta se busca junto con el `group_id` resuelto: un id de otro grupo o mal formado es 404.

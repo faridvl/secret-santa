@@ -40,6 +40,7 @@ Antes de cada commit: `lint`, `typecheck` y `test` limpios. `build` solo al cerr
 | `.claude/DECISIONS.md` | El porqué de una decisión (una entrada fechada cada una) |
 | `.claude/STATUS.md` | Fases, qué quedó hecho y qué falta |
 | `.claude/DESIGN.md` | Diseño completo: pantallas, modelo de datos, casos del sorteo |
+| `.claude/ENDPOINTS.md` | Contrato del API: rutas, cuerpos, errores y reglas de acceso |
 
 ## Proyecto de referencia
 

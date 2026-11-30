@@ -30,6 +30,25 @@
       "impossible": "Con esas exclusiones no se puede hacer el sorteo. Quita alguna e inténtalo de nuevo."
     }
   },
+  "groups": {
+    "errors": {
+      "groupNotFound": "No encontramos ese grupo.",
+      "participantNotFound": "No encontramos a esa persona en el grupo.",
+      "exclusionNotFound": "No encontramos esa exclusión.",
+      "nameAlreadyClaimed": "Alguien más ya eligió ese nombre. Elige otro de la lista.",
+      "deviceAlreadyClaimed": "Este dispositivo ya eligió un nombre en este grupo.",
+      "claimRequired": "Primero elige tu nombre en el grupo.",
+      "groupAlreadyDrawn": "El sorteo ya se hizo. Deshazlo si necesitas cambiar algo.",
+      "groupNotDrawn": "El sorteo todavía no se ha hecho.",
+      "duplicateName": "Ya hay alguien con ese nombre en el grupo.",
+      "duplicateExclusion": "Esa exclusión ya existe.",
+      "sameParticipant": "Elige a dos personas distintas."
+    },
+    "validation": {
+      "budgetInvalid": "Escribe un monto entero en colones, mayor que cero.",
+      "dateInvalid": "Escribe una fecha válida."
+    }
+  },
   "home": {
     "title": "Amigo secreto",
     "subtitle": "Organiza el intercambio de regalos de tu grupo, sin complicaciones."

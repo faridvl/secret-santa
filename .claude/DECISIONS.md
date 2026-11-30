@@ -71,3 +71,29 @@ aplica la misma carpeta `drizzle/` con el cliente de la app, y sirve igual en lo
 ## Postgres local en el puerto 5433 (2026-11-30)
 
 El `docker-compose.yml` publica Postgres en 5433 para no chocar con otro Postgres en 5432.
+
+## Nombres duplicados por `name_key` (2026-11-30)
+
+Un nombre es duplicado si coincide ignorando mayúsculas, tildes y espacios repetidos o de los extremos
+("Ana" y "ána " son el mismo). Se normaliza (NFD, sin marcas, minúsculas, espacios colapsados) en
+`name_key`, con índice único `(group_id, name_key)`; el insert usa `onConflictDoNothing` y, sin fila,
+responde `DUPLICATE_NAME`. La migración `0001` rellena `name_key` de las filas existentes antes del NOT NULL.
+
+## Reclamo atómico y un reclamo por dispositivo (2026-11-30)
+
+`UPDATE ... WHERE claim_token_hash IS NULL`: sin filas actualizadas es 409 `NAME_ALREADY_CLAIMED`
+(o 404 si el participante no existe en el grupo), así dos reclamos simultáneos no pueden ganar los dos.
+Un dispositivo con cookie válida en el grupo no reclama otro nombre (`DEVICE_ALREADY_CLAIMED`).
+La lista de deseos sin cookie válida es 401 `UNAUTHORIZED`. Un token de admin inválido es 404, no 401,
+para no revelar si existe.
+
+## Cookie `ss_{slug}` leída y escrita a mano (2026-11-30)
+
+Se arma el `Set-Cookie` y se lee el header `Cookie` sin `next/headers`, para que los services y sus
+pruebas no dependan del runtime de Next. En la base solo queda el SHA-256 del token.
+
+## `runBatch` y PGlite (2026-11-30)
+
+neon-http no tiene transacciones y usa `db.batch`; PGlite (pruebas) no lo tiene. `runBatch` usa
+`batch` si existe y si no ejecuta en secuencia. El sorteo marca el grupo solo si `drawn_at` es nulo.
+Las pruebas de services corren contra PGlite con las migraciones reales, sin HTTP real ni Neon.

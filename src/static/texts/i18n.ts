@@ -30,6 +30,25 @@ export const TEXT = {
       IMPOSSIBLE: 'draw.errors.impossible',
     },
   },
+  GROUPS: {
+    ERRORS: {
+      GROUP_NOT_FOUND: 'groups.errors.groupNotFound',
+      PARTICIPANT_NOT_FOUND: 'groups.errors.participantNotFound',
+      EXCLUSION_NOT_FOUND: 'groups.errors.exclusionNotFound',
+      NAME_ALREADY_CLAIMED: 'groups.errors.nameAlreadyClaimed',
+      DEVICE_ALREADY_CLAIMED: 'groups.errors.deviceAlreadyClaimed',
+      CLAIM_REQUIRED: 'groups.errors.claimRequired',
+      GROUP_ALREADY_DRAWN: 'groups.errors.groupAlreadyDrawn',
+      GROUP_NOT_DRAWN: 'groups.errors.groupNotDrawn',
+      DUPLICATE_NAME: 'groups.errors.duplicateName',
+      DUPLICATE_EXCLUSION: 'groups.errors.duplicateExclusion',
+      SAME_PARTICIPANT: 'groups.errors.sameParticipant',
+    },
+    VALIDATION: {
+      BUDGET_INVALID: 'groups.validation.budgetInvalid',
+      DATE_INVALID: 'groups.validation.dateInvalid',
+    },
+  },
   HOME: {
     TITLE: 'home.title',
     SUBTITLE: 'home.subtitle',
