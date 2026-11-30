@@ -145,3 +145,7 @@ código de Postgres. Nunca la consulta ni sus parámetros (revelarían quién le
 `/` y `/g/{slug}` traen Open Graph y Twitter card con imagen generada (`opengraph-image.tsx`; `twitter-image.tsx` la reexporta). La del grupo muestra su nombre, presupuesto y fecha, y cae a la genérica si el slug no existe o la base falla. `metadataBase` no se fija: Next lo deduce en Vercel de `VERCEL_PROJECT_PRODUCTION_URL`.
 
 Excepción a "ningún hex": `ImageResponse` usa Satori, que no lee CSS ni Tailwind, así que `src/shared/design/og-palette.ts` copia los valores de `globals.css` como constantes nombradas. Solo las imágenes OG las usan; si cambia un tono en `globals.css`, se cambia también ahí.
+
+## Resultado oculto hasta abrir el regalo (2026-11-30)
+
+Después del sorteo, quien entra ve un regalo cerrado y el botón "Abrir mi regalo"; el nombre, el presupuesto y la lista de deseos de su amigo secreto salen al abrirlo, con el confeti. Se recuerda por dispositivo (`localStorage`, `ss_revealed_{slug}`), así que la próxima visita lo muestra abierto. Es solo visual: el API sigue mandando `receiver`.

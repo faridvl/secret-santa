@@ -205,6 +205,8 @@
     "me": {
       "hello": "Hola, {{name}}",
       "notDrawn": "Hola {{name}}, el sorteo aún no se hace. Cuando lo hagan, aquí vas a ver a quién le toca regalarle.",
+      "revealEyebrow": "Ya se hizo el sorteo",
+      "revealButton": "Abrir mi regalo",
       "resultEyebrow": "Te toca regalarle a",
       "receiverWishlistTitle": "Lo que le gustaría a {{name}}",
       "receiverWishlistEmpty": "{{name}} todavía no escribió su lista de deseos.",

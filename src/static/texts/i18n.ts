@@ -201,6 +201,8 @@ export const TEXT = {
     ME: {
       HELLO: 'group.me.hello',
       NOT_DRAWN: 'group.me.notDrawn',
+      REVEAL_EYEBROW: 'group.me.revealEyebrow',
+      REVEAL_BUTTON: 'group.me.revealButton',
       RESULT_EYEBROW: 'group.me.resultEyebrow',
       RECEIVER_WISHLIST_TITLE: 'group.me.receiverWishlistTitle',
       RECEIVER_WISHLIST_EMPTY: 'group.me.receiverWishlistEmpty',
