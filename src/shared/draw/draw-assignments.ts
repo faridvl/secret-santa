@@ -35,8 +35,10 @@ function buildForbidden(exclusions: readonly Exclusion[]): Map<string, Set<strin
 
 /**
  * Asigna a cada participante a quién le regala: nadie a sí mismo, nadie dos veces como receptor
- * y respetando las exclusiones en ambos sentidos. Backtracking con candidatos barajados: el
- * resultado es aleatorio y, si existe alguna asignación válida, la encuentra.
+ * y respetando las exclusiones en ambos sentidos. Es un emparejamiento bipartito (Kuhn) entre
+ * dadores y receptores permitidos; el orden aleatorio de dadores y candidatos da el azar. Si no
+ * hay emparejamiento perfecto no existe asignación válida y falla de inmediato (sin backtracking
+ * exponencial).
  */
 export function drawAssignments(
   participantIds: readonly string[],
@@ -50,26 +52,38 @@ export function drawAssignments(
 
   const forbidden = buildForbidden(exclusions);
   const givers = shuffle(participantIds, random);
-  const taken = new Set<string>();
-  const assignments = new Map<string, string>();
+  const candidates = new Map<string, string[]>(
+    givers.map((giver) => {
+      const blocked = forbidden.get(giver);
+      const allowed = participantIds.filter(
+        (receiver) => receiver !== giver && !blocked?.has(receiver),
+      );
+      return [giver, shuffle(allowed, random)];
+    }),
+  );
 
-  const assign = (position: number): boolean => {
-    if (position === givers.length) return true;
-    const giver = givers[position];
-    const blocked = forbidden.get(giver);
-    for (const receiver of shuffle(participantIds, random)) {
-      if (receiver === giver || taken.has(receiver) || blocked?.has(receiver)) continue;
-      assignments.set(giver, receiver);
-      taken.add(receiver);
-      if (assign(position + 1)) return true;
-      assignments.delete(giver);
-      taken.delete(receiver);
+  const giverByReceiver = new Map<string, string>();
+
+  const tryAssign = (giver: string, visited: Set<string>): boolean => {
+    for (const receiver of candidates.get(giver) ?? []) {
+      if (visited.has(receiver)) continue;
+      visited.add(receiver);
+      const current = giverByReceiver.get(receiver);
+      if (current === undefined || tryAssign(current, visited)) {
+        giverByReceiver.set(receiver, giver);
+        return true;
+      }
     }
     return false;
   };
 
-  if (!assign(0)) {
-    throw new AppError(ErrorCode.DRAW_IMPOSSIBLE, t(TEXT.DRAW.ERRORS.IMPOSSIBLE));
+  for (const giver of givers) {
+    if (!tryAssign(giver, new Set<string>())) {
+      throw new AppError(ErrorCode.DRAW_IMPOSSIBLE, t(TEXT.DRAW.ERRORS.IMPOSSIBLE));
+    }
   }
+
+  const assignments = new Map<string, string>();
+  for (const [receiver, giver] of giverByReceiver) assignments.set(giver, receiver);
   return assignments;
 }

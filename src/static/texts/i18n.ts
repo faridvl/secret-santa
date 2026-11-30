@@ -48,6 +48,7 @@ export const TEXT = {
       DEVICE_ALREADY_CLAIMED: 'groups.errors.deviceAlreadyClaimed',
       CLAIM_REQUIRED: 'groups.errors.claimRequired',
       GROUP_ALREADY_DRAWN: 'groups.errors.groupAlreadyDrawn',
+      DRAW_CONFLICT: 'groups.errors.drawConflict',
       GROUP_NOT_DRAWN: 'groups.errors.groupNotDrawn',
       DUPLICATE_NAME: 'groups.errors.duplicateName',
       DUPLICATE_EXCLUSION: 'groups.errors.duplicateExclusion',

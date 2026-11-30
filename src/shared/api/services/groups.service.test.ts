@@ -1,7 +1,10 @@
+import { eq } from 'drizzle-orm';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import type { Database } from '@/db/client';
+import { participants } from '@/db/schema';
 import { buildClaimCookie, readClaimToken } from '@/shared/api/http/claim-cookie';
 import { ErrorCode } from '@/shared/errors/app-error';
+import { findGroupBySlug } from '../repositories/groups.repo';
 import { createTestDb } from '@/test/test-db';
 import {
   addExclusion,
@@ -62,6 +65,11 @@ async function claimAs(device: Device, slug: string, participantId: string) {
   const result = await claimName(db, slug, participantId, device.token(slug));
   device.receive(slug, result.claimToken);
   return result;
+}
+
+async function requireGroupId(slug: string): Promise<string> {
+  const group = await findGroupBySlug(db, slug);
+  return group!.id;
 }
 
 async function expectCode(promise: Promise<unknown>, code: ErrorCode) {
@@ -191,6 +199,48 @@ describe('sorteo', () => {
     await expectCode(undoDrawGroup(db, adminToken), ErrorCode.GROUP_NOT_DRAWN);
     await drawGroup(db, adminToken);
     await expectCode(drawGroup(db, adminToken), ErrorCode.GROUP_ALREADY_DRAWN);
+  });
+
+  it('dos sorteos del mismo grupo a la vez: uno gana, el otro es 409 y la asignación es completa y válida', async () => {
+    const { slug, adminToken, ids } = await setupGroup(['Ana', 'Beto', 'Carla', 'Dani', 'Eva']);
+    const results = await Promise.allSettled([
+      drawGroup(db, adminToken),
+      drawGroup(db, adminToken),
+    ]);
+    expect(results.filter((result) => result.status === 'fulfilled')).toHaveLength(1);
+    const rejected = results.find((result) => result.status === 'rejected');
+    expect(rejected).toMatchObject({ reason: { code: ErrorCode.GROUP_ALREADY_DRAWN } });
+
+    const rows = await db
+      .select({ id: participants.id, receiverId: participants.receiverId })
+      .from(participants)
+      .where(eq(participants.groupId, await requireGroupId(slug)));
+    expect(rows).toHaveLength(ids.size);
+    const receivers = rows.map((row) => row.receiverId);
+    expect(receivers.every((receiverId) => receiverId !== null)).toBe(true);
+    expect(new Set(receivers).size).toBe(ids.size);
+    expect(rows.every((row) => row.receiverId !== row.id)).toBe(true);
+    expect((await getAdminGroup(db, adminToken)).drawnAt).not.toBeNull();
+  });
+
+  it('un participante agregado entre la lectura y la escritura: DRAW_CONFLICT, sin sortear y sin receptores', async () => {
+    const { slug, adminToken } = await setupGroup(['Ana', 'Beto', 'Carla', 'Dani']);
+    const groupId = await requireGroupId(slug);
+    await expectCode(
+      drawGroup(db, adminToken, {
+        beforeWrite: async () => {
+          await db.insert(participants).values({ groupId, name: 'Eva', nameKey: 'eva' });
+        },
+      }),
+      ErrorCode.DRAW_CONFLICT,
+    );
+    expect((await getAdminGroup(db, adminToken)).drawnAt).toBeNull();
+    const rows = await db
+      .select({ receiverId: participants.receiverId })
+      .from(participants)
+      .where(eq(participants.groupId, groupId));
+    expect(rows).toHaveLength(5);
+    expect(rows.every((row) => row.receiverId === null)).toBe(true);
   });
 
   it('con menos de 3 participantes: DRAW_MIN_PARTICIPANTS', async () => {

@@ -23,7 +23,7 @@ Respuesta exitosa: `{ "data": ... }` (204 sin cuerpo). Error: `{ "message", "cod
 | `POST /admin/{token}/participants/{id}/release` | | 204. Borra hash y `claimed_at`; conserva la lista de deseos |
 | `POST /admin/{token}/exclusions` | `{ participantAId, participantBId }` | 201. 400 si A=B; 404 si alguno es de otro grupo; 409 `DUPLICATE_EXCLUSION` (cualquier orden); 409 `GROUP_ALREADY_DRAWN` |
 | `DELETE /admin/{token}/exclusions/{id}` | | 204. 409 `GROUP_ALREADY_DRAWN` |
-| `POST /admin/{token}/draw` | | 409 `GROUP_ALREADY_DRAWN`; 422 `DRAW_MIN_PARTICIPANTS`; 422 `DRAW_IMPOSSIBLE` |
+| `POST /admin/{token}/draw` | | 409 `GROUP_ALREADY_DRAWN`; 409 `DRAW_CONFLICT`; 422 `DRAW_MIN_PARTICIPANTS`; 422 `DRAW_IMPOSSIBLE` |
 | `POST /admin/{token}/undo-draw` | | 409 `GROUP_NOT_DRAWN` si no había sorteo |
 
 Todo id de la ruta se busca junto con el `group_id` resuelto: un id de otro grupo o mal formado es 404.

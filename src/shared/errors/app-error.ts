@@ -17,6 +17,8 @@ export enum ErrorCode {
   DEVICE_ALREADY_CLAIMED = 'DEVICE_ALREADY_CLAIMED',
   /** El grupo ya se sorteó: participantes y exclusiones no se tocan. */
   GROUP_ALREADY_DRAWN = 'GROUP_ALREADY_DRAWN',
+  /** Los participantes cambiaron mientras se calculaba el sorteo. */
+  DRAW_CONFLICT = 'DRAW_CONFLICT',
   GROUP_NOT_DRAWN = 'GROUP_NOT_DRAWN',
   DUPLICATE_NAME = 'DUPLICATE_NAME',
   DUPLICATE_EXCLUSION = 'DUPLICATE_EXCLUSION',
@@ -33,6 +35,7 @@ export const ERROR_HTTP_STATUS: Record<ErrorCode, HttpStatus> = {
   [ErrorCode.NAME_ALREADY_CLAIMED]: HttpStatus.CONFLICT,
   [ErrorCode.DEVICE_ALREADY_CLAIMED]: HttpStatus.CONFLICT,
   [ErrorCode.GROUP_ALREADY_DRAWN]: HttpStatus.CONFLICT,
+  [ErrorCode.DRAW_CONFLICT]: HttpStatus.CONFLICT,
   [ErrorCode.GROUP_NOT_DRAWN]: HttpStatus.CONFLICT,
   [ErrorCode.DUPLICATE_NAME]: HttpStatus.CONFLICT,
   [ErrorCode.DUPLICATE_EXCLUSION]: HttpStatus.CONFLICT,

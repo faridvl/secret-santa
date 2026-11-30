@@ -1,6 +1,6 @@
-import { and, eq, isNull } from 'drizzle-orm';
+import { and, count, eq, isNotNull, isNull, sql } from 'drizzle-orm';
 import type { Database } from '@/db/client';
-import { groups } from '@/db/schema';
+import { groups, participants } from '@/db/schema';
 
 const GROUP_COLUMNS = {
   id: groups.id,
@@ -64,12 +64,34 @@ export async function updateGroup(
   await db.update(groups).set(values).where(eq(groups.id, groupId));
 }
 
-/** Marca el sorteo solo si no estaba hecho: dos "Sortear" a la vez no se pisan. */
-export function markGroupDrawnQuery(db: Database, groupId: string) {
+/**
+ * Marca el sorteo solo si el grupo sigue sin sortear y todos sus participantes (ni uno más ni uno
+ * menos) tienen receptor, igual al número de asignaciones calculadas. Devuelve la fila marcada: sin
+ * filas, otro sorteo ganó o los participantes cambiaron.
+ */
+export function markGroupDrawnQuery(db: Database, groupId: string, expectedAssignments: number) {
+  const countParticipants = (onlyAssigned: boolean) =>
+    db
+      .select({ total: count() })
+      .from(participants)
+      .where(
+        and(
+          eq(participants.groupId, groupId),
+          onlyAssigned ? isNotNull(participants.receiverId) : undefined,
+        ),
+      );
   return db
     .update(groups)
     .set({ drawnAt: new Date() })
-    .where(and(eq(groups.id, groupId), isNull(groups.drawnAt)));
+    .where(
+      and(
+        eq(groups.id, groupId),
+        isNull(groups.drawnAt),
+        sql`(${countParticipants(true)}) = (${countParticipants(false)})`,
+        sql`(${countParticipants(false)}) = ${expectedAssignments}`,
+      ),
+    )
+    .returning({ id: groups.id });
 }
 
 export function clearGroupDrawnQuery(db: Database, groupId: string) {

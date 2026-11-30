@@ -24,6 +24,7 @@ import {
 } from '../repositories/groups.repo';
 import {
   clearReceiversQuery,
+  clearUndrawnReceiversQuery,
   findParticipantByClaimHash,
   findParticipantInGroup,
   listFreeParticipants,
@@ -119,7 +120,16 @@ export async function updateAdminGroup(
   return getAdminGroup(db, token);
 }
 
-export async function drawGroup(db: Database, token: string): Promise<DrawState> {
+/** Ganchos para las pruebas: permiten simular un cambio entre la lectura y la escritura. */
+export interface DrawHooks {
+  beforeWrite?: () => Promise<void>;
+}
+
+export async function drawGroup(
+  db: Database,
+  token: string,
+  hooks: DrawHooks = {},
+): Promise<DrawState> {
   const group = await requireAdminGroup(db, token);
   requireNotDrawn(group);
 
@@ -134,14 +144,38 @@ export async function drawGroup(db: Database, token: string): Promise<DrawState>
       b: participantBId,
     })),
   );
+  await hooks.beforeWrite?.();
 
-  const [firstWrite, ...otherWrites] = [...assignments].map(([giverId, receiverId]) =>
+  // Ordenadas por id: dos sorteos a la vez toman los bloqueos en el mismo orden (sin deadlocks).
+  const orderedAssignments = [...assignments].sort(([firstId], [secondId]) =>
+    firstId < secondId ? -1 : firstId > secondId ? 1 : 0,
+  );
+  const [firstWrite, ...otherWrites] = orderedAssignments.map(([giverId, receiverId]) =>
     setReceiverQuery(db, group.id, giverId, receiverId),
   );
-  await runBatch(db, [firstWrite, ...otherWrites, markGroupDrawnQuery(db, group.id)]);
+  const results = await runBatch(db, [
+    firstWrite,
+    ...otherWrites,
+    markGroupDrawnQuery(db, group.id, orderedAssignments.length),
+  ]);
+  const marked = results[results.length - 1];
+  if (!Array.isArray(marked) || marked.length === 0) {
+    await throwDrawNotApplied(db, group.slug, group.id);
+  }
 
   const drawn = await findGroupBySlug(db, group.slug);
   return toDrawState(drawn ?? group);
+}
+
+/** El sorteo no se marcó: gana otro sorteo, o los participantes cambiaron y se limpia lo escrito. */
+async function throwDrawNotApplied(db: Database, slug: string, groupId: string): Promise<never> {
+  const t = getT();
+  const current = await findGroupBySlug(db, slug);
+  if (current?.drawnAt) {
+    throw new AppError(ErrorCode.GROUP_ALREADY_DRAWN, t(TEXT.GROUPS.ERRORS.GROUP_ALREADY_DRAWN));
+  }
+  await clearUndrawnReceiversQuery(db, groupId);
+  throw new AppError(ErrorCode.DRAW_CONFLICT, t(TEXT.GROUPS.ERRORS.DRAW_CONFLICT));
 }
 
 export async function undoDrawGroup(db: Database, token: string): Promise<DrawState> {

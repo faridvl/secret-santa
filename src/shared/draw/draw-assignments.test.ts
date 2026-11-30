@@ -91,4 +91,71 @@ describe('drawAssignments', () => {
     const second = drawAssignments(ids, [], () => 0);
     expect([...first]).toEqual([...second]);
   });
+  describe('rendimiento y casos imposibles', () => {
+    const MAX_MS = 100;
+    const names = (total: number) => Array.from({ length: total }, (_, index) => `P${index}`);
+    const timed = (action: () => void): number => {
+      const start = performance.now();
+      action();
+      return performance.now() - start;
+    };
+
+    it('50 personas con una excluida de todas las demás: DRAW_IMPOSSIBLE en menos de 100 ms', () => {
+      const ids = names(50);
+      const exclusions = ids.slice(1).map((id) => ({ a: ids[0], b: id }));
+      let code: ErrorCode | null = null;
+      const elapsed = timed(() => {
+        code = drawError(ids, exclusions);
+      });
+      expect(code).toBe(ErrorCode.DRAW_IMPOSSIBLE);
+      expect(elapsed).toBeLessThan(MAX_MS);
+    });
+
+    it('15 personas con una familia de 8 que se excluye entre sí: DRAW_IMPOSSIBLE en menos de 100 ms', () => {
+      const ids = names(15);
+      const family = ids.slice(0, 8);
+      const exclusions: Exclusion[] = [];
+      for (let first = 0; first < family.length; first++) {
+        for (let second = first + 1; second < family.length; second++) {
+          exclusions.push({ a: family[first], b: family[second] });
+        }
+      }
+      let code: ErrorCode | null = null;
+      const elapsed = timed(() => {
+        code = drawError(ids, exclusions);
+      });
+      expect(code).toBe(ErrorCode.DRAW_IMPOSSIBLE);
+      expect(elapsed).toBeLessThan(MAX_MS);
+    });
+
+    it('50 personas en dos familias de 25 que se excluyen entre sí: 200 corridas válidas y rápidas', () => {
+      const ids = names(50);
+      const exclusions: Exclusion[] = [];
+      for (const family of [ids.slice(0, 25), ids.slice(25)]) {
+        for (let first = 0; first < family.length; first++) {
+          for (let second = first + 1; second < family.length; second++) {
+            exclusions.push({ a: family[first], b: family[second] });
+          }
+        }
+      }
+      for (let run = 0; run < 200; run++) {
+        let result = new Map<string, string>();
+        const elapsed = timed(() => {
+          result = drawAssignments(ids, exclusions);
+        });
+        expect(elapsed).toBeLessThan(MAX_MS);
+        assertValid(ids, exclusions, result);
+      }
+    });
+
+    it('100 personas sin exclusiones: válida y rápida', () => {
+      const ids = names(100);
+      let result = new Map<string, string>();
+      const elapsed = timed(() => {
+        result = drawAssignments(ids, []);
+      });
+      expect(elapsed).toBeLessThan(MAX_MS);
+      assertValid(ids, [], result);
+    });
+  });
 });

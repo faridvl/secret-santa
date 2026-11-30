@@ -48,6 +48,7 @@
       "deviceAlreadyClaimed": "Este dispositivo ya eligió un nombre en este grupo.",
       "claimRequired": "Primero elige tu nombre en el grupo.",
       "groupAlreadyDrawn": "El sorteo ya se hizo. Deshazlo si necesitas cambiar algo.",
+      "drawConflict": "El grupo cambió mientras se sorteaba. Intenta de nuevo.",
       "groupNotDrawn": "El sorteo todavía no se ha hecho.",
       "duplicateName": "Ya hay alguien con ese nombre en el grupo.",
       "duplicateExclusion": "Esa exclusión ya existe.",

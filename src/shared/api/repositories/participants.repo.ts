@@ -1,6 +1,6 @@
-import { and, asc, eq, isNull } from 'drizzle-orm';
+import { and, asc, eq, exists, isNull, sql } from 'drizzle-orm';
 import type { Database } from '@/db/client';
-import { participants } from '@/db/schema';
+import { groups, participants } from '@/db/schema';
 
 export type AdminParticipantRow = { id: string; name: string; claimed: boolean };
 export type MyParticipantRow = {
@@ -145,6 +145,16 @@ export async function updateWishlistByClaimHash(
   return rows.length > 0;
 }
 
+/** Verdadero solo mientras el grupo no se haya sorteado: un sorteo ya marcado no se pisa. */
+function groupNotDrawn(db: Database, groupId: string) {
+  return exists(
+    db
+      .select({ one: sql`1` })
+      .from(groups)
+      .where(and(eq(groups.id, groupId), isNull(groups.drawnAt))),
+  );
+}
+
 export function setReceiverQuery(
   db: Database,
   groupId: string,
@@ -154,7 +164,21 @@ export function setReceiverQuery(
   return db
     .update(participants)
     .set({ receiverId })
-    .where(and(eq(participants.id, giverId), eq(participants.groupId, groupId)));
+    .where(
+      and(
+        eq(participants.id, giverId),
+        eq(participants.groupId, groupId),
+        groupNotDrawn(db, groupId),
+      ),
+    );
+}
+
+/** Limpia los receptores solo si el grupo sigue sin sortear (no toca un sorteo ajeno ya marcado). */
+export function clearUndrawnReceiversQuery(db: Database, groupId: string) {
+  return db
+    .update(participants)
+    .set({ receiverId: null })
+    .where(and(eq(participants.groupId, groupId), groupNotDrawn(db, groupId)));
 }
 
 export function clearReceiversQuery(db: Database, groupId: string) {

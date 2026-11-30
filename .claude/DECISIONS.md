@@ -107,3 +107,9 @@ instancia se abre y migra en `src/instrumentation.ts` y se guarda en `globalThis
 `NODE_ENV=production` se lanza error al abrirlo y al pedirlo: nunca puede usarse en Vercel.
 `@electric-sql/pglite` va en `serverExternalPackages`. `npm run db:migrate` con `pglite://` no hace
 nada: las migraciones se aplican al arrancar `dev`.
+
+## Sorteo por emparejamiento y escritura guardada (2026-11-30)
+
+El sorteo usa emparejamiento bipartito (Kuhn) con dadores y candidatos barajados: si no hay emparejamiento perfecto lanza `DRAW_IMPOSSIBLE` de inmediato y, si lo hay, la asignación sale del propio emparejamiento (sin backtracking, sin tope de pasos). La distribución no es uniforme sobre todas las asignaciones válidas, pero es suficiente para un amigo secreto.
+
+Cada `setReceiverQuery` solo actualiza si el grupo sigue sin sortear y van ordenados por id. `markGroupDrawnQuery` marca solo si `drawn_at` es nulo y los participantes con receptor son todos los del grupo e iguales a las asignaciones calculadas; sin fila marcada el servicio responde `GROUP_ALREADY_DRAWN` (otro sorteo ganó) o limpia lo escrito y responde `DRAW_CONFLICT` (409, cambiaron los participantes). `runBatch` sin `batch` (PGlite) encola los lotes por base para comportarse como la transacción de Neon. La ruta del sorteo declara `maxDuration = 10`.
