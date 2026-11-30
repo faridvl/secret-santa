@@ -19,10 +19,11 @@ de TanStack Query (contrato en `.claude/ENDPOINTS.md`). Services probados con vi
 (sin HTTP real ni Neon). Pantallas: `/` (crear grupo), `/admin/[token]` y `/g/[slug]`, iguales a `.claude/mockup-pantallas.html`; `npm run dev` usa PGlite local.
 
 Ronda 1 de correcciones (revisión de seguridad): sorteo hecho (5cacd24) y backend hecho (liberar bloqueado
-tras sortear, cookie malformada, migración 0002 con índices únicos, topes 100/300, logs sin SQL). Falta la
-UI (aviso de nombres sin reclamar antes de sortear) y QA.
-Parte 1 de 3 de pantallas hecha: portada ("Crear otro grupo", prefijo ₡) y participantes del admin (Liberar con
-separación, sin acciones tras sortear, orden alfabético compartido, agregar con Enter rápido). Faltan partes 2 y 3.
+tras sortear, cookie malformada, migración 0002 con índices únicos, topes 100/300, logs sin SQL).
+Parte 1 de 3 de pantallas hecha: portada ("Crear otro grupo", prefijo ₡) y participantes del admin.
+Parte 2 de 3 hecha: aviso de nombres sin reclamar antes de sortear (confirm-dialog), error inline de sorteo
+(DRAW_IMPOSSIBLE/CONFLICT/MIN_PARTICIPANTS, sin toast), pantalla posterior al sorteo sin repeticiones con el link
+colapsado, e `icon.svg` (sin 404 en consola). Falta la parte 3 (`/g/[slug]`) y QA.
 
 ## Qué sigue
 

@@ -86,6 +86,8 @@
     "linkLabel": "Link para compartir",
     "copyAria": "Copiar link",
     "whatsapp": "Compartir por WhatsApp",
+    "show": "Ver link para compartir",
+    "hide": "Ocultar link",
     "whatsappMessage": "Te invito a mi amigo secreto \"{{name}}\". Entra aquí y elige tu nombre: {{link}}"
   },
   "admin": {
@@ -139,14 +141,21 @@
       "button": "Sortear",
       "hint": "No vas a ver quién le regala a quién.",
       "minHint": "Necesitas al menos 3 participantes para sortear.",
-      "success": "Sorteo hecho",
       "doneTitle": "Sorteo hecho",
       "doneDescription": "Cada persona ya puede ver a quién le toca regalar.",
       "undo": "Deshacer sorteo",
       "undoTitle": "¿Deshacer el sorteo?",
       "undoDescription": "Quien ya vio su resultado lo verá cambiar cuando hagas otro sorteo.",
       "undoConfirm": "Sí, deshacer",
-      "undoSuccess": "Sorteo deshecho"
+      "undoSuccess": "Sorteo deshecho",
+      "pendingTitle": "Hay nombres sin elegir",
+      "pendingNames_one": "Falta {{count}} por elegir su nombre: {{names}}.",
+      "pendingNames_other": "Faltan {{count}} por elegir su nombre: {{names}}.",
+      "pendingMore": "{{count}} más",
+      "pendingWarning_one": "Si sorteas ahora, cualquiera con el link podrá elegir ese nombre y ver a quién le regalan.",
+      "pendingWarning_other": "Si sorteas ahora, cualquiera con el link podrá elegir esos nombres y ver a quién le regalan.",
+      "pendingConfirm": "Sortear igual",
+      "pendingWait": "Esperar"
     }
   },
   "group": {

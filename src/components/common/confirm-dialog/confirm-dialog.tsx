@@ -11,7 +11,11 @@ interface ConfirmDialogProps {
   isOpen: boolean;
   title: string;
   description: string;
+  /** Segundo párrafo, para una advertencia aparte de la descripción. */
+  detail?: string;
   confirmLabel: string;
+  /** Por defecto "Cancelar". */
+  cancelLabel?: string;
   isLoading?: boolean;
   onConfirm: () => void;
   onCancel: () => void;
@@ -22,7 +26,9 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
   isOpen,
   title,
   description,
+  detail,
   confirmLabel,
+  cancelLabel,
   isLoading = false,
   onConfirm,
   onCancel,
@@ -37,7 +43,7 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
       footer={
         <>
           <Button variant={ButtonVariant.GHOST} onClick={onCancel} disabled={isLoading}>
-            {t(TEXT.GENERAL.BUTTONS.CANCEL)}
+            {cancelLabel ?? t(TEXT.GENERAL.BUTTONS.CANCEL)}
           </Button>
           <Button onClick={onConfirm} isLoading={isLoading}>
             {confirmLabel}
@@ -45,7 +51,10 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
         </>
       }
     >
-      <Typography variant={TypographyVariant.BODY}>{description}</Typography>
+      <div className="flex flex-col gap-2">
+        <Typography variant={TypographyVariant.BODY}>{description}</Typography>
+        {detail && <Typography variant={TypographyVariant.BODY}>{detail}</Typography>}
+      </div>
     </Modal>
   );
 };

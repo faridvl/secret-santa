@@ -23,6 +23,14 @@ export const DrawSection: React.FC<DrawSectionProps> = ({ token, group }) => {
     canDraw,
     draw,
     isDrawing,
+    errorMessage,
+    errorRef,
+    isConfirmingDraw,
+    pendingTitle,
+    pendingDescription,
+    pendingWarning,
+    confirmDraw,
+    cancelDraw,
     undo,
     isUndoing,
     isConfirmingUndo,
@@ -71,9 +79,27 @@ export const DrawSection: React.FC<DrawSectionProps> = ({ token, group }) => {
       >
         {t(TEXT.ADMIN.DRAW.BUTTON)}
       </Button>
+      {errorMessage !== null && (
+        <div ref={errorRef} role="alert" className="text-center">
+          <Typography variant={TypographyVariant.ERROR} as="p">
+            {errorMessage}
+          </Typography>
+        </div>
+      )}
       <Typography variant={TypographyVariant.HELPER} className="text-center">
         {canDraw ? t(TEXT.ADMIN.DRAW.HINT) : t(TEXT.ADMIN.DRAW.MIN_HINT)}
       </Typography>
+      <ConfirmDialog
+        isOpen={isConfirmingDraw}
+        title={pendingTitle}
+        description={pendingDescription}
+        detail={pendingWarning}
+        confirmLabel={t(TEXT.ADMIN.DRAW.PENDING_CONFIRM)}
+        cancelLabel={t(TEXT.ADMIN.DRAW.PENDING_WAIT)}
+        isLoading={isDrawing}
+        onConfirm={confirmDraw}
+        onCancel={cancelDraw}
+      />
     </div>
   );
 };

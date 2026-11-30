@@ -36,13 +36,24 @@ export const AdminGroup: React.FC<AdminGroupProps> = ({ token }) => {
       return <PageState kind={PageStateKind.ERROR} onRetry={() => void refetch()} />;
     }
 
+    const isDrawn = group.drawnAt !== null;
+
     return (
       <>
         <GroupHeader token={token} group={group} />
         <ParticipantsSection token={token} group={group} />
         <ExclusionsSection token={token} group={group} />
-        <ShareGroupLink slug={group.slug} groupName={group.name} />
-        <DrawSection token={token} group={group} />
+        {isDrawn ? (
+          <>
+            <DrawSection token={token} group={group} />
+            <ShareGroupLink slug={group.slug} groupName={group.name} isCollapsible />
+          </>
+        ) : (
+          <>
+            <ShareGroupLink slug={group.slug} groupName={group.name} />
+            <DrawSection token={token} group={group} />
+          </>
+        )}
       </>
     );
   };
