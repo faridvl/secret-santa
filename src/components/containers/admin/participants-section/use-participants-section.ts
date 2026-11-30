@@ -1,13 +1,11 @@
 'use client';
 
-import type React from 'react';
-import { useMemo, useRef, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
 import {
-  useAddParticipantMutation,
   useReleaseParticipantMutation,
   useRemoveParticipantMutation,
 } from '@/shared/api/mutations/groups/admin-group-mutations';
@@ -22,14 +20,17 @@ import type { AdminGroup } from '@/types/groups/group.types';
 
 type AdminParticipantItem = AdminGroup['participants'][number];
 
-export function useParticipantsSection(token: string, group: AdminGroup) {
+export function useParticipantsSection(
+  token: string,
+  group: AdminGroup,
+  enqueueParticipant: (name: string) => void,
+) {
   const { t } = useTranslation();
   const [participantToRelease, setParticipantToRelease] = useState<AdminParticipantItem | null>(
     null,
   );
   const [participantToRemove, setParticipantToRemove] = useState<AdminParticipantItem | null>(null);
 
-  const addMutation = useAddParticipantMutation(token, group.slug);
   const releaseMutation = useReleaseParticipantMutation(token, group.slug);
   const removeMutation = useRemoveParticipantMutation(token, group.slug);
 
@@ -40,28 +41,12 @@ export function useParticipantsSection(token: string, group: AdminGroup) {
 
   const nameValue = useWatch({ control: form.control, name: 'name' });
   const participants = useMemo(() => sortByName(group.participants), [group.participants]);
-  const isSavingRef = useRef(false);
-
-  const submitName = form.handleSubmit(async (values) => {
-    try {
-      await addMutation.mutateAsync({ name: values.name });
-      form.reset({ name: '' });
-    } catch (error) {
-      toast.error(getErrorMessage(error, t));
-    } finally {
-      form.setFocus('name');
-    }
+  // Se limpia en el acto y el input sigue editable: el nombre viaja por la cola.
+  const addParticipant = form.handleSubmit((values) => {
+    enqueueParticipant(values.name);
+    form.reset({ name: '' });
+    form.setFocus('name');
   });
-
-  // La ref cierra la ventana entre el Enter y el render que marca la mutación como pendiente.
-  const addParticipant = (event: React.FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    if (isSavingRef.current) return;
-    isSavingRef.current = true;
-    void submitName(event).finally(() => {
-      isSavingRef.current = false;
-    });
-  };
 
   const confirmRelease = async () => {
     if (!participantToRelease) return;
@@ -90,7 +75,6 @@ export function useParticipantsSection(token: string, group: AdminGroup) {
     form,
     participants,
     addParticipant,
-    isAdding: addMutation.isPending,
     isNameEmpty: nameValue.trim() === '',
     isLocked: group.drawnAt !== null,
     participantToRelease,

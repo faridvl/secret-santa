@@ -19,7 +19,7 @@ interface AdminGroupProps {
 
 export const AdminGroup: React.FC<AdminGroupProps> = ({ token }) => {
   const { t } = useTranslation();
-  const { group, isLoading, isNotFound, isError, refetch } = useAdminGroup(token);
+  const { group, isLoading, isNotFound, isError, refetch, participantQueue } = useAdminGroup(token);
 
   const renderContent = () => {
     if (isLoading) return <PageState kind={PageStateKind.LOADING} />;
@@ -41,17 +41,30 @@ export const AdminGroup: React.FC<AdminGroupProps> = ({ token }) => {
     return (
       <>
         <GroupHeader token={token} group={group} />
-        <ParticipantsSection token={token} group={group} />
+        <ParticipantsSection
+          token={token}
+          group={group}
+          pendingParticipants={participantQueue.pendingParticipants}
+          enqueueParticipant={participantQueue.enqueueParticipant}
+        />
         <ExclusionsSection token={token} group={group} />
         {isDrawn ? (
           <>
-            <DrawSection token={token} group={group} />
+            <DrawSection
+              token={token}
+              group={group}
+              hasPendingParticipants={participantQueue.pendingParticipants.length > 0}
+            />
             <ShareGroupLink slug={group.slug} groupName={group.name} isCollapsible />
           </>
         ) : (
           <>
             <ShareGroupLink slug={group.slug} groupName={group.name} />
-            <DrawSection token={token} group={group} />
+            <DrawSection
+              token={token}
+              group={group}
+              hasPendingParticipants={participantQueue.pendingParticipants.length > 0}
+            />
           </>
         )}
       </>

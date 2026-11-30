@@ -109,6 +109,7 @@
       "title": "Participantes",
       "claimed": "Ya eligió",
       "pending": "Pendiente",
+      "saving": "Guardando…",
       "empty": "Todavía no hay nadie. Agrega al menos 3 nombres para sortear.",
       "locked": "Con el sorteo hecho no se puede agregar ni quitar gente.",
       "addPlaceholder": "Agregar nombre",

@@ -9,6 +9,7 @@ import { Card } from '@/components/common/card/card';
 import { ConfirmDialog } from '@/components/common/confirm-dialog/confirm-dialog';
 import { inputBaseClasses } from '@/components/common/input/form-field';
 import { Typography, TypographyVariant } from '@/components/common/typography/typography';
+import type { PendingParticipant } from '@/components/containers/admin/participants-section/use-participant-queue';
 import { useParticipantsSection } from '@/components/containers/admin/participants-section/use-participants-section';
 import { PARTICIPANT_NAME_MAX_LENGTH } from '@/shared/constants/group-limits';
 import { TEXT } from '@/static/texts/i18n';
@@ -21,15 +22,21 @@ const ICON_BUTTON_CLASSES =
 interface ParticipantsSectionProps {
   token: string;
   group: AdminGroup;
+  pendingParticipants: PendingParticipant[];
+  enqueueParticipant: (name: string) => void;
 }
 
-export const ParticipantsSection: React.FC<ParticipantsSectionProps> = ({ token, group }) => {
+export const ParticipantsSection: React.FC<ParticipantsSectionProps> = ({
+  token,
+  group,
+  pendingParticipants,
+  enqueueParticipant,
+}) => {
   const { t } = useTranslation();
   const {
     form,
     participants,
     addParticipant,
-    isAdding,
     isNameEmpty,
     isLocked,
     participantToRelease,
@@ -42,7 +49,7 @@ export const ParticipantsSection: React.FC<ParticipantsSectionProps> = ({ token,
     confirmRemove,
     isReleasing,
     isRemoving,
-  } = useParticipantsSection(token, group);
+  } = useParticipantsSection(token, group, enqueueParticipant);
   const nameError = form.formState.errors.name?.message;
 
   return (
@@ -51,7 +58,7 @@ export const ParticipantsSection: React.FC<ParticipantsSectionProps> = ({ token,
         {t(TEXT.ADMIN.PARTICIPANTS.TITLE)}
       </Typography>
 
-      {participants.length === 0 ? (
+      {participants.length === 0 && pendingParticipants.length === 0 ? (
         <Typography variant={TypographyVariant.HELPER}>
           {t(TEXT.ADMIN.PARTICIPANTS.EMPTY)}
         </Typography>
@@ -97,6 +104,18 @@ export const ParticipantsSection: React.FC<ParticipantsSectionProps> = ({ token,
               )}
             </li>
           ))}
+          {pendingParticipants.map((pending) => (
+            <li key={`pending-${pending.id}`} className="flex items-center gap-2 py-1" aria-busy>
+              <Typography
+                variant={TypographyVariant.BODY}
+                as="span"
+                className="min-w-0 flex-1 truncate text-ink-500"
+              >
+                {pending.name}
+              </Typography>
+              <Badge tone={BadgeTone.PENDING}>{t(TEXT.ADMIN.PARTICIPANTS.SAVING)}</Badge>
+            </li>
+          ))}
         </ul>
       )}
 
@@ -114,13 +133,10 @@ export const ParticipantsSection: React.FC<ParticipantsSectionProps> = ({ token,
               placeholder={t(TEXT.ADMIN.PARTICIPANTS.ADD_PLACEHOLDER)}
               maxLength={PARTICIPANT_NAME_MAX_LENGTH}
               autoComplete="off"
-              readOnly={isAdding}
-              aria-busy={isAdding}
               className={tailwind(inputBaseClasses, 'min-w-0 flex-1')}
             />
             <Button
               type="submit"
-              isLoading={isAdding}
               disabled={isNameEmpty}
               aria-label={t(TEXT.ADMIN.PARTICIPANTS.ADD_ARIA)}
               icon={<Plus className="h-5 w-5" aria-hidden />}

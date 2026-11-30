@@ -14,9 +14,14 @@ import type { AdminGroup } from '@/types/groups/group.types';
 interface DrawSectionProps {
   token: string;
   group: AdminGroup;
+  hasPendingParticipants: boolean;
 }
 
-export const DrawSection: React.FC<DrawSectionProps> = ({ token, group }) => {
+export const DrawSection: React.FC<DrawSectionProps> = ({
+  token,
+  group,
+  hasPendingParticipants,
+}) => {
   const { t } = useTranslation();
   const {
     isDrawn,
@@ -73,7 +78,7 @@ export const DrawSection: React.FC<DrawSectionProps> = ({ token, group }) => {
     <div className="flex flex-col gap-2">
       <Button
         onClick={draw}
-        disabled={!canDraw}
+        disabled={!canDraw || hasPendingParticipants}
         isLoading={isDrawing}
         icon={<Shuffle className="h-5 w-5" aria-hidden />}
       >

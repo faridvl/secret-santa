@@ -108,6 +108,7 @@ export const TEXT = {
       TITLE: 'admin.participants.title',
       CLAIMED: 'admin.participants.claimed',
       PENDING: 'admin.participants.pending',
+      SAVING: 'admin.participants.saving',
       EMPTY: 'admin.participants.empty',
       LOCKED: 'admin.participants.locked',
       ADD_PLACEHOLDER: 'admin.participants.addPlaceholder',
