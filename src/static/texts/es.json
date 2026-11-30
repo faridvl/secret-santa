@@ -1,0 +1,37 @@
+{
+  "common": {
+    "appName": "Amigo secreto",
+    "buttons": {
+      "save": "Guardar",
+      "cancel": "Cancelar",
+      "loading": "Cargando...",
+      "retry": "Reintentar",
+      "back": "Volver",
+      "close": "Cerrar"
+    },
+    "form": {
+      "optional": "(Opcional)"
+    },
+    "validation": {
+      "required": "Este campo es obligatorio",
+      "maxLength": "Máximo {{max}} caracteres",
+      "invalid": "El valor no es válido"
+    },
+    "values": {
+      "empty": "Sin registrar"
+    },
+    "errors": {
+      "unexpected": "Algo salió mal. Inténtalo de nuevo."
+    }
+  },
+  "draw": {
+    "errors": {
+      "minParticipants": "Se necesitan al menos 3 participantes para sortear.",
+      "impossible": "Con esas exclusiones no se puede hacer el sorteo. Quita alguna e inténtalo de nuevo."
+    }
+  },
+  "home": {
+    "title": "Amigo secreto",
+    "subtitle": "Organiza el intercambio de regalos de tu grupo, sin complicaciones."
+  }
+}
