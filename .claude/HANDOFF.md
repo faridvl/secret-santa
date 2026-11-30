@@ -18,6 +18,10 @@ Fases 1 (base), 2 (API) y 3 (pantallas) hechas: route handlers, services, reposi
 de TanStack Query (contrato en `.claude/ENDPOINTS.md`). Services probados con vitest contra PGlite
 (sin HTTP real ni Neon). Pantallas: `/` (crear grupo), `/admin/[token]` y `/g/[slug]`, iguales a `.claude/mockup-pantallas.html`; `npm run dev` usa PGlite local.
 
+Ronda 1 de correcciones (revisión de seguridad): sorteo hecho (5cacd24) y backend hecho (liberar bloqueado
+tras sortear, cookie malformada, migración 0002 con índices únicos, topes 100/300, logs sin SQL). Falta la
+UI (aviso de nombres sin reclamar antes de sortear, error `GROUP_LIMIT_REACHED`) y QA.
+
 ## Qué sigue
 
 - Fase 4: deploy en Vercel con Neon real (el usuario crea las cuentas).
@@ -26,3 +30,5 @@ de TanStack Query (contrato en `.claude/ENDPOINTS.md`). Services probados con vi
 
 - La migración aún no se aplicó en la base de Docker local: Docker no arrancó (socket trabado,
   hay que reiniciar Windows y correr el script de la skill `docker`). Se validó con PGlite.
+- El relleno de `name_key` en la `0001` usa `lower(trim(name))` y no `normalizeName` (tildes, espacios
+  repetidos). Solo importaría si existiera una base con datos previos; hoy no hay.

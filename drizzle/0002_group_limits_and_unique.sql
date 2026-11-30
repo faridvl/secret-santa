@@ -1,0 +1,2 @@
+CREATE UNIQUE INDEX "exclusions_group_pair_unique" ON "exclusions" USING btree ("group_id",least("participant_a_id", "participant_b_id"),greatest("participant_a_id", "participant_b_id"));--> statement-breakpoint
+ALTER TABLE "groups" ADD CONSTRAINT "groups_admin_token_hash_unique" UNIQUE("admin_token_hash");

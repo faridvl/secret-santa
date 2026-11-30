@@ -4,3 +4,6 @@ export const WISHLIST_MAX_LENGTH = 500;
 export const BUDGET_MAX_AMOUNT = 100_000_000;
 /** Con menos de tres personas el sorteo no tiene combinaciones válidas. */
 export const DRAW_MIN_PARTICIPANTS = 3;
+/** Topes por grupo: cada sorteo y cada lectura del grupo recorren todo esto. */
+export const GROUP_MAX_PARTICIPANTS = 100;
+export const GROUP_MAX_EXCLUSIONS = 300;

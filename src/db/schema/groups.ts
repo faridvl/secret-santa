@@ -4,7 +4,7 @@ export const groups = pgTable('groups', {
   id: uuid('id').primaryKey().defaultRandom(),
   slug: text('slug').notNull().unique(),
   name: text('name').notNull(),
-  adminTokenHash: text('admin_token_hash').notNull(),
+  adminTokenHash: text('admin_token_hash').notNull().unique(),
   /** Monto sugerido en colones; sin decimales. */
   budgetAmount: integer('budget_amount'),
   exchangeDate: date('exchange_date'),

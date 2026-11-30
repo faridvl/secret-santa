@@ -53,6 +53,8 @@ export const TEXT = {
       DUPLICATE_NAME: 'groups.errors.duplicateName',
       DUPLICATE_EXCLUSION: 'groups.errors.duplicateExclusion',
       SAME_PARTICIPANT: 'groups.errors.sameParticipant',
+      PARTICIPANTS_LIMIT_REACHED: 'groups.errors.participantsLimitReached',
+      EXCLUSIONS_LIMIT_REACHED: 'groups.errors.exclusionsLimitReached',
     },
     VALIDATION: {
       BUDGET_INVALID: 'groups.validation.budgetInvalid',

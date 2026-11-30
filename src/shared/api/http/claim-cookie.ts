@@ -5,6 +5,15 @@ export function claimCookieName(slug: string): string {
   return `${COOKIE_PREFIX}${slug}`;
 }
 
+/** Una cookie mal codificada (`%E0`) cuenta como ausente en vez de romper la petición. */
+function safeDecode(value: string): string | null {
+  try {
+    return decodeURIComponent(value);
+  } catch {
+    return null;
+  }
+}
+
 /** Lee la cookie de reclamo del grupo desde el header `Cookie`; null si no viene. */
 export function readClaimToken(request: Request, slug: string): string | null {
   const header = request.headers.get('cookie');
@@ -14,7 +23,7 @@ export function readClaimToken(request: Request, slug: string): string | null {
     const separator = part.indexOf('=');
     if (separator === -1) continue;
     if (part.slice(0, separator).trim() === name) {
-      return decodeURIComponent(part.slice(separator + 1).trim()) || null;
+      return safeDecode(part.slice(separator + 1).trim()) || null;
     }
   }
   return null;

@@ -18,10 +18,10 @@ Respuesta exitosa: `{ "data": ... }` (204 sin cuerpo). Error: `{ "message", "cod
 |---|---|---|
 | `GET /admin/{token}` | | Grupo, participantes (con `claimed`) y exclusiones. Sin quién le regala a quién |
 | `PATCH /admin/{token}` | `{ name?, budgetAmount?, exchangeDate? }` | Permitido aun sorteado |
-| `POST /admin/{token}/participants` | `{ name }` | 201. 409 `DUPLICATE_NAME`; 409 `GROUP_ALREADY_DRAWN` |
+| `POST /admin/{token}/participants` | `{ name }` | 201. 409 `DUPLICATE_NAME`; 409 `GROUP_ALREADY_DRAWN`; 409 `GROUP_LIMIT_REACHED` (100 participantes) |
 | `DELETE /admin/{token}/participants/{id}` | | 204. 409 `GROUP_ALREADY_DRAWN` |
-| `POST /admin/{token}/participants/{id}/release` | | 204. Borra hash y `claimed_at`; conserva la lista de deseos |
-| `POST /admin/{token}/exclusions` | `{ participantAId, participantBId }` | 201. 400 si A=B; 404 si alguno es de otro grupo; 409 `DUPLICATE_EXCLUSION` (cualquier orden); 409 `GROUP_ALREADY_DRAWN` |
+| `POST /admin/{token}/participants/{id}/release` | | 204. Borra hash y `claimed_at`; conserva la lista de deseos. 409 `GROUP_ALREADY_DRAWN` si ya se sorteó |
+| `POST /admin/{token}/exclusions` | `{ participantAId, participantBId }` | 201. 400 si A=B; 404 si alguno es de otro grupo; 409 `DUPLICATE_EXCLUSION` (cualquier orden, también por índice único); 409 `GROUP_ALREADY_DRAWN`; 409 `GROUP_LIMIT_REACHED` (300 exclusiones) |
 | `DELETE /admin/{token}/exclusions/{id}` | | 204. 409 `GROUP_ALREADY_DRAWN` |
 | `POST /admin/{token}/draw` | | 409 `GROUP_ALREADY_DRAWN`; 409 `DRAW_CONFLICT`; 422 `DRAW_MIN_PARTICIPANTS`; 422 `DRAW_IMPOSSIBLE` |
 | `POST /admin/{token}/undo-draw` | | 409 `GROUP_NOT_DRAWN` si no había sorteo |

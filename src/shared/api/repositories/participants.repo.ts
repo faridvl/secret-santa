@@ -1,4 +1,4 @@
-import { and, asc, eq, exists, isNull, sql } from 'drizzle-orm';
+import { and, asc, count, eq, exists, isNull, sql } from 'drizzle-orm';
 import type { Database } from '@/db/client';
 import { groups, participants } from '@/db/schema';
 
@@ -69,6 +69,14 @@ export async function findParticipantInGroup(
     .from(participants)
     .where(and(eq(participants.id, participantId), eq(participants.groupId, groupId)));
   return row;
+}
+
+export async function countParticipants(db: Database, groupId: string): Promise<number> {
+  const [row] = await db
+    .select({ total: count() })
+    .from(participants)
+    .where(eq(participants.groupId, groupId));
+  return row.total;
 }
 
 /** Sin fila si el nombre ya existía en el grupo (índice único sobre `name_key`). */

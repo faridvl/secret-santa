@@ -52,7 +52,9 @@
       "groupNotDrawn": "El sorteo todavía no se ha hecho.",
       "duplicateName": "Ya hay alguien con ese nombre en el grupo.",
       "duplicateExclusion": "Esa exclusión ya existe.",
-      "sameParticipant": "Elige a dos personas distintas."
+      "sameParticipant": "Elige a dos personas distintas.",
+      "participantsLimitReached": "Este grupo llegó al máximo de {{max}} personas.",
+      "exclusionsLimitReached": "Este grupo llegó al máximo de {{max}} exclusiones."
     },
     "validation": {
       "budgetInvalid": "Escribe un monto entero en colones, mayor que cero.",

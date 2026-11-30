@@ -22,6 +22,8 @@ export enum ErrorCode {
   GROUP_NOT_DRAWN = 'GROUP_NOT_DRAWN',
   DUPLICATE_NAME = 'DUPLICATE_NAME',
   DUPLICATE_EXCLUSION = 'DUPLICATE_EXCLUSION',
+  /** El grupo llegó al máximo de participantes o de exclusiones. */
+  GROUP_LIMIT_REACHED = 'GROUP_LIMIT_REACHED',
 }
 
 export const ERROR_HTTP_STATUS: Record<ErrorCode, HttpStatus> = {
@@ -39,6 +41,7 @@ export const ERROR_HTTP_STATUS: Record<ErrorCode, HttpStatus> = {
   [ErrorCode.GROUP_NOT_DRAWN]: HttpStatus.CONFLICT,
   [ErrorCode.DUPLICATE_NAME]: HttpStatus.CONFLICT,
   [ErrorCode.DUPLICATE_EXCLUSION]: HttpStatus.CONFLICT,
+  [ErrorCode.GROUP_LIMIT_REACHED]: HttpStatus.CONFLICT,
 };
 
 /** Error de negocio lanzado por services y repositories; el mensaje ya es texto visible. */

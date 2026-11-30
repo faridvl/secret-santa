@@ -44,8 +44,8 @@ sortear. Los reclamos se conservan.
 ## Mínimo 3 participantes y nombres únicos (2026-11-30)
 
 Con 2 personas el sorteo es trivial (se tocan entre sí). Los nombres son únicos dentro del grupo,
-comparados sin distinguir mayúsculas ni espacios de los bordes (índice único sobre
-`lower(trim(name))`).
+comparados sin distinguir mayúsculas, tildes ni espacios sobrantes (índice único sobre
+`(group_id, name_key)`, ver "Nombres duplicados por `name_key`").
 
 ## Exclusiones bidireccionales (2026-11-30)
 
@@ -113,3 +113,28 @@ nada: las migraciones se aplican al arrancar `dev`.
 El sorteo usa emparejamiento bipartito (Kuhn) con dadores y candidatos barajados: si no hay emparejamiento perfecto lanza `DRAW_IMPOSSIBLE` de inmediato y, si lo hay, la asignación sale del propio emparejamiento (sin backtracking, sin tope de pasos). La distribución no es uniforme sobre todas las asignaciones válidas, pero es suficiente para un amigo secreto.
 
 Cada `setReceiverQuery` solo actualiza si el grupo sigue sin sortear y van ordenados por id. `markGroupDrawnQuery` marca solo si `drawn_at` es nulo y los participantes con receptor son todos los del grupo e iguales a las asignaciones calculadas; sin fila marcada el servicio responde `GROUP_ALREADY_DRAWN` (otro sorteo ganó) o limpia lo escrito y responde `DRAW_CONFLICT` (409, cambiaron los participantes). `runBatch` sin `batch` (PGlite) encola los lotes por base para comportarse como la transacción de Neon. La ruta del sorteo declara `maxDuration = 10`.
+
+## Después del sorteo no se libera un nombre (2026-11-30)
+
+`release` responde 409 `GROUP_ALREADY_DRAWN` con el grupo sorteado: para cambiar algo hay que deshacer el
+sorteo. Liberar permitía que cualquiera, incluido el admin, reclamara ese nombre y viera la asignación.
+
+## Sortear con nombres sin reclamar sigue permitido (2026-11-30)
+
+El API no lo impide. La pantalla del admin avisará quiénes faltan por reclamar y pedirá confirmación
+antes de sortear (pendiente en la UI).
+
+## Topes por grupo y cierre de la base (2026-11-30)
+
+Máximo 100 participantes y 300 exclusiones (`group-limits.ts`); pasarse es 409 `GROUP_LIMIT_REACHED`. El
+tope se revisa antes de insertar, sin candado: dos altas simultáneas justo en el límite podrían pasarlo por
+una o dos filas, algo aceptable para este uso. La migración `0002` agrega el índice único del par de
+exclusión sin orden (`group_id, least(a, b), greatest(a, b)`, generado por drizzle-kit desde el esquema) y el
+único de `groups.admin_token_hash`; `insertExclusion` usa `onConflictDoNothing` y sin fila responde
+`DUPLICATE_EXCLUSION`.
+
+## Logs de errores sin datos sensibles (2026-11-30)
+
+`withErrorHandling` registra solo `name`, `code` y `message`; de un error de base, un mensaje fijo y el
+código de Postgres. Nunca la consulta ni sus parámetros (revelarían quién le regala a quién). Una cookie
+`ss_{slug}` mal codificada se trata como ausente.
