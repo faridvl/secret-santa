@@ -10,11 +10,11 @@ import { TEXT } from '@/static/texts/i18n';
 
 const DIGITS_ONLY = /^\d+$/;
 
-function requiredText(t: TFunction, maxLength: number) {
+function requiredText(t: TFunction, maxLength: number, requiredMessage?: string) {
   return z
     .string()
     .trim()
-    .min(1, t(TEXT.GENERAL.VALIDATION.REQUIRED))
+    .min(1, requiredMessage ?? t(TEXT.GENERAL.VALIDATION.REQUIRED))
     .max(maxLength, t(TEXT.GENERAL.VALIDATION.MAX_LENGTH, { max: maxLength }));
 }
 
@@ -31,16 +31,20 @@ export function buildGroupFormSchema(t: TFunction) {
           (DIGITS_ONLY.test(value) && Number(value) > 0 && Number(value) <= BUDGET_MAX_AMOUNT),
         t(TEXT.GROUPS.VALIDATION.BUDGET_INVALID),
       ),
-    exchangeDate: z.string().refine((value) => value === '' || z.iso.date().safeParse(value).success, {
-      message: t(TEXT.GROUPS.VALIDATION.DATE_INVALID),
-    }),
+    exchangeDate: z
+      .string()
+      .refine((value) => value === '' || z.iso.date().safeParse(value).success, {
+        message: t(TEXT.GROUPS.VALIDATION.DATE_INVALID),
+      }),
   });
 }
 
 export type GroupFormValues = z.infer<ReturnType<typeof buildGroupFormSchema>>;
 
 export function buildParticipantFormSchema(t: TFunction) {
-  return z.object({ name: requiredText(t, PARTICIPANT_NAME_MAX_LENGTH) });
+  return z.object({
+    name: requiredText(t, PARTICIPANT_NAME_MAX_LENGTH, t(TEXT.ADMIN.PARTICIPANTS.NAME_REQUIRED)),
+  });
 }
 
 export type ParticipantFormValues = z.infer<ReturnType<typeof buildParticipantFormSchema>>;
@@ -63,7 +67,10 @@ export function buildWishlistFormSchema(t: TFunction) {
   return z.object({
     wishlist: z
       .string()
-      .max(WISHLIST_MAX_LENGTH, t(TEXT.GENERAL.VALIDATION.MAX_LENGTH, { max: WISHLIST_MAX_LENGTH })),
+      .max(
+        WISHLIST_MAX_LENGTH,
+        t(TEXT.GENERAL.VALIDATION.MAX_LENGTH, { max: WISHLIST_MAX_LENGTH }),
+      ),
   });
 }
 

@@ -9,6 +9,7 @@ import {
   useAddExclusionMutation,
   useRemoveExclusionMutation,
 } from '@/shared/api/mutations/groups/admin-group-mutations';
+import { sortByName } from '@/shared/utils/sort-participants';
 import { getErrorMessage } from '@/shared/errors/client-error-message';
 import {
   buildExclusionFormSchema,
@@ -62,6 +63,7 @@ export function useExclusionsSection(token: string, group: AdminGroup) {
 
   return {
     form,
+    participants: sortByName(group.participants),
     pairs,
     isAdding,
     openAdd,

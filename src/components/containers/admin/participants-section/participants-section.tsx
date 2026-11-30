@@ -2,9 +2,9 @@
 
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { LockOpen, Plus, X } from 'lucide-react';
+import { Plus, X } from 'lucide-react';
 import { Badge, BadgeTone } from '@/components/common/badge/badge';
-import { Button } from '@/components/common/button/button';
+import { Button, ButtonVariant } from '@/components/common/button/button';
 import { Card } from '@/components/common/card/card';
 import { ConfirmDialog } from '@/components/common/confirm-dialog/confirm-dialog';
 import { inputBaseClasses } from '@/components/common/input/form-field';
@@ -27,8 +27,10 @@ export const ParticipantsSection: React.FC<ParticipantsSectionProps> = ({ token,
   const { t } = useTranslation();
   const {
     form,
+    participants,
     addParticipant,
     isAdding,
+    isNameEmpty,
     isLocked,
     participantToRelease,
     participantToRemove,
@@ -49,13 +51,13 @@ export const ParticipantsSection: React.FC<ParticipantsSectionProps> = ({ token,
         {t(TEXT.ADMIN.PARTICIPANTS.TITLE)}
       </Typography>
 
-      {group.participants.length === 0 ? (
+      {participants.length === 0 ? (
         <Typography variant={TypographyVariant.HELPER}>
           {t(TEXT.ADMIN.PARTICIPANTS.EMPTY)}
         </Typography>
       ) : (
         <ul className="flex flex-col divide-y divide-ink-100">
-          {group.participants.map((participant) => (
+          {participants.map((participant) => (
             <li key={participant.id} className="flex items-center gap-2 py-1">
               <Typography
                 variant={TypographyVariant.BODY}
@@ -69,25 +71,29 @@ export const ParticipantsSection: React.FC<ParticipantsSectionProps> = ({ token,
                   ? t(TEXT.ADMIN.PARTICIPANTS.CLAIMED)
                   : t(TEXT.ADMIN.PARTICIPANTS.PENDING)}
               </Badge>
-              {participant.claimed && (
-                <button
-                  type="button"
-                  onClick={() => askRelease(participant)}
-                  aria-label={t(TEXT.ADMIN.PARTICIPANTS.RELEASE_ARIA, { name: participant.name })}
-                  className={ICON_BUTTON_CLASSES}
-                >
-                  <LockOpen className="h-5 w-5" aria-hidden />
-                </button>
-              )}
               {!isLocked && (
-                <button
-                  type="button"
-                  onClick={() => askRemove(participant)}
-                  aria-label={t(TEXT.ADMIN.PARTICIPANTS.REMOVE_ARIA, { name: participant.name })}
-                  className={ICON_BUTTON_CLASSES}
-                >
-                  <X className="h-5 w-5" aria-hidden />
-                </button>
+                <div className="flex shrink-0 items-center gap-3">
+                  {participant.claimed && (
+                    <Button
+                      variant={ButtonVariant.GHOST}
+                      onClick={() => askRelease(participant)}
+                      aria-label={t(TEXT.ADMIN.PARTICIPANTS.RELEASE_ARIA, {
+                        name: participant.name,
+                      })}
+                      className="px-3"
+                    >
+                      {t(TEXT.ADMIN.PARTICIPANTS.RELEASE)}
+                    </Button>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => askRemove(participant)}
+                    aria-label={t(TEXT.ADMIN.PARTICIPANTS.REMOVE_ARIA, { name: participant.name })}
+                    className={ICON_BUTTON_CLASSES}
+                  >
+                    <X className="h-5 w-5" aria-hidden />
+                  </button>
+                </div>
               )}
             </li>
           ))}
@@ -108,11 +114,14 @@ export const ParticipantsSection: React.FC<ParticipantsSectionProps> = ({ token,
               placeholder={t(TEXT.ADMIN.PARTICIPANTS.ADD_PLACEHOLDER)}
               maxLength={PARTICIPANT_NAME_MAX_LENGTH}
               autoComplete="off"
+              readOnly={isAdding}
+              aria-busy={isAdding}
               className={tailwind(inputBaseClasses, 'min-w-0 flex-1')}
             />
             <Button
               type="submit"
               isLoading={isAdding}
+              disabled={isNameEmpty}
               aria-label={t(TEXT.ADMIN.PARTICIPANTS.ADD_ARIA)}
               icon={<Plus className="h-5 w-5" aria-hidden />}
               className="w-11 shrink-0 px-0"

@@ -18,7 +18,8 @@ import { TEXT } from '@/static/texts/i18n';
 
 export const CreateGroup: React.FC = () => {
   const { t } = useTranslation();
-  const { form, submit, isLoading, createdGroup, adminPath, adminLink } = useCreateGroup();
+  const { form, submit, createdRef, createAnother, isLoading, createdGroup, adminPath, adminLink } =
+    useCreateGroup();
 
   return (
     <PageShell heading={t(TEXT.GENERAL.APP_NAME)} icon={<Gift className="h-5 w-5" aria-hidden />}>
@@ -31,38 +32,43 @@ export const CreateGroup: React.FC = () => {
         </Typography>
       </div>
 
-      <FormProvider {...form}>
-        <form onSubmit={submit} noValidate className="flex flex-col gap-4">
-          <FormField
-            name="name"
-            label={t(TEXT.HOME.FORM.NAME_LABEL)}
-            placeholder={t(TEXT.HOME.FORM.NAME_PLACEHOLDER)}
-            maxLength={GROUP_NAME_MAX_LENGTH}
-            autoComplete="off"
-          />
-          <FormField
-            name="budget"
-            label={t(TEXT.HOME.FORM.BUDGET_LABEL)}
-            hint={t(TEXT.HOME.FORM.BUDGET_HINT)}
-            inputMode="numeric"
-            optional
-          />
-          <FormField
-            name="exchangeDate"
-            type="date"
-            label={t(TEXT.HOME.FORM.DATE_LABEL)}
-            optional
-          />
-          <Button type="submit" isLoading={isLoading}>
-            {t(TEXT.HOME.FORM.SUBMIT)}
-          </Button>
-        </form>
-      </FormProvider>
+      {!createdGroup && (
+        <FormProvider {...form}>
+          <form onSubmit={submit} noValidate className="flex flex-col gap-4">
+            <FormField
+              name="name"
+              label={t(TEXT.HOME.FORM.NAME_LABEL)}
+              placeholder={t(TEXT.HOME.FORM.NAME_PLACEHOLDER)}
+              maxLength={GROUP_NAME_MAX_LENGTH}
+              autoComplete="off"
+            />
+            <FormField
+              name="budget"
+              label={t(TEXT.HOME.FORM.BUDGET_LABEL)}
+              hint={t(TEXT.HOME.FORM.BUDGET_HINT)}
+              inputMode="numeric"
+              prefix={t(TEXT.HOME.FORM.BUDGET_PREFIX)}
+              optional
+            />
+            <FormField
+              name="exchangeDate"
+              type="date"
+              label={t(TEXT.HOME.FORM.DATE_LABEL)}
+              optional
+            />
+            <Button type="submit" isLoading={isLoading}>
+              {t(TEXT.HOME.FORM.SUBMIT)}
+            </Button>
+          </form>
+        </FormProvider>
+      )}
 
       {createdGroup && adminPath && adminLink && (
         <section
+          ref={createdRef}
+          tabIndex={-1}
           aria-live="polite"
-          className="flex flex-col gap-4 rounded-card border border-pine-200 bg-pine-50 p-4"
+          className="flex outline-none flex-col gap-4 rounded-card border border-pine-200 bg-pine-50 p-4"
         >
           <Typography variant={TypographyVariant.SUBTITLE} className="text-pine-700">
             {t(TEXT.HOME.CREATED.TITLE)}
@@ -77,6 +83,9 @@ export const CreateGroup: React.FC = () => {
               {t(TEXT.HOME.CREATED.ADMIN_BUTTON)}
             </ButtonLink>
           </div>
+          <Button variant={ButtonVariant.SECONDARY} onClick={createAnother}>
+            {t(TEXT.HOME.CREATED.ANOTHER)}
+          </Button>
         </section>
       )}
     </PageShell>

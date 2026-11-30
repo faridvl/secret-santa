@@ -40,6 +40,8 @@ interface FormFieldProps {
   autoComplete?: React.InputHTMLAttributes<HTMLInputElement>['autoComplete'];
   /** Botón de ícono dentro del campo, a la derecha (posicionado `absolute`, ancho `w-11`). */
   endAdornment?: React.ReactNode;
+  /** Texto fijo dentro del campo, a la izquierda (por ejemplo la moneda). */
+  prefix?: string;
 }
 
 /** Campo de formulario conectado a react-hook-form: debe vivir dentro de un `FormProvider`. */
@@ -59,6 +61,7 @@ export const FormField: React.FC<FormFieldProps> = ({
   inputMode,
   autoComplete,
   endAdornment,
+  prefix,
 }) => {
   const { t } = useTranslation();
   const {
@@ -79,6 +82,7 @@ export const FormField: React.FC<FormFieldProps> = ({
     inputBaseClasses,
     as === FormFieldElement.TEXTAREA && 'min-h-[88px] resize-none',
     Boolean(endAdornment) && 'pr-11',
+    Boolean(prefix) && 'pl-8',
     error && 'border-danger focus:border-danger focus:ring-danger/20',
   );
 
@@ -124,6 +128,14 @@ export const FormField: React.FC<FormFieldProps> = ({
       </label>
 
       <div className="relative">
+        {prefix && (
+          <span
+            aria-hidden
+            className="pointer-events-none absolute inset-y-0 left-3 flex items-center text-base text-ink-500"
+          >
+            {prefix}
+          </span>
+        )}
         {renderControl()}
         {endAdornment}
       </div>

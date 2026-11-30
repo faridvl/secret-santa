@@ -1,7 +1,8 @@
 'use client';
 
-import { useState } from 'react';
-import { useForm } from 'react-hook-form';
+import type React from 'react';
+import { useMemo, useRef, useState } from 'react';
+import { useForm, useWatch } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
@@ -15,6 +16,7 @@ import {
   buildParticipantFormSchema,
   type ParticipantFormValues,
 } from '@/shared/forms/group-form-schemas';
+import { sortByName } from '@/shared/utils/sort-participants';
 import { TEXT } from '@/static/texts/i18n';
 import type { AdminGroup } from '@/types/groups/group.types';
 
@@ -36,14 +38,30 @@ export function useParticipantsSection(token: string, group: AdminGroup) {
     defaultValues: { name: '' },
   });
 
-  const addParticipant = form.handleSubmit(async (values) => {
+  const nameValue = useWatch({ control: form.control, name: 'name' });
+  const participants = useMemo(() => sortByName(group.participants), [group.participants]);
+  const isSavingRef = useRef(false);
+
+  const submitName = form.handleSubmit(async (values) => {
     try {
       await addMutation.mutateAsync({ name: values.name });
       form.reset({ name: '' });
     } catch (error) {
       toast.error(getErrorMessage(error, t));
+    } finally {
+      form.setFocus('name');
     }
   });
+
+  // La ref cierra la ventana entre el Enter y el render que marca la mutación como pendiente.
+  const addParticipant = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (isSavingRef.current) return;
+    isSavingRef.current = true;
+    void submitName(event).finally(() => {
+      isSavingRef.current = false;
+    });
+  };
 
   const confirmRelease = async () => {
     if (!participantToRelease) return;
@@ -70,8 +88,10 @@ export function useParticipantsSection(token: string, group: AdminGroup) {
 
   return {
     form,
+    participants,
     addParticipant,
     isAdding: addMutation.isPending,
+    isNameEmpty: nameValue.trim() === '',
     isLocked: group.drawnAt !== null,
     participantToRelease,
     participantToRemove,

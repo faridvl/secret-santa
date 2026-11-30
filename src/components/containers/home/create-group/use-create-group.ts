@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useTranslation } from 'react-i18next';
@@ -21,6 +21,7 @@ const EMPTY_FORM: GroupFormValues = { name: '', budget: '', exchangeDate: '' };
 export function useCreateGroup() {
   const { t } = useTranslation();
   const [createdGroup, setCreatedGroup] = useState<(CreatedGroup & { name: string }) | null>(null);
+  const createdRef = useRef<HTMLElement>(null);
   const createGroupMutation = useCreateGroupMutation();
 
   const form = useForm<GroupFormValues>({
@@ -38,9 +39,20 @@ export function useCreateGroup() {
     }
   });
 
+  useEffect(() => {
+    if (createdGroup) createdRef.current?.focus();
+  }, [createdGroup]);
+
+  const createAnother = () => {
+    form.reset(EMPTY_FORM);
+    setCreatedGroup(null);
+  };
+
   return {
     form,
     submit,
+    createdRef,
+    createAnother,
     isLoading: createGroupMutation.isPending,
     createdGroup,
     adminPath: createdGroup ? routesApp.admin(createdGroup.adminToken) : null,

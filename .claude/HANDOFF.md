@@ -20,7 +20,9 @@ de TanStack Query (contrato en `.claude/ENDPOINTS.md`). Services probados con vi
 
 Ronda 1 de correcciones (revisión de seguridad): sorteo hecho (5cacd24) y backend hecho (liberar bloqueado
 tras sortear, cookie malformada, migración 0002 con índices únicos, topes 100/300, logs sin SQL). Falta la
-UI (aviso de nombres sin reclamar antes de sortear, error `GROUP_LIMIT_REACHED`) y QA.
+UI (aviso de nombres sin reclamar antes de sortear) y QA.
+Parte 1 de 3 de pantallas hecha: portada ("Crear otro grupo", prefijo ₡) y participantes del admin (Liberar con
+separación, sin acciones tras sortear, orden alfabético compartido, agregar con Enter rápido). Faltan partes 2 y 3.
 
 ## Qué sigue
 

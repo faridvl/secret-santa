@@ -24,6 +24,7 @@ export const ExclusionsSection: React.FC<ExclusionsSectionProps> = ({ token, gro
   const { t } = useTranslation();
   const {
     form,
+    participants,
     pairs,
     isAdding,
     openAdd,
@@ -35,7 +36,7 @@ export const ExclusionsSection: React.FC<ExclusionsSectionProps> = ({ token, gro
     isLocked,
   } = useExclusionsSection(token, group);
 
-  const options = group.participants.map((participant) => (
+  const options = participants.map((participant) => (
     <option key={participant.id} value={participant.id}>
       {participant.name}
     </option>
