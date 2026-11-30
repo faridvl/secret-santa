@@ -6,6 +6,8 @@ import { GROUP_QUERY_KEYS } from '@/shared/api/querys/groups/group-query';
 import type {
   AddExclusionPayload,
   AddParticipantPayload,
+  AddParticipantsBulkPayload,
+  AddParticipantsBulkResult,
   AdminExclusion,
   AdminGroup,
   AdminParticipant,
@@ -40,6 +42,15 @@ export function useUpdateGroupMutation(token: string, slug?: string) {
 export function useAddParticipantMutation(token: string, slug?: string) {
   return useAdminChange(token, slug, (payload: AddParticipantPayload) =>
     apiServiceClient.post<AdminParticipant>(API_ENDPOINTS.admin.participants(token), payload),
+  );
+}
+
+export function useAddParticipantsBulkMutation(token: string, slug?: string) {
+  return useAdminChange(token, slug, (payload: AddParticipantsBulkPayload) =>
+    apiServiceClient.post<AddParticipantsBulkResult>(
+      API_ENDPOINTS.admin.participantsBulk(token),
+      payload,
+    ),
   );
 }
 

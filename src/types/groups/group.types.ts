@@ -71,6 +71,15 @@ export interface AddParticipantPayload {
   name: string;
 }
 
+export interface AddParticipantsBulkPayload {
+  names: string[];
+}
+
+export interface AddParticipantsBulkResult {
+  added: string[];
+  skipped: string[];
+}
+
 export interface ClaimPayload {
   participantId: string;
 }

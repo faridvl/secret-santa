@@ -4,7 +4,12 @@ import { GROUP_MAX_EXCLUSIONS, GROUP_MAX_PARTICIPANTS } from '@/shared/constants
 import { ErrorCode } from '@/shared/errors/app-error';
 import { createTestDb } from '@/test/test-db';
 import { insertExclusion } from '../repositories/exclusions.repo';
-import { addExclusion, addParticipant, releaseName } from './admin-participants.service';
+import {
+  addExclusion,
+  addParticipant,
+  addParticipantsBulk,
+  releaseName,
+} from './admin-participants.service';
 import { claimName } from './claims.service';
 import { createGroup, drawGroup, undoDrawGroup } from './groups.service';
 
@@ -116,3 +121,27 @@ async function fillExclusions(adminToken: string, ids: string[]): Promise<number
   }
   return total;
 }
+
+describe('agregar varios nombres', () => {
+  it('agrega los nuevos, salta repetidos y existentes, y es todo o nada con los topes', async () => {
+    const { adminToken } = await createGroup(db, { name: 'Lista' });
+    await addParticipant(db, adminToken, 'Ana');
+
+    const result = await addParticipantsBulk(db, adminToken, [
+      ' Beto ',
+      'ana',
+      '',
+      'Carla',
+      'BETO',
+    ]);
+    expect(result).toEqual({ added: ['Beto', 'Carla'], skipped: ['ana', 'BETO'] });
+
+    await expect(addParticipantsBulk(db, adminToken, ['x'.repeat(61)])).rejects.toMatchObject({
+      code: ErrorCode.VALIDATION,
+    });
+
+    const many = Array.from({ length: GROUP_MAX_PARTICIPANTS }, (_, index) => `Nuevo ${index}`);
+    await expectCode(addParticipantsBulk(db, adminToken, many), ErrorCode.GROUP_LIMIT_REACHED);
+    expect((await addParticipantsBulk(db, adminToken, ['Diego'])).added).toEqual(['Diego']);
+  });
+});

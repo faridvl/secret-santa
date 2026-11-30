@@ -55,6 +55,7 @@
       "duplicateExclusion": "Esa exclusión ya existe.",
       "sameParticipant": "Elige a dos personas distintas.",
       "participantsLimitReached": "Este grupo llegó al máximo de {{max}} personas.",
+      "bulkNameTooLong": "El nombre «{{name}}» pasa de {{max}} caracteres. No se agregó ninguno.",
       "exclusionsLimitReached": "Este grupo llegó al máximo de {{max}} exclusiones."
     },
     "validation": {
@@ -133,7 +134,15 @@
       "releaseSuccess": "Nombre liberado",
       "removeTitle": "¿Quitar a {{name}}?",
       "removeDescription": "Se saca del grupo junto con sus exclusiones.",
-      "removeConfirm": "Sí, quitar"
+      "removeConfirm": "Sí, quitar",
+      "bulkOpen": "Pegar una lista",
+      "bulkLabel": "Lista de nombres",
+      "bulkPlaceholder": "Un nombre por línea",
+      "bulkSubmit": "Agregar todos ({{count}})",
+      "bulkCancel": "Cancelar",
+      "bulkAdded_one": "Se agregó {{count}} nombre",
+      "bulkAdded_other": "Se agregaron {{count}} nombres",
+      "bulkSkipped": "Ya estaban: {{names}}"
     },
     "exclusions": {
       "title": "No se pueden tocar",

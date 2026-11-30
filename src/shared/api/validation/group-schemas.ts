@@ -4,6 +4,7 @@ import { getT } from '@/shared/i18n/server';
 import { TEXT } from '@/static/texts/i18n';
 import {
   BUDGET_MAX_AMOUNT,
+  GROUP_MAX_PARTICIPANTS,
   GROUP_NAME_MAX_LENGTH,
   PARTICIPANT_NAME_MAX_LENGTH,
   WISHLIST_MAX_LENGTH,
@@ -52,6 +53,18 @@ export function buildUpdateGroupSchema() {
 
 export function buildParticipantSchema() {
   return z.object({ name: requiredText(PARTICIPANT_NAME_MAX_LENGTH) });
+}
+
+export function buildBulkParticipantsSchema() {
+  const t = getT();
+  return z.object({
+    names: z
+      .array(z.string(t(TEXT.GENERAL.VALIDATION.INVALID)), t(TEXT.GENERAL.VALIDATION.INVALID))
+      .max(
+        GROUP_MAX_PARTICIPANTS,
+        t(TEXT.GROUPS.ERRORS.PARTICIPANTS_LIMIT_REACHED, { max: GROUP_MAX_PARTICIPANTS }),
+      ),
+  });
 }
 
 export function buildWishlistSchema() {

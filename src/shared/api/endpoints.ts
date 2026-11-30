@@ -8,6 +8,7 @@ export const API_ENDPOINTS = {
   admin: {
     detail: (token: string) => `/admin/${token}`,
     participants: (token: string) => `/admin/${token}/participants`,
+    participantsBulk: (token: string) => `/admin/${token}/participants/bulk`,
     participant: (token: string, participantId: string) =>
       `/admin/${token}/participants/${participantId}`,
     releaseParticipant: (token: string, participantId: string) =>

@@ -16,6 +16,8 @@ import { TEXT } from '@/static/texts/i18n';
 import { tailwind } from '@/utils/tailwind-utils';
 import type { AdminGroup } from '@/types/groups/group.types';
 
+const BULK_TEXTAREA_ROWS = 6;
+
 const ICON_BUTTON_CLASSES =
   'flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-ink-500 hover:bg-cream-200';
 
@@ -38,6 +40,14 @@ export const ParticipantsSection: React.FC<ParticipantsSectionProps> = ({
     participants,
     addParticipant,
     isNameEmpty,
+    isBulkOpen,
+    bulkText,
+    bulkCount,
+    isBulkSaving,
+    openBulk,
+    closeBulk,
+    changeBulkText,
+    submitBulk,
     isLocked,
     participantToRelease,
     participantToRemove,
@@ -145,6 +155,39 @@ export const ParticipantsSection: React.FC<ParticipantsSectionProps> = ({
           </div>
           {nameError && <Typography variant={TypographyVariant.ERROR}>{nameError}</Typography>}
         </form>
+      )}
+
+      {!isLocked && !isBulkOpen && (
+        <Button variant={ButtonVariant.GHOST} onClick={openBulk} className="self-start px-3">
+          {t(TEXT.ADMIN.PARTICIPANTS.BULK_OPEN)}
+        </Button>
+      )}
+
+      {!isLocked && isBulkOpen && (
+        <div className="flex flex-col gap-2">
+          <textarea
+            value={bulkText}
+            onChange={(event) => changeBulkText(event.target.value)}
+            aria-label={t(TEXT.ADMIN.PARTICIPANTS.BULK_LABEL)}
+            placeholder={t(TEXT.ADMIN.PARTICIPANTS.BULK_PLACEHOLDER)}
+            rows={BULK_TEXTAREA_ROWS}
+            autoComplete="off"
+            className={tailwind(inputBaseClasses, 'resize-none')}
+          />
+          <div className="flex gap-2">
+            <Button
+              onClick={submitBulk}
+              disabled={bulkCount === 0}
+              isLoading={isBulkSaving}
+              className="flex-1"
+            >
+              {t(TEXT.ADMIN.PARTICIPANTS.BULK_SUBMIT, { count: bulkCount })}
+            </Button>
+            <Button variant={ButtonVariant.GHOST} onClick={closeBulk} disabled={isBulkSaving}>
+              {t(TEXT.ADMIN.PARTICIPANTS.BULK_CANCEL)}
+            </Button>
+          </div>
+        </div>
       )}
 
       <ConfirmDialog

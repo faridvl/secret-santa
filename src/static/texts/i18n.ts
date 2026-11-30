@@ -55,6 +55,7 @@ export const TEXT = {
       DUPLICATE_EXCLUSION: 'groups.errors.duplicateExclusion',
       SAME_PARTICIPANT: 'groups.errors.sameParticipant',
       PARTICIPANTS_LIMIT_REACHED: 'groups.errors.participantsLimitReached',
+      BULK_NAME_TOO_LONG: 'groups.errors.bulkNameTooLong',
       EXCLUSIONS_LIMIT_REACHED: 'groups.errors.exclusionsLimitReached',
     },
     VALIDATION: {
@@ -125,6 +126,13 @@ export const TEXT = {
       REMOVE_TITLE: 'admin.participants.removeTitle',
       REMOVE_DESCRIPTION: 'admin.participants.removeDescription',
       REMOVE_CONFIRM: 'admin.participants.removeConfirm',
+      BULK_OPEN: 'admin.participants.bulkOpen',
+      BULK_LABEL: 'admin.participants.bulkLabel',
+      BULK_PLACEHOLDER: 'admin.participants.bulkPlaceholder',
+      BULK_SUBMIT: 'admin.participants.bulkSubmit',
+      BULK_CANCEL: 'admin.participants.bulkCancel',
+      BULK_ADDED: 'admin.participants.bulkAdded',
+      BULK_SKIPPED: 'admin.participants.bulkSkipped',
     },
     EXCLUSIONS: {
       TITLE: 'admin.exclusions.title',

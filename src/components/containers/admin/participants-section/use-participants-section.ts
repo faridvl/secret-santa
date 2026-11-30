@@ -6,6 +6,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
 import {
+  useAddParticipantsBulkMutation,
   useReleaseParticipantMutation,
   useRemoveParticipantMutation,
 } from '@/shared/api/mutations/groups/admin-group-mutations';
@@ -14,6 +15,7 @@ import {
   buildParticipantFormSchema,
   type ParticipantFormValues,
 } from '@/shared/forms/group-form-schemas';
+import { parseNamesList } from '@/shared/utils/parse-names-list';
 import { sortByName } from '@/shared/utils/sort-participants';
 import { TEXT } from '@/static/texts/i18n';
 import type { AdminGroup } from '@/types/groups/group.types';
@@ -31,6 +33,10 @@ export function useParticipantsSection(
   );
   const [participantToRemove, setParticipantToRemove] = useState<AdminParticipantItem | null>(null);
 
+  const [isBulkOpen, setIsBulkOpen] = useState(false);
+  const [bulkText, setBulkText] = useState('');
+
+  const bulkMutation = useAddParticipantsBulkMutation(token, group.slug);
   const releaseMutation = useReleaseParticipantMutation(token, group.slug);
   const removeMutation = useRemoveParticipantMutation(token, group.slug);
 
@@ -47,6 +53,27 @@ export function useParticipantsSection(
     form.reset({ name: '' });
     form.setFocus('name');
   });
+
+  const bulkNames = useMemo(() => parseNamesList(bulkText), [bulkText]);
+
+  const closeBulk = () => {
+    setIsBulkOpen(false);
+    setBulkText('');
+  };
+
+  const submitBulk = async () => {
+    if (bulkNames.length === 0) return;
+    try {
+      const { added, skipped } = await bulkMutation.mutateAsync({ names: bulkNames });
+      toast.success(t(TEXT.ADMIN.PARTICIPANTS.BULK_ADDED, { count: added.length }));
+      if (skipped.length > 0) {
+        toast.info(t(TEXT.ADMIN.PARTICIPANTS.BULK_SKIPPED, { names: skipped.join(', ') }));
+      }
+      closeBulk();
+    } catch (error) {
+      toast.error(getErrorMessage(error, t));
+    }
+  };
 
   const confirmRelease = async () => {
     if (!participantToRelease) return;
@@ -76,6 +103,14 @@ export function useParticipantsSection(
     participants,
     addParticipant,
     isNameEmpty: nameValue.trim() === '',
+    isBulkOpen,
+    bulkText,
+    bulkCount: bulkNames.length,
+    isBulkSaving: bulkMutation.isPending,
+    openBulk: () => setIsBulkOpen(true),
+    closeBulk,
+    changeBulkText: setBulkText,
+    submitBulk,
     isLocked: group.drawnAt !== null,
     participantToRelease,
     participantToRemove,

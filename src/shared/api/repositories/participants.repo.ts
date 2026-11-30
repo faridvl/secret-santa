@@ -92,6 +92,27 @@ export async function insertParticipant(
   return row;
 }
 
+export async function listParticipantNameKeys(db: Database, groupId: string): Promise<string[]> {
+  const rows = await db
+    .select({ nameKey: participants.nameKey })
+    .from(participants)
+    .where(eq(participants.groupId, groupId));
+  return rows.map((row) => row.nameKey);
+}
+
+/** Inserta todo en una sola consulta; devuelve solo lo que entró (el resto chocó con el índice único). */
+export async function insertParticipants(
+  db: Database,
+  values: { groupId: string; name: string; nameKey: string }[],
+): Promise<{ id: string; name: string; nameKey: string }[]> {
+  if (values.length === 0) return [];
+  return db
+    .insert(participants)
+    .values(values)
+    .onConflictDoNothing()
+    .returning({ id: participants.id, name: participants.name, nameKey: participants.nameKey });
+}
+
 export async function deleteParticipant(
   db: Database,
   groupId: string,
