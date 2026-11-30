@@ -7,6 +7,8 @@ export const OG_COLORS = {
   brand700: '#7d1a20',
   brand100: '#fbe3e3',
   pine: '#1f6b45',
+  // Solo para el confeti; no existe como token en globals.css.
+  gold: '#d9a441',
   pine700: '#154a30',
   cream: '#faf4e8',
   cream50: '#fffdf8',

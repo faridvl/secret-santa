@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { Gift } from 'lucide-react';
 import { Card } from '@/components/common/card/card';
 import { Typography, TypographyVariant } from '@/components/common/typography/typography';
+import { useConfettiBurst } from '@/components/containers/group/my-result/use-confetti-burst';
 import { GroupSummary } from '@/components/containers/group/group-summary/group-summary';
 import { WishlistEditor } from '@/components/containers/group/wishlist-editor/wishlist-editor';
 import { formatCurrency } from '@/shared/format/format-currency';
@@ -24,6 +25,7 @@ interface MyResultProps {
 export const MyResult: React.FC<MyResultProps> = ({ slug, group, me }) => {
   const { t } = useTranslation();
   const { receiver } = group;
+  useConfettiBurst(group.isDrawn && Boolean(receiver));
 
   if (!group.isDrawn || !receiver) {
     return (
