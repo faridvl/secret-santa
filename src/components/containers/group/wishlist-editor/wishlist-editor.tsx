@@ -19,7 +19,7 @@ interface WishlistEditorProps {
 /** Mi lista de deseos: la ve solo quien me regala. */
 export const WishlistEditor: React.FC<WishlistEditorProps> = ({ slug, initialWishlist }) => {
   const { t } = useTranslation();
-  const { form, submit, length, isLoading } = useWishlistEditor(slug, initialWishlist);
+  const { form, submit, length, isDirty, isLoading } = useWishlistEditor(slug, initialWishlist);
 
   return (
     <>
@@ -32,11 +32,17 @@ export const WishlistEditor: React.FC<WishlistEditorProps> = ({ slug, initialWis
               label={t(TEXT.GROUP.ME.WISHLIST_TITLE)}
               placeholder={t(TEXT.GROUP.ME.WISHLIST_PLACEHOLDER)}
               maxLength={WISHLIST_MAX_LENGTH}
+              enterKeyHint="done"
             />
             <Typography variant={TypographyVariant.HELPER} className="text-right">
               {t(TEXT.GROUP.ME.WISHLIST_COUNTER, { current: length, max: WISHLIST_MAX_LENGTH })}
             </Typography>
-            <Button type="submit" variant={ButtonVariant.SECONDARY} isLoading={isLoading}>
+            <Button
+              type="submit"
+              variant={ButtonVariant.SECONDARY}
+              isLoading={isLoading}
+              disabled={!isDirty}
+            >
               {t(TEXT.GENERAL.BUTTONS.SAVE)}
             </Button>
           </form>

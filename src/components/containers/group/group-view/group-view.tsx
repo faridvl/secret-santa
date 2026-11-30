@@ -19,6 +19,12 @@ export const GroupView: React.FC<GroupViewProps> = ({ slug }) => {
   const { t } = useTranslation();
   const { group, isLoading, isNotFound, isError, refetch } = useGroupView(slug);
 
+  const hasResult = Boolean(group?.me && group.isDrawn && group.receiver);
+  const heading =
+    hasResult && group?.me
+      ? t(TEXT.GROUP.ME.HELLO, { name: group.me.name })
+      : t(TEXT.GENERAL.APP_NAME);
+
   const renderContent = () => {
     if (isLoading) return <PageState kind={PageStateKind.LOADING} />;
     if (isNotFound) {
@@ -41,7 +47,7 @@ export const GroupView: React.FC<GroupViewProps> = ({ slug }) => {
   };
 
   return (
-    <PageShell heading={t(TEXT.GENERAL.APP_NAME)} icon={<Gift className="h-5 w-5" aria-hidden />}>
+    <PageShell heading={heading} icon={<Gift className="h-5 w-5" aria-hidden />}>
       {renderContent()}
     </PageShell>
   );

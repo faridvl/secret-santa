@@ -34,7 +34,7 @@ export const GroupSummary: React.FC<GroupSummaryProps> = ({ group }) => {
 
   return (
     <div className="flex flex-col gap-4">
-      <Typography variant={TypographyVariant.TITLE} as="h1" className="break-words">
+      <Typography variant={TypographyVariant.HEADLINE} as="h1" className="break-words">
         {group.name}
       </Typography>
       {items.length > 0 && (

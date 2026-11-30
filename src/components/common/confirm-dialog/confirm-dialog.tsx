@@ -16,6 +16,8 @@ interface ConfirmDialogProps {
   confirmLabel: string;
   /** Por defecto "Cancelar". */
   cancelLabel?: string;
+  /** El foco inicial va al botón de confirmar y no a la X de cerrar. */
+  focusConfirm?: boolean;
   isLoading?: boolean;
   onConfirm: () => void;
   onCancel: () => void;
@@ -29,6 +31,7 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
   detail,
   confirmLabel,
   cancelLabel,
+  focusConfirm = false,
   isLoading = false,
   onConfirm,
   onCancel,
@@ -45,7 +48,11 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
           <Button variant={ButtonVariant.GHOST} onClick={onCancel} disabled={isLoading}>
             {cancelLabel ?? t(TEXT.GENERAL.BUTTONS.CANCEL)}
           </Button>
-          <Button onClick={onConfirm} isLoading={isLoading}>
+          <Button
+            onClick={onConfirm}
+            isLoading={isLoading}
+            data-initial-focus={focusConfirm ? '' : undefined}
+          >
             {confirmLabel}
           </Button>
         </>

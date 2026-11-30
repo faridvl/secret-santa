@@ -167,17 +167,19 @@
     "date": "Intercambio",
     "claim": {
       "title": "¿Quién eres?",
-      "selectLabel": "Elige tu nombre",
+      "selectLabel": "¿Quién eres?",
       "selectPlaceholder": "Elige tu nombre",
       "hint": "Solo aparecen los nombres que nadie ha elegido.",
-      "noneFree": "Ya no quedan nombres libres. Si no encuentras el tuyo, pídele a quien organiza que libere tu nombre.",
+      "noneFree": "Ya no quedan nombres libres.",
+      "noneFreeHint": "Si tu nombre ya aparece como elegido por error, pídele a quien organiza que lo libere.",
       "confirmTitle": "¿Seguro que eres {{name}}?",
-      "confirmDescription": "Después no podrás cambiarlo.",
+      "confirmDescription": "Después no podrás cambiarlo tú.",
+      "confirmDetail": "Si te equivocas, pídele a quien organiza que libere tu nombre.",
       "confirmButton": "Sí, soy {{name}}"
     },
     "me": {
       "hello": "Hola, {{name}}",
-      "notDrawn": "El sorteo aún no se hace. Cuando lo hagan, aquí vas a ver a quién le toca regalarle.",
+      "notDrawn": "Hola {{name}}, el sorteo aún no se hace. Cuando lo hagan, aquí vas a ver a quién le toca regalarle.",
       "resultEyebrow": "Te toca regalarle a",
       "receiverWishlistTitle": "Lo que le gustaría a {{name}}",
       "receiverWishlistEmpty": "{{name}} todavía no escribió su lista de deseos.",

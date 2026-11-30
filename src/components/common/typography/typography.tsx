@@ -10,6 +10,8 @@ export enum TypographyVariant {
   /** Línea corta en mayúsculas sobre un título. */
   EYEBROW = 'EYEBROW',
   HEADER = 'HEADER',
+  /** Nombre de una entidad (el grupo) bajo la franja de marca: mediano, sin la fuerza de un título. */
+  HEADLINE = 'HEADLINE',
   SUBTITLE = 'SUBTITLE',
   /** Encabezados de tabla y títulos de tarjeta. */
   ACCENT = 'ACCENT',
@@ -30,6 +32,7 @@ const VARIANT_STYLES: Record<TypographyVariant, string> = {
   [TypographyVariant.EYEBROW]:
     'font-semibold text-xs md:text-sm uppercase tracking-[0.25em] text-ink-500',
   [TypographyVariant.HEADER]: 'font-bold text-xl md:text-2xl text-ink-900',
+  [TypographyVariant.HEADLINE]: 'font-medium text-xl text-ink-900',
   [TypographyVariant.SUBTITLE]: 'font-semibold text-base md:text-lg text-ink-900',
   [TypographyVariant.ACCENT]: 'font-semibold text-sm md:text-base text-ink-800',
   [TypographyVariant.BODY]: 'font-normal text-sm md:text-base text-ink-700',
@@ -45,6 +48,7 @@ const VARIANT_TAGS: Record<TypographyVariant, TypographyTag> = {
   [TypographyVariant.TITLE]: 'h2',
   [TypographyVariant.EYEBROW]: 'p',
   [TypographyVariant.HEADER]: 'h1',
+  [TypographyVariant.HEADLINE]: 'h1',
   [TypographyVariant.SUBTITLE]: 'h2',
   [TypographyVariant.ACCENT]: 'h3',
   [TypographyVariant.BODY]: 'p',

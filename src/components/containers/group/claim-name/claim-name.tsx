@@ -19,21 +19,33 @@ interface ClaimNameProps {
 /** "¿Quién eres?": el select de nombres libres y la confirmación antes de reclamar. */
 export const ClaimName: React.FC<ClaimNameProps> = ({ slug, freeParticipants }) => {
   const { t } = useTranslation();
-  const { selectedId, selectedParticipant, isConfirming, select, cancel, confirm, isLoading } =
-    useClaimName(slug, freeParticipants);
+  const {
+    sortedParticipants,
+    selectedId,
+    selectedParticipant,
+    isConfirming,
+    select,
+    cancel,
+    confirm,
+    isLoading,
+  } = useClaimName(slug, freeParticipants);
 
   return (
     <section className="flex flex-col gap-3">
-      <Typography variant={TypographyVariant.HEADER} as="h2">
-        {t(TEXT.GROUP.CLAIM.TITLE)}
-      </Typography>
-
       {freeParticipants.length === 0 ? (
-        <Typography variant={TypographyVariant.BODY}>{t(TEXT.GROUP.CLAIM.NONE_FREE)}</Typography>
+        <>
+          <Typography variant={TypographyVariant.HEADER} as="h2">
+            {t(TEXT.GROUP.CLAIM.TITLE)}
+          </Typography>
+          <Typography variant={TypographyVariant.BODY}>{t(TEXT.GROUP.CLAIM.NONE_FREE)}</Typography>
+          <Typography variant={TypographyVariant.BODY}>
+            {t(TEXT.GROUP.CLAIM.NONE_FREE_HINT)}
+          </Typography>
+        </>
       ) : (
         <div className="flex flex-col gap-1.5">
           <label htmlFor={SELECT_ID}>
-            <Typography variant={TypographyVariant.BODY} inline>
+            <Typography variant={TypographyVariant.BODY_SEMIBOLD} inline>
               {t(TEXT.GROUP.CLAIM.SELECT_LABEL)}
             </Typography>
           </label>
@@ -44,7 +56,7 @@ export const ClaimName: React.FC<ClaimNameProps> = ({ slug, freeParticipants }) 
             className={inputBaseClasses}
           >
             <option value="">{t(TEXT.GROUP.CLAIM.SELECT_PLACEHOLDER)}</option>
-            {freeParticipants.map((participant) => (
+            {sortedParticipants.map((participant) => (
               <option key={participant.id} value={participant.id}>
                 {participant.name}
               </option>
@@ -58,6 +70,8 @@ export const ClaimName: React.FC<ClaimNameProps> = ({ slug, freeParticipants }) 
         isOpen={isConfirming}
         title={t(TEXT.GROUP.CLAIM.CONFIRM_TITLE, { name: selectedParticipant?.name })}
         description={t(TEXT.GROUP.CLAIM.CONFIRM_DESCRIPTION)}
+        detail={t(TEXT.GROUP.CLAIM.CONFIRM_DETAIL)}
+        focusConfirm
         confirmLabel={t(TEXT.GROUP.CLAIM.CONFIRM_BUTTON, { name: selectedParticipant?.name })}
         isLoading={isLoading}
         onConfirm={confirm}

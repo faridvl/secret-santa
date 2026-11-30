@@ -37,6 +37,7 @@ export function useWishlistEditor(slug: string, initialWishlist: string) {
     form,
     submit,
     length: wishlist.length,
+    isDirty: form.formState.isDirty,
     isLoading: updateMutation.isPending,
   };
 }

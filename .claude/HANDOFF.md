@@ -23,7 +23,7 @@ tras sortear, cookie malformada, migración 0002 con índices únicos, topes 100
 Parte 1 de 3 de pantallas hecha: portada ("Crear otro grupo", prefijo ₡) y participantes del admin.
 Parte 2 de 3 hecha: aviso de nombres sin reclamar antes de sortear (confirm-dialog), error inline de sorteo
 (DRAW_IMPOSSIBLE/CONFLICT/MIN_PARTICIPANTS, sin toast), pantalla posterior al sorteo sin repeticiones con el link
-colapsado, e `icon.svg` (sin 404 en consola). Falta la parte 3 (`/g/[slug]`) y QA.
+colapsado, e `icon.svg` (sin 404 en consola). Parte 3 de 3 hecha (`/g/[slug]`): modal con foco en confirmar, sin nombres libres con ayuda, "¿Quién eres?", resultado con "Hola, X" y animación pop-in (respeta reduced-motion), lista de deseos con Guardar solo si hay cambios. Falta QA.
 
 ## Qué sigue
 

@@ -168,8 +168,10 @@ export const TEXT = {
       SELECT_PLACEHOLDER: 'group.claim.selectPlaceholder',
       HINT: 'group.claim.hint',
       NONE_FREE: 'group.claim.noneFree',
+      NONE_FREE_HINT: 'group.claim.noneFreeHint',
       CONFIRM_TITLE: 'group.claim.confirmTitle',
       CONFIRM_DESCRIPTION: 'group.claim.confirmDescription',
+      CONFIRM_DETAIL: 'group.claim.confirmDetail',
       CONFIRM_BUTTON: 'group.claim.confirmButton',
     },
     ME: {

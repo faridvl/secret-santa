@@ -38,6 +38,8 @@ interface FormFieldProps {
   /** Teclado virtual correcto en iOS/Android para campos numéricos. */
   inputMode?: React.HTMLAttributes<HTMLInputElement>['inputMode'];
   autoComplete?: React.InputHTMLAttributes<HTMLInputElement>['autoComplete'];
+  /** Etiqueta de la tecla de acción del teclado virtual ("Listo", "Enviar"...). */
+  enterKeyHint?: React.HTMLAttributes<HTMLElement>['enterKeyHint'];
   /** Botón de ícono dentro del campo, a la derecha (posicionado `absolute`, ancho `w-11`). */
   endAdornment?: React.ReactNode;
   /** Texto fijo dentro del campo, a la izquierda (por ejemplo la moneda). */
@@ -60,6 +62,7 @@ export const FormField: React.FC<FormFieldProps> = ({
   children,
   inputMode,
   autoComplete,
+  enterKeyHint,
   endAdornment,
   prefix,
 }) => {
@@ -100,6 +103,7 @@ export const FormField: React.FC<FormFieldProps> = ({
           className={fieldClasses}
           placeholder={placeholder}
           maxLength={maxLength}
+          enterKeyHint={enterKeyHint}
           {...sharedProps}
         />
       );
@@ -112,6 +116,7 @@ export const FormField: React.FC<FormFieldProps> = ({
         maxLength={maxLength}
         inputMode={inputMode}
         autoComplete={autoComplete}
+        enterKeyHint={enterKeyHint}
         {...sharedProps}
       />
     );

@@ -29,11 +29,10 @@ export const MyResult: React.FC<MyResultProps> = ({ slug, group, me }) => {
     return (
       <>
         <GroupSummary group={group} />
-        <Card className="flex flex-col gap-1">
-          <Typography variant={TypographyVariant.HEADER} as="h2">
-            {t(TEXT.GROUP.ME.HELLO, { name: me.name })}
+        <Card>
+          <Typography variant={TypographyVariant.BODY}>
+            {t(TEXT.GROUP.ME.NOT_DRAWN, { name: me.name })}
           </Typography>
-          <Typography variant={TypographyVariant.BODY}>{t(TEXT.GROUP.ME.NOT_DRAWN)}</Typography>
         </Card>
         <WishlistEditor slug={slug} initialWishlist={me.wishlist} />
       </>
@@ -49,7 +48,10 @@ export const MyResult: React.FC<MyResultProps> = ({ slug, group, me }) => {
 
   return (
     <>
-      <section className="flex flex-col items-center gap-2 rounded-card bg-brand p-6 text-center text-white">
+      <Typography variant={TypographyVariant.HEADLINE} className="break-words">
+        {group.name}
+      </Typography>
+      <section className="flex flex-col items-center gap-2 rounded-card bg-brand p-6 text-center text-white motion-safe:animate-pop-in">
         <Gift className="h-8 w-8" aria-hidden />
         <Typography variant={TypographyVariant.EYEBROW} as="p" className="text-white">
           {t(TEXT.GROUP.ME.RESULT_EYEBROW)}

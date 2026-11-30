@@ -7,6 +7,9 @@ import { Typography, TypographyVariant } from '@/components/common/typography/ty
 import { TEXT } from '@/static/texts/i18n';
 import { tailwind } from '@/utils/tailwind-utils';
 
+/** Un hijo con este atributo recibe el foco al abrir; sin él, el navegador elige el primero (la X). */
+const INITIAL_FOCUS_SELECTOR = '[data-initial-focus]';
+
 interface ModalProps {
   isOpen: boolean;
   title: string;
@@ -35,7 +38,10 @@ export const Modal: React.FC<ModalProps> = ({
   useEffect(() => {
     const dialog = dialogRef.current;
     if (!dialog) return;
-    if (isOpen && !dialog.open) dialog.showModal();
+    if (isOpen && !dialog.open) {
+      dialog.showModal();
+      dialog.querySelector<HTMLElement>(INITIAL_FOCUS_SELECTOR)?.focus();
+    }
     if (!isOpen && dialog.open) dialog.close();
   }, [isOpen]);
 
