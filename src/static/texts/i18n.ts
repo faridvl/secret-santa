@@ -31,6 +31,7 @@ export const TEXT = {
     },
     ERRORS: {
       UNEXPECTED: 'common.errors.unexpected',
+      OFFLINE: 'common.errors.offline',
     },
   },
   DRAW: {

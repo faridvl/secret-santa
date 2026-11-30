@@ -32,6 +32,8 @@ export const AppProviders: React.FC<AppProvidersProps> = ({ children }) => {
             refetchOnWindowFocus: false,
             retry: shouldRetryQuery,
           },
+          // Sin red, el modo "online" pausa la mutación en silencio y el botón queda cargando: mejor que falle y avise.
+          mutations: { networkMode: 'always' },
         },
       }),
   );

@@ -13,7 +13,7 @@ export const PageShell: React.FC<PageShellProps> = ({ heading, icon, children })
   <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col gap-4 px-4 pb-10 pt-5">
     <div className="flex items-center gap-2 text-brand">
       {icon}
-      <Typography variant={TypographyVariant.SUBTITLE} as="p" className="text-brand">
+      <Typography variant={TypographyVariant.SUBTITLE} as="p" className="min-w-0 break-words text-brand">
         {heading}
       </Typography>
     </div>
