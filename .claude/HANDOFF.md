@@ -14,23 +14,20 @@ lista de deseos. Diseño completo en `.claude/DESIGN.md`.
 
 ## En qué estamos
 
-Fases 1 (base), 2 (API) y 3 (pantallas) hechas: route handlers, services, repositories, queries y mutations
-de TanStack Query (contrato en `.claude/ENDPOINTS.md`). Services probados con vitest contra PGlite
-(sin HTTP real ni Neon). Pantallas: `/` (crear grupo), `/admin/[token]` y `/g/[slug]`, iguales a `.claude/mockup-pantallas.html`; `npm run dev` usa PGlite local.
+App completa en producción: Vercel + Neon, en `https://secretsanta.fvillacis.com` (CNAME en Cloudflare,
+DNS only). Probado en Neon real: `db.batch`, migraciones y cookie `Secure`. `main` = `develop`; un push a
+`main` publica en producción.
 
-Ronda 1 de correcciones (revisión de seguridad): sorteo hecho (5cacd24) y backend hecho (liberar bloqueado
-tras sortear, cookie malformada, migración 0002 con índices únicos, topes 100/300, logs sin SQL).
-Parte 1 de 3 de pantallas hecha: portada ("Crear otro grupo", prefijo ₡) y participantes del admin.
-Parte 2 de 3 hecha: aviso de nombres sin reclamar antes de sortear (confirm-dialog), error inline de sorteo
-(DRAW_IMPOSSIBLE/CONFLICT/MIN_PARTICIPANTS, sin toast), pantalla posterior al sorteo sin repeticiones con el link
-colapsado, e `icon.svg` (sin 404 en consola). Parte 3 de 3 hecha (`/g/[slug]`): modal con foco en confirmar, sin nombres libres con ayuda, "¿Quién eres?", resultado con "Hola, X" y animación pop-in (respeta reduced-motion), lista de deseos con Guardar solo si hay cambios. QA de pantalla a 375 px pasado: escritura rápida, aviso de pendientes, resultado, deshacer, sorteo imposible, dos pestañas, nombres largos, reduced-motion, sin red (mutaciones con `networkMode: 'always'` y mensaje "No hay conexión"), tope de 100 y consola limpia.
-
-Falta probar con Neon real: `db.batch`, la migración 0002 y la cookie `Secure` en producción.
+Último lote: vista previa al compartir (OG genérica y por grupo, sin ₡ porque la fuente no lo trae), pegar
+una lista de nombres (`POST /admin/{token}/participants/bulk`), confeti al ver a quién le regalas
+(`canvas-confetti`, respeta reduced-motion) y "Mis grupos" en la portada (localStorage del navegador).
+Uso personal: pruebas mínimas (lint, typecheck, vitest), sin build local.
 
 ## Qué sigue
 
-- En GitHub (`faridvl/secret-santa`, público): `develop` tiene la app; `main` solo el commit inicial. Pasar a `main` con un PR cuando se haga el deploy.
-- Fase 4: deploy en Vercel con Neon real (el usuario crea las cuentas).
+- Nada pedido. Ideas sin pedir: link de recuperación para un participante que cambia de navegador tras el
+  sorteo; borrar el grupo de prueba "Prueba técnica (borrar)" en producción.
+- Sin probar en navegador: el confeti, y en "Mis grupos" el botón Quitar y la limpieza por 404.
 
 ## Preguntas abiertas
 
