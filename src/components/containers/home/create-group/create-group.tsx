@@ -12,6 +12,7 @@ import { FormField } from '@/components/common/input/form-field';
 import { PageShell } from '@/components/common/page-shell/page-shell';
 import { Typography, TypographyVariant } from '@/components/common/typography/typography';
 import { ShareGroupLink } from '@/components/containers/groups/share-group-link/share-group-link';
+import { MyGroups } from '@/components/containers/home/my-groups/my-groups';
 import { useCreateGroup } from '@/components/containers/home/create-group/use-create-group';
 import { GROUP_NAME_MAX_LENGTH } from '@/shared/constants/group-limits';
 import { TEXT } from '@/static/texts/i18n';
@@ -88,6 +89,8 @@ export const CreateGroup: React.FC = () => {
           </Button>
         </section>
       )}
+
+      <MyGroups />
     </PageShell>
   );
 };

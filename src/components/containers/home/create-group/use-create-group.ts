@@ -14,6 +14,7 @@ import {
 } from '@/shared/forms/group-form-schemas';
 import { toAbsoluteLink } from '@/shared/navigation/absolute-link';
 import { routesApp } from '@/shared/navigation/routes';
+import { saveMyGroup } from '@/shared/storage/my-groups-storage';
 import type { CreatedGroup } from '@/types/groups/group.types';
 
 const EMPTY_FORM: GroupFormValues = { name: '', budget: '', exchangeDate: '' };
@@ -33,6 +34,7 @@ export function useCreateGroup() {
     const payload = toGroupPayload(values);
     try {
       const created = await createGroupMutation.mutateAsync(payload);
+      saveMyGroup({ token: created.adminToken, slug: created.slug, name: payload.name });
       setCreatedGroup({ ...created, name: payload.name });
     } catch (error) {
       toast.error(getErrorMessage(error, t));

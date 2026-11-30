@@ -83,6 +83,12 @@ export const TEXT = {
       ADMIN_BUTTON: 'home.created.adminButton',
       ANOTHER: 'home.created.another',
     },
+    MY_GROUPS: {
+      TITLE: 'home.myGroups.title',
+      HELP: 'home.myGroups.help',
+      MANAGE: 'home.myGroups.manage',
+      REMOVE: 'home.myGroups.remove',
+    },
   },
   SHARE: {
     LINK_LABEL: 'share.linkLabel',

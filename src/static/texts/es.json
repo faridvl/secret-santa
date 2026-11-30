@@ -82,6 +82,12 @@
       "adminWarning": "Con este link administras el grupo y no lo podemos recuperar. Guárdalo en un lugar seguro.",
       "adminButton": "Ir al panel de administrador",
       "another": "Crear otro grupo"
+    },
+    "myGroups": {
+      "title": "Mis grupos",
+      "help": "Se guardan en este navegador.",
+      "manage": "Administrar",
+      "remove": "Quitar de esta lista"
     }
   },
   "og": {
