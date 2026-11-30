@@ -29,7 +29,7 @@ Falta probar con Neon real: `db.batch`, la migración 0002 y la cookie `Secure` 
 
 ## Qué sigue
 
-- Subir a GitHub (`faridvl/secret-santa`, main y develop) con OK del usuario.
+- En GitHub (`faridvl/secret-santa`, público): `develop` tiene la app; `main` solo el commit inicial. Pasar a `main` con un PR cuando se haga el deploy.
 - Fase 4: deploy en Vercel con Neon real (el usuario crea las cuentas).
 
 ## Preguntas abiertas
