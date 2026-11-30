@@ -2,11 +2,14 @@ import { z } from 'zod';
 import { AppError, ErrorCode } from '@/shared/errors/app-error';
 import { getT } from '@/shared/i18n/server';
 import { TEXT } from '@/static/texts/i18n';
+import {
+  BUDGET_MAX_AMOUNT,
+  GROUP_NAME_MAX_LENGTH,
+  PARTICIPANT_NAME_MAX_LENGTH,
+  WISHLIST_MAX_LENGTH,
+} from '@/shared/constants/group-limits';
 
-export const GROUP_NAME_MAX_LENGTH = 80;
-export const PARTICIPANT_NAME_MAX_LENGTH = 60;
-export const WISHLIST_MAX_LENGTH = 500;
-const BUDGET_MAX_AMOUNT = 100_000_000;
+export { GROUP_NAME_MAX_LENGTH, PARTICIPANT_NAME_MAX_LENGTH, WISHLIST_MAX_LENGTH };
 
 function requiredText(maxLength: number) {
   const t = getT();

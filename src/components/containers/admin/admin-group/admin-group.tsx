@@ -1,0 +1,55 @@
+'use client';
+
+import React from 'react';
+import { useTranslation } from 'react-i18next';
+import { Settings } from 'lucide-react';
+import { PageShell } from '@/components/common/page-shell/page-shell';
+import { PageState, PageStateKind } from '@/components/common/page-state/page-state';
+import { useAdminGroup } from '@/components/containers/admin/admin-group/use-admin-group';
+import { DrawSection } from '@/components/containers/admin/draw-section/draw-section';
+import { ExclusionsSection } from '@/components/containers/admin/exclusions-section/exclusions-section';
+import { GroupHeader } from '@/components/containers/admin/group-header/group-header';
+import { ParticipantsSection } from '@/components/containers/admin/participants-section/participants-section';
+import { ShareGroupLink } from '@/components/containers/groups/share-group-link/share-group-link';
+import { TEXT } from '@/static/texts/i18n';
+
+interface AdminGroupProps {
+  token: string;
+}
+
+export const AdminGroup: React.FC<AdminGroupProps> = ({ token }) => {
+  const { t } = useTranslation();
+  const { group, isLoading, isNotFound, isError, refetch } = useAdminGroup(token);
+
+  const renderContent = () => {
+    if (isLoading) return <PageState kind={PageStateKind.LOADING} />;
+    if (isNotFound) {
+      return (
+        <PageState
+          kind={PageStateKind.NOT_FOUND}
+          title={t(TEXT.ADMIN.NOT_FOUND.TITLE)}
+          description={t(TEXT.ADMIN.NOT_FOUND.DESCRIPTION)}
+        />
+      );
+    }
+    if (isError || !group) {
+      return <PageState kind={PageStateKind.ERROR} onRetry={() => void refetch()} />;
+    }
+
+    return (
+      <>
+        <GroupHeader token={token} group={group} />
+        <ParticipantsSection token={token} group={group} />
+        <ExclusionsSection token={token} group={group} />
+        <ShareGroupLink slug={group.slug} groupName={group.name} />
+        <DrawSection token={token} group={group} />
+      </>
+    );
+  };
+
+  return (
+    <PageShell heading={t(TEXT.ADMIN.TITLE)} icon={<Settings className="h-5 w-5" aria-hidden />}>
+      {renderContent()}
+    </PageShell>
+  );
+};

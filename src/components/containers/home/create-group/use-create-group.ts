@@ -1,0 +1,49 @@
+'use client';
+
+import { useState } from 'react';
+import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { useTranslation } from 'react-i18next';
+import { toast } from 'sonner';
+import { useCreateGroupMutation } from '@/shared/api/mutations/groups/group-mutations';
+import { getErrorMessage } from '@/shared/errors/client-error-message';
+import {
+  buildGroupFormSchema,
+  toGroupPayload,
+  type GroupFormValues,
+} from '@/shared/forms/group-form-schemas';
+import { toAbsoluteLink } from '@/shared/navigation/absolute-link';
+import { routesApp } from '@/shared/navigation/routes';
+import type { CreatedGroup } from '@/types/groups/group.types';
+
+const EMPTY_FORM: GroupFormValues = { name: '', budget: '', exchangeDate: '' };
+
+export function useCreateGroup() {
+  const { t } = useTranslation();
+  const [createdGroup, setCreatedGroup] = useState<(CreatedGroup & { name: string }) | null>(null);
+  const createGroupMutation = useCreateGroupMutation();
+
+  const form = useForm<GroupFormValues>({
+    resolver: zodResolver(buildGroupFormSchema(t)),
+    defaultValues: EMPTY_FORM,
+  });
+
+  const submit = form.handleSubmit(async (values) => {
+    const payload = toGroupPayload(values);
+    try {
+      const created = await createGroupMutation.mutateAsync(payload);
+      setCreatedGroup({ ...created, name: payload.name });
+    } catch (error) {
+      toast.error(getErrorMessage(error, t));
+    }
+  });
+
+  return {
+    form,
+    submit,
+    isLoading: createGroupMutation.isPending,
+    createdGroup,
+    adminPath: createdGroup ? routesApp.admin(createdGroup.adminToken) : null,
+    adminLink: createdGroup ? toAbsoluteLink(routesApp.admin(createdGroup.adminToken)) : null,
+  };
+}

@@ -1,0 +1,42 @@
+'use client';
+
+import { useForm, useWatch } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { useTranslation } from 'react-i18next';
+import { toast } from 'sonner';
+import { useUpdateWishlistMutation } from '@/shared/api/mutations/groups/group-mutations';
+import { getErrorMessage } from '@/shared/errors/client-error-message';
+import {
+  buildWishlistFormSchema,
+  type WishlistFormValues,
+} from '@/shared/forms/group-form-schemas';
+import { TEXT } from '@/static/texts/i18n';
+
+export function useWishlistEditor(slug: string, initialWishlist: string) {
+  const { t } = useTranslation();
+  const updateMutation = useUpdateWishlistMutation(slug);
+
+  const form = useForm<WishlistFormValues>({
+    resolver: zodResolver(buildWishlistFormSchema(t)),
+    defaultValues: { wishlist: initialWishlist },
+  });
+
+  const wishlist = useWatch({ control: form.control, name: 'wishlist' });
+
+  const submit = form.handleSubmit(async (values) => {
+    try {
+      await updateMutation.mutateAsync({ wishlist: values.wishlist });
+      form.reset({ wishlist: values.wishlist });
+      toast.success(t(TEXT.GROUP.ME.WISHLIST_SUCCESS));
+    } catch (error) {
+      toast.error(getErrorMessage(error, t));
+    }
+  });
+
+  return {
+    form,
+    submit,
+    length: wishlist.length,
+    isLoading: updateMutation.isPending,
+  };
+}

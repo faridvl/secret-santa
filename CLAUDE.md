@@ -24,7 +24,7 @@ base en Neon (Postgres) con Drizzle.
 ```bash
 npm run db:up        # Postgres + proxy HTTP de Neon en Docker (antes: skill docker)
 npm run db:migrate   # aplica drizzle/ a la base de DATABASE_URL
-npm run dev          # :3000
+npm run dev          # :3000 (con DATABASE_URL=pglite://./.pglite-data no necesita Docker: migra al arrancar)
 npm run lint
 npm run typecheck    # next typegen + tsc 7
 npm run test         # vitest

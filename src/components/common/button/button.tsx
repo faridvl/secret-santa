@@ -7,6 +7,8 @@ export enum ButtonVariant {
   SECONDARY = 'SECONDARY',
   DANGER = 'DANGER',
   GHOST = 'GHOST',
+  /** Compartir por WhatsApp: verde de apoyo, no el rojo de acción. */
+  WHATSAPP = 'WHATSAPP',
   /** Fila o tarjeta clicable de ancho completo, con contenido alineado a la izquierda. */
   CARD = 'CARD',
   /** Pestaña con subrayado; la activa la marca `Tabs`. */
@@ -20,6 +22,8 @@ const VARIANT_STYLES: Record<ButtonVariant, string> = {
   [ButtonVariant.DANGER]: 'bg-danger text-white hover:bg-danger-600 focus-visible:outline-danger',
   [ButtonVariant.GHOST]:
     'bg-transparent text-ink-600 hover:bg-ink-100 focus-visible:outline-ink-400',
+  [ButtonVariant.WHATSAPP]:
+    'bg-pine-700 text-white hover:bg-pine-900 focus-visible:outline-pine-700',
   [ButtonVariant.CARD]:
     'w-full min-w-0 justify-start gap-3 border border-ink-200 bg-white px-3 text-left font-normal hover:bg-ink-50 focus-visible:outline-brand',
   [ButtonVariant.TAB]:

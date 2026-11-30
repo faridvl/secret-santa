@@ -8,7 +8,7 @@ Estado del proyecto. Se actualiza al cerrar cada fase.
 |---|---|
 | 1. Base: estructura, docs, esquema, sorteo | Completa (2026-11-30), falta aplicar la migración en Docker |
 | 2. API: grupos, participantes, exclusiones, sorteo, reclamo | Completa (2026-11-30), probada con PGlite |
-| 3. Pantallas: portada, admin, participante | Pendiente |
+| 3. Pantallas: portada, admin, participante | Completa (2026-11-30), recorrido real a 375px con PGlite |
 | 4. Deploy: Vercel + Neon | Pendiente |
 
 ## Fase 1

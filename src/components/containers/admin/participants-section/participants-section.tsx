@@ -1,0 +1,147 @@
+'use client';
+
+import React from 'react';
+import { useTranslation } from 'react-i18next';
+import { LockOpen, Plus, X } from 'lucide-react';
+import { Badge, BadgeTone } from '@/components/common/badge/badge';
+import { Button } from '@/components/common/button/button';
+import { Card } from '@/components/common/card/card';
+import { ConfirmDialog } from '@/components/common/confirm-dialog/confirm-dialog';
+import { inputBaseClasses } from '@/components/common/input/form-field';
+import { Typography, TypographyVariant } from '@/components/common/typography/typography';
+import { useParticipantsSection } from '@/components/containers/admin/participants-section/use-participants-section';
+import { PARTICIPANT_NAME_MAX_LENGTH } from '@/shared/constants/group-limits';
+import { TEXT } from '@/static/texts/i18n';
+import { tailwind } from '@/utils/tailwind-utils';
+import type { AdminGroup } from '@/types/groups/group.types';
+
+const ICON_BUTTON_CLASSES =
+  'flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-ink-500 hover:bg-cream-200';
+
+interface ParticipantsSectionProps {
+  token: string;
+  group: AdminGroup;
+}
+
+export const ParticipantsSection: React.FC<ParticipantsSectionProps> = ({ token, group }) => {
+  const { t } = useTranslation();
+  const {
+    form,
+    addParticipant,
+    isAdding,
+    isLocked,
+    participantToRelease,
+    participantToRemove,
+    askRelease,
+    askRemove,
+    cancelRelease,
+    cancelRemove,
+    confirmRelease,
+    confirmRemove,
+    isReleasing,
+    isRemoving,
+  } = useParticipantsSection(token, group);
+  const nameError = form.formState.errors.name?.message;
+
+  return (
+    <Card className="flex flex-col gap-3">
+      <Typography variant={TypographyVariant.SUBTITLE} as="h2">
+        {t(TEXT.ADMIN.PARTICIPANTS.TITLE)}
+      </Typography>
+
+      {group.participants.length === 0 ? (
+        <Typography variant={TypographyVariant.HELPER}>
+          {t(TEXT.ADMIN.PARTICIPANTS.EMPTY)}
+        </Typography>
+      ) : (
+        <ul className="flex flex-col divide-y divide-ink-100">
+          {group.participants.map((participant) => (
+            <li key={participant.id} className="flex items-center gap-2 py-1">
+              <Typography
+                variant={TypographyVariant.BODY}
+                as="span"
+                className="min-w-0 flex-1 truncate"
+              >
+                {participant.name}
+              </Typography>
+              <Badge tone={participant.claimed ? BadgeTone.DONE : BadgeTone.PENDING}>
+                {participant.claimed
+                  ? t(TEXT.ADMIN.PARTICIPANTS.CLAIMED)
+                  : t(TEXT.ADMIN.PARTICIPANTS.PENDING)}
+              </Badge>
+              {participant.claimed && (
+                <button
+                  type="button"
+                  onClick={() => askRelease(participant)}
+                  aria-label={t(TEXT.ADMIN.PARTICIPANTS.RELEASE_ARIA, { name: participant.name })}
+                  className={ICON_BUTTON_CLASSES}
+                >
+                  <LockOpen className="h-5 w-5" aria-hidden />
+                </button>
+              )}
+              {!isLocked && (
+                <button
+                  type="button"
+                  onClick={() => askRemove(participant)}
+                  aria-label={t(TEXT.ADMIN.PARTICIPANTS.REMOVE_ARIA, { name: participant.name })}
+                  className={ICON_BUTTON_CLASSES}
+                >
+                  <X className="h-5 w-5" aria-hidden />
+                </button>
+              )}
+            </li>
+          ))}
+        </ul>
+      )}
+
+      {isLocked ? (
+        <Typography variant={TypographyVariant.HELPER}>
+          {t(TEXT.ADMIN.PARTICIPANTS.LOCKED)}
+        </Typography>
+      ) : (
+        <form onSubmit={addParticipant} noValidate className="flex flex-col gap-1.5">
+          <div className="flex gap-2">
+            <input
+              {...form.register('name')}
+              aria-label={t(TEXT.ADMIN.PARTICIPANTS.ADD_PLACEHOLDER)}
+              aria-invalid={Boolean(nameError)}
+              placeholder={t(TEXT.ADMIN.PARTICIPANTS.ADD_PLACEHOLDER)}
+              maxLength={PARTICIPANT_NAME_MAX_LENGTH}
+              autoComplete="off"
+              className={tailwind(inputBaseClasses, 'min-w-0 flex-1')}
+            />
+            <Button
+              type="submit"
+              isLoading={isAdding}
+              aria-label={t(TEXT.ADMIN.PARTICIPANTS.ADD_ARIA)}
+              icon={<Plus className="h-5 w-5" aria-hidden />}
+              className="w-11 shrink-0 px-0"
+            />
+          </div>
+          {nameError && <Typography variant={TypographyVariant.ERROR}>{nameError}</Typography>}
+        </form>
+      )}
+
+      <ConfirmDialog
+        isOpen={participantToRelease !== null}
+        title={t(TEXT.ADMIN.PARTICIPANTS.RELEASE_TITLE, { name: participantToRelease?.name })}
+        description={t(TEXT.ADMIN.PARTICIPANTS.RELEASE_DESCRIPTION, {
+          name: participantToRelease?.name,
+        })}
+        confirmLabel={t(TEXT.ADMIN.PARTICIPANTS.RELEASE_CONFIRM)}
+        isLoading={isReleasing}
+        onConfirm={confirmRelease}
+        onCancel={cancelRelease}
+      />
+      <ConfirmDialog
+        isOpen={participantToRemove !== null}
+        title={t(TEXT.ADMIN.PARTICIPANTS.REMOVE_TITLE, { name: participantToRemove?.name })}
+        description={t(TEXT.ADMIN.PARTICIPANTS.REMOVE_DESCRIPTION)}
+        confirmLabel={t(TEXT.ADMIN.PARTICIPANTS.REMOVE_CONFIRM)}
+        isLoading={isRemoving}
+        onConfirm={confirmRemove}
+        onCancel={cancelRemove}
+      />
+    </Card>
+  );
+};

@@ -22,6 +22,9 @@ npm-debug.log*
 .env*
 !.env.example
 
+# base local de desarrollo (PGlite)
+/.pglite-data/
+
 # vercel
 .vercel
 

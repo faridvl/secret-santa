@@ -97,3 +97,13 @@ pruebas no dependan del runtime de Next. En la base solo queda el SHA-256 del to
 neon-http no tiene transacciones y usa `db.batch`; PGlite (pruebas) no lo tiene. `runBatch` usa
 `batch` si existe y si no ejecuta en secuencia. El sorteo marca el grupo solo si `drawn_at` es nulo.
 Las pruebas de services corren contra PGlite con las migraciones reales, sin HTTP real ni Neon.
+
+## Base local sin Docker con PGlite (2026-11-30)
+
+Si `DATABASE_URL` empieza con `pglite://<carpeta>`, `getDb()` devuelve una instancia de PGlite
+persistente en esa carpeta (`.pglite-data/`, ignorada en git). Como `getDb()` es síncrono, la
+instancia se abre y migra en `src/instrumentation.ts` y se guarda en `globalThis`
+(`src/db/local-db-registry.ts`, sin importar PGlite para no arrastrarlo al bundle). Con
+`NODE_ENV=production` se lanza error al abrirlo y al pedirlo: nunca puede usarse en Vercel.
+`@electric-sql/pglite` va en `serverExternalPackages`. `npm run db:migrate` con `pglite://` no hace
+nada: las migraciones se aplican al arrancar `dev`.

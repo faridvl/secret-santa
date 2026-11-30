@@ -1,0 +1,22 @@
+import React from 'react';
+import { Typography, TypographyVariant } from '@/components/common/typography/typography';
+
+interface PageShellProps {
+  /** Texto de la franja superior: el nombre de la app o, en el panel, "Administrar grupo". */
+  heading: string;
+  icon: React.ReactNode;
+  children: React.ReactNode;
+}
+
+/** Marco de pantalla móvil: franja de marca arriba y una columna angosta centrada. */
+export const PageShell: React.FC<PageShellProps> = ({ heading, icon, children }) => (
+  <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col gap-4 px-4 pb-10 pt-5">
+    <div className="flex items-center gap-2 text-brand">
+      {icon}
+      <Typography variant={TypographyVariant.SUBTITLE} as="p" className="text-brand">
+        {heading}
+      </Typography>
+    </div>
+    {children}
+  </main>
+);

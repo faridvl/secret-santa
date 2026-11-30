@@ -14,13 +14,12 @@ lista de deseos. Diseño completo en `.claude/DESIGN.md`.
 
 ## En qué estamos
 
-Fase 1 (base) y fase 2 (API) hechas: route handlers, services, repositories, queries y mutations
+Fases 1 (base), 2 (API) y 3 (pantallas) hechas: route handlers, services, repositories, queries y mutations
 de TanStack Query (contrato en `.claude/ENDPOINTS.md`). Services probados con vitest contra PGlite
-(sin HTTP real ni Neon). `/` sigue siendo un placeholder.
+(sin HTTP real ni Neon). Pantallas: `/` (crear grupo), `/admin/[token]` y `/g/[slug]`, iguales a `.claude/mockup-pantallas.html`; `npm run dev` usa PGlite local.
 
 ## Qué sigue
 
-- Fase 3: pantallas (portada, admin, participante).
 - Fase 4: deploy en Vercel con Neon real (el usuario crea las cuentas).
 
 ## Preguntas abiertas

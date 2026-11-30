@@ -1,0 +1,6 @@
+export const GROUP_NAME_MAX_LENGTH = 80;
+export const PARTICIPANT_NAME_MAX_LENGTH = 60;
+export const WISHLIST_MAX_LENGTH = 500;
+export const BUDGET_MAX_AMOUNT = 100_000_000;
+/** Con menos de tres personas el sorteo no tiene combinaciones válidas. */
+export const DRAW_MIN_PARTICIPANTS = 3;

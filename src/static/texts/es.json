@@ -7,7 +7,16 @@
       "loading": "Cargando...",
       "retry": "Reintentar",
       "back": "Volver",
-      "close": "Cerrar"
+      "close": "Cerrar",
+      "copy": "Copiar"
+    },
+    "copy": {
+      "success": "Link copiado",
+      "error": "No pudimos copiar. Selecciónalo y cópialo a mano."
+    },
+    "state": {
+      "loading": "Cargando...",
+      "errorTitle": "No pudimos cargar esto. Inténtalo de nuevo."
     },
     "form": {
       "optional": "(Opcional)"
@@ -50,7 +59,117 @@
     }
   },
   "home": {
-    "title": "Amigo secreto",
-    "subtitle": "Organiza el intercambio de regalos de tu grupo, sin complicaciones."
+    "title": "Organiza tu intercambio",
+    "subtitle": "Crea el grupo, comparte un link y la app hace la rifa.",
+    "metaDescription": "Crea tu amigo secreto, comparte un link y cada quien elige su nombre. La app hace el sorteo.",
+    "form": {
+      "nameLabel": "Nombre del grupo",
+      "namePlaceholder": "Ej. Navidad en familia",
+      "budgetLabel": "Presupuesto",
+      "budgetHint": "En colones, sin puntos ni espacios.",
+      "dateLabel": "Fecha del intercambio",
+      "submit": "Crear grupo"
+    },
+    "created": {
+      "title": "Grupo creado",
+      "adminLabel": "Tu link de administrador: guárdalo",
+      "adminWarning": "Con este link administras el grupo y no lo podemos recuperar. Guárdalo en un lugar seguro.",
+      "adminButton": "Ir al panel de administrador"
+    }
+  },
+  "share": {
+    "linkLabel": "Link para compartir",
+    "copyAria": "Copiar link",
+    "whatsapp": "Compartir por WhatsApp",
+    "whatsappMessage": "Te invito a mi amigo secreto \"{{name}}\". Entra aquí y elige tu nombre: {{link}}"
+  },
+  "admin": {
+    "title": "Administrar grupo",
+    "notFound": {
+      "title": "Link no válido",
+      "description": "Revisa que hayas copiado el link completo. Si lo perdiste, no hay forma de recuperarlo."
+    },
+    "header": {
+      "participants_one": "{{count}} participante",
+      "participants_other": "{{count}} participantes",
+      "edit": "Editar datos del grupo"
+    },
+    "edit": {
+      "title": "Editar grupo",
+      "success": "Cambios guardados"
+    },
+    "participants": {
+      "title": "Participantes",
+      "claimed": "Ya eligió",
+      "pending": "Pendiente",
+      "empty": "Todavía no hay nadie. Agrega al menos 3 nombres para sortear.",
+      "locked": "Con el sorteo hecho no se puede agregar ni quitar gente.",
+      "addPlaceholder": "Agregar nombre",
+      "addAria": "Agregar participante",
+      "releaseAria": "Liberar el nombre de {{name}}",
+      "removeAria": "Quitar a {{name}}",
+      "releaseTitle": "¿Liberar el nombre de {{name}}?",
+      "releaseDescription": "El nombre queda libre para que {{name}} lo elija otra vez, desde este u otro celular.",
+      "releaseConfirm": "Sí, liberar",
+      "releaseSuccess": "Nombre liberado",
+      "removeTitle": "¿Quitar a {{name}}?",
+      "removeDescription": "Se saca del grupo junto con sus exclusiones.",
+      "removeConfirm": "Sí, quitar"
+    },
+    "exclusions": {
+      "title": "No se pueden tocar",
+      "helper": "Parejas que no se van a regalar entre sí.",
+      "empty": "Todavía no hay exclusiones.",
+      "add": "Agregar exclusión",
+      "addTitle": "Nueva exclusión",
+      "firstLabel": "Primera persona",
+      "secondLabel": "Segunda persona",
+      "selectPlaceholder": "Elige a alguien",
+      "submit": "Agregar",
+      "removeAria": "Quitar la exclusión de {{first}} y {{second}}"
+    },
+    "draw": {
+      "button": "Sortear",
+      "hint": "No vas a ver quién le regala a quién.",
+      "minHint": "Necesitas al menos 3 participantes para sortear.",
+      "success": "Sorteo hecho",
+      "doneTitle": "Sorteo hecho",
+      "doneDescription": "Cada persona ya puede ver a quién le toca regalar.",
+      "undo": "Deshacer sorteo",
+      "undoTitle": "¿Deshacer el sorteo?",
+      "undoDescription": "Quien ya vio su resultado lo verá cambiar cuando hagas otro sorteo.",
+      "undoConfirm": "Sí, deshacer",
+      "undoSuccess": "Sorteo deshecho"
+    }
+  },
+  "group": {
+    "notFound": {
+      "title": "Link no válido",
+      "description": "Revisa que el link esté completo o pídele uno nuevo a quien organiza el grupo."
+    },
+    "budget": "Presupuesto",
+    "date": "Intercambio",
+    "claim": {
+      "title": "¿Quién eres?",
+      "selectLabel": "Elige tu nombre",
+      "selectPlaceholder": "Elige tu nombre",
+      "hint": "Solo aparecen los nombres que nadie ha elegido.",
+      "noneFree": "Ya no quedan nombres libres. Si no encuentras el tuyo, pídele a quien organiza que libere tu nombre.",
+      "confirmTitle": "¿Seguro que eres {{name}}?",
+      "confirmDescription": "Después no podrás cambiarlo.",
+      "confirmButton": "Sí, soy {{name}}"
+    },
+    "me": {
+      "hello": "Hola, {{name}}",
+      "notDrawn": "El sorteo aún no se hace. Cuando lo hagan, aquí vas a ver a quién le toca regalarle.",
+      "resultEyebrow": "Te toca regalarle a",
+      "receiverWishlistTitle": "Lo que le gustaría a {{name}}",
+      "receiverWishlistEmpty": "{{name}} todavía no escribió su lista de deseos.",
+      "wishlistTitle": "Tu lista de deseos",
+      "wishlistPlaceholder": "Cuéntale a quien te regala qué te gustaría",
+      "wishlistHint": "Solo quien te regala ve tu lista.",
+      "wishlistCounter": "{{current}}/{{max}}",
+      "wishlistSuccess": "Lista guardada"
+    }
   }
 }
