@@ -149,3 +149,7 @@ Excepción a "ningún hex": `ImageResponse` usa Satori, que no lee CSS ni Tailwi
 ## Resultado oculto hasta abrir el regalo (2026-11-30)
 
 Después del sorteo, quien entra ve un regalo cerrado y el botón "Abrir mi regalo"; el nombre, el presupuesto y la lista de deseos de su amigo secreto salen al abrirlo, con el confeti. Se recuerda por dispositivo (`localStorage`, `ss_revealed_{slug}`), así que la próxima visita lo muestra abierto. Es solo visual: el API sigue mandando `receiver`.
+
+## Imagen del grupo sin emojis y en caché (2026-11-30)
+
+La imagen OG de `/g/{slug}` dibuja el nombre sin emojis (`stripEmoji`) porque Satori descarga cada emoji de un CDN al generarla, y con un nombre lleno de emojis la vista previa de WhatsApp no cargaba. El título del link sí los conserva. La imagen se cachea 10 minutos (`revalidate = 600`). Si el nombre es solo emojis, va la imagen genérica.

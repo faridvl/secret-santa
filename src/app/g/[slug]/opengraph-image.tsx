@@ -5,11 +5,14 @@ import { formatThousands } from '@/shared/format/format-currency';
 import { formatShortDate } from '@/shared/format/format-short-date';
 import { getT } from '@/shared/i18n/server';
 import { loadShareGroup, type ShareGroup } from '@/shared/og/load-share-group';
+import { stripEmoji } from '@/shared/og/strip-emoji';
 import { TEXT } from '@/static/texts/i18n';
 
 export const alt = getT()(TEXT.GENERAL.APP_NAME);
 export const size = OG_IMAGE_SIZE;
 export const contentType = OG_IMAGE_CONTENT_TYPE;
+// Sin caché cada vista previa consulta la base y redibuja; un cambio de nombre tarda hasta 10 min en verse.
+export const revalidate = 600;
 
 const ELLIPSIS = '…';
 const DETAILS_SEPARATOR = ' · ';
@@ -37,7 +40,9 @@ export default async function Image({ params }: { params: Promise<{ slug: string
   const t = getT();
   const group = await loadShareGroup(slug);
 
-  if (group === null) {
+  const name = group === null ? '' : stripEmoji(group.name);
+
+  if (group === null || name === '') {
     return renderOgImage({
       eyebrow: null,
       title: t(TEXT.GENERAL.APP_NAME),
@@ -48,7 +53,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
 
   return renderOgImage({
     eyebrow: t(TEXT.OG.INVITED_TO),
-    title: clampName(group.name),
+    title: clampName(name),
     subtitle: buildDetails(group),
     footer: t(TEXT.GENERAL.APP_NAME),
   });
