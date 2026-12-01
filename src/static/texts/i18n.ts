@@ -61,10 +61,12 @@ export const TEXT = {
       PARTICIPANTS_LIMIT_REACHED: 'groups.errors.participantsLimitReached',
       BULK_NAME_TOO_LONG: 'groups.errors.bulkNameTooLong',
       EXCLUSIONS_LIMIT_REACHED: 'groups.errors.exclusionsLimitReached',
+      WISHLIST_DEADLINE_PASSED: 'groups.errors.wishlistDeadlinePassed',
     },
     VALIDATION: {
       BUDGET_INVALID: 'groups.validation.budgetInvalid',
       DATE_INVALID: 'groups.validation.dateInvalid',
+      DEADLINE_INVALID: 'groups.validation.deadlineInvalid',
     },
   },
   HOME: {
@@ -116,6 +118,19 @@ export const TEXT = {
     EDIT: {
       TITLE: 'admin.edit.title',
       SUCCESS: 'admin.edit.success',
+    },
+    DEADLINE: {
+      TITLE: 'admin.deadline.title',
+      DESCRIPTION: 'admin.deadline.description',
+      LABEL: 'admin.deadline.label',
+      TIME_ZONE: 'admin.deadline.timeZone',
+      CURRENT: 'admin.deadline.current',
+      EXPIRED: 'admin.deadline.expired',
+      NONE: 'admin.deadline.none',
+      REMOVE: 'admin.deadline.remove',
+      SAVED: 'admin.deadline.saved',
+      REMOVED: 'admin.deadline.removed',
+      REQUIRED: 'admin.deadline.required',
     },
     PARTICIPANTS: {
       TITLE: 'admin.participants.title',
@@ -225,6 +240,9 @@ export const TEXT = {
       WISHLIST_SUCCESS: 'group.me.wishlistSuccess',
       WISHLIST_SAVED: 'group.me.wishlistSaved',
       WISHLIST_EDIT: 'group.me.wishlistEdit',
+      WISHLIST_DEADLINE: 'group.me.wishlistDeadline',
+      WISHLIST_CLOSED: 'group.me.wishlistClosed',
+      WISHLIST_CLOSED_EMPTY: 'group.me.wishlistClosedEmpty',
     },
   },
 } as const;

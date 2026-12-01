@@ -22,6 +22,13 @@
       "when": 1796073210656,
       "tag": "0002_group_limits_and_unique",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796097934367,
+      "tag": "0003_groups_wishlist_deadline",
+      "breakpoints": true
     }
   ]
 }

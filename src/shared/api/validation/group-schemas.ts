@@ -51,6 +51,14 @@ export function buildUpdateGroupSchema() {
   });
 }
 
+export function buildWishlistDeadlineSchema() {
+  return z.object({
+    wishlistDeadline: z.iso
+      .datetime({ offset: true, message: getT()(TEXT.GROUPS.VALIDATION.DEADLINE_INVALID) })
+      .nullable(),
+  });
+}
+
 export function buildParticipantSchema() {
   return z.object({ name: requiredText(PARTICIPANT_NAME_MAX_LENGTH) });
 }

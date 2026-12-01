@@ -6,6 +6,7 @@ import {
   PARTICIPANT_NAME_MAX_LENGTH,
   WISHLIST_MAX_LENGTH,
 } from '@/shared/constants/group-limits';
+import { costaRicaInputToIso } from '@/shared/utils/costa-rica-time';
 import { TEXT } from '@/static/texts/i18n';
 
 const DIGITS_ONLY = /^\d+$/;
@@ -40,6 +41,25 @@ export function buildGroupFormSchema(t: TFunction) {
 }
 
 export type GroupFormValues = z.infer<ReturnType<typeof buildGroupFormSchema>>;
+
+export function buildWishlistDeadlineFormSchema(t: TFunction) {
+  return z.object({
+    deadline: z
+      .string()
+      .min(1, t(TEXT.ADMIN.DEADLINE.REQUIRED))
+      .refine((value) => costaRicaInputToIso(value) !== null, {
+        message: t(TEXT.GROUPS.VALIDATION.DEADLINE_INVALID),
+      }),
+  });
+}
+
+export type WishlistDeadlineFormValues = z.infer<
+  ReturnType<typeof buildWishlistDeadlineFormSchema>
+>;
+
+export function toWishlistDeadlinePayload(values: WishlistDeadlineFormValues): string | null {
+  return costaRicaInputToIso(values.deadline);
+}
 
 export function buildParticipantFormSchema(t: TFunction) {
   return z.object({

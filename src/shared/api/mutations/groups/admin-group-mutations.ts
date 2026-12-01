@@ -14,6 +14,7 @@ import type {
   DrawState,
   RecoveryLink,
   UpdateGroupPayload,
+  WishlistDeadlinePayload,
 } from '@/types/groups/group.types';
 
 /** Toda acción del admin cambia lo que ve el grupo y lo que ve el panel: se refrescan ambos. */
@@ -37,6 +38,12 @@ function useAdminChange<TVariables, TResult>(
 export function useUpdateGroupMutation(token: string, slug?: string) {
   return useAdminChange(token, slug, (payload: UpdateGroupPayload) =>
     apiServiceClient.patch<AdminGroup>(API_ENDPOINTS.admin.detail(token), payload),
+  );
+}
+
+export function useUpdateWishlistDeadlineMutation(token: string, slug?: string) {
+  return useAdminChange(token, slug, (payload: WishlistDeadlinePayload) =>
+    apiServiceClient.put<AdminGroup>(API_ENDPOINTS.admin.wishlistDeadline(token), payload),
   );
 }
 

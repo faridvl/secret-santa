@@ -9,6 +9,7 @@ import { useAdminGroup } from '@/components/containers/admin/admin-group/use-adm
 import { DrawSection } from '@/components/containers/admin/draw-section/draw-section';
 import { ExclusionsSection } from '@/components/containers/admin/exclusions-section/exclusions-section';
 import { GroupHeader } from '@/components/containers/admin/group-header/group-header';
+import { WishlistDeadline } from '@/components/containers/admin/wishlist-deadline/wishlist-deadline';
 import { ParticipantsSection } from '@/components/containers/admin/participants-section/participants-section';
 import { ShareGroupLink } from '@/components/containers/groups/share-group-link/share-group-link';
 import { routesApp } from '@/shared/navigation/routes';
@@ -52,6 +53,7 @@ export const AdminGroup: React.FC<AdminGroupProps> = ({ token }) => {
         {!isDrawn && <ExclusionsSection token={token} group={group} />}
         {isDrawn ? (
           <>
+            <WishlistDeadline token={token} group={group} />
             <DrawSection
               token={token}
               group={group}
@@ -62,6 +64,7 @@ export const AdminGroup: React.FC<AdminGroupProps> = ({ token }) => {
         ) : (
           <>
             <ShareGroupLink slug={group.slug} groupName={group.name} />
+            <WishlistDeadline token={token} group={group} />
             <DrawSection
               token={token}
               group={group}

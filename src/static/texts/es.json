@@ -60,11 +60,13 @@
       "sameParticipant": "Elige a dos personas distintas.",
       "participantsLimitReached": "Este grupo llegó al máximo de {{max}} personas.",
       "bulkNameTooLong": "El nombre «{{name}}» pasa de {{max}} caracteres. No se agregó ninguno.",
-      "exclusionsLimitReached": "Este grupo llegó al máximo de {{max}} exclusiones."
+      "exclusionsLimitReached": "Este grupo llegó al máximo de {{max}} exclusiones.",
+      "wishlistDeadlinePassed": "La fecha para editar tu lista ya pasó."
     },
     "validation": {
       "budgetInvalid": "Escribe un monto entero en colones, mayor que cero.",
-      "dateInvalid": "Escribe una fecha válida."
+      "dateInvalid": "Escribe una fecha válida.",
+      "deadlineInvalid": "Escribe una fecha y una hora válidas."
     }
   },
   "home": {
@@ -125,6 +127,19 @@
     "edit": {
       "title": "Editar grupo",
       "success": "Cambios guardados"
+    },
+    "deadline": {
+      "title": "Fecha límite para editar las listas",
+      "description": "Pasada esa hora, nadie puede editar su lista.",
+      "label": "Fecha y hora límite",
+      "timeZone": "Hora de Costa Rica",
+      "current": "Las listas se pueden editar hasta el {{date}}",
+      "expired": "Las listas se cerraron el {{date}}",
+      "none": "Sin fecha límite. Las listas se pueden editar siempre.",
+      "remove": "Quitar fecha límite",
+      "saved": "Fecha límite guardada",
+      "removed": "Fecha límite quitada",
+      "required": "Elige la fecha y la hora."
     },
     "participants": {
       "title": "Participantes",
@@ -228,7 +243,10 @@
       "wishlistCounter": "{{current}}/{{max}}",
       "wishlistSuccess": "Lista guardada",
       "wishlistSaved": "Guardada",
-      "wishlistEdit": "Editar mi lista"
+      "wishlistEdit": "Editar mi lista",
+      "wishlistDeadline": "Puedes editar tu lista hasta el {{date}}",
+      "wishlistClosed": "La fecha para editar tu lista ya pasó.",
+      "wishlistClosedEmpty": "No escribiste ninguna lista."
     }
   }
 }

@@ -55,7 +55,11 @@ export const MyResult: React.FC<MyResultProps> = ({ slug, group, me }) => {
             </Typography>
           </EmptyHint>
         </Card>
-        <WishlistEditor slug={slug} initialWishlist={me.wishlist} />
+        <WishlistEditor
+          slug={slug}
+          initialWishlist={me.wishlist}
+          wishlistDeadline={group.wishlistDeadline}
+        />
       </>
     );
   }
@@ -89,7 +93,11 @@ export const MyResult: React.FC<MyResultProps> = ({ slug, group, me }) => {
             {t(TEXT.GROUP.ME.REVEAL_BUTTON)}
           </Button>
         </section>
-        <WishlistEditor slug={slug} initialWishlist={me.wishlist} />
+        <WishlistEditor
+          slug={slug}
+          initialWishlist={me.wishlist}
+          wishlistDeadline={group.wishlistDeadline}
+        />
       </>
     );
   }
@@ -134,7 +142,11 @@ export const MyResult: React.FC<MyResultProps> = ({ slug, group, me }) => {
         )}
       </Card>
 
-      <WishlistEditor slug={slug} initialWishlist={me.wishlist} />
+      <WishlistEditor
+          slug={slug}
+          initialWishlist={me.wishlist}
+          wishlistDeadline={group.wishlistDeadline}
+        />
     </>
   );
 };

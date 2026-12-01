@@ -17,6 +17,7 @@ export const API_ENDPOINTS = {
       `/admin/${token}/participants/${participantId}/recovery`,
     exclusions: (token: string) => `/admin/${token}/exclusions`,
     exclusion: (token: string, exclusionId: string) => `/admin/${token}/exclusions/${exclusionId}`,
+    wishlistDeadline: (token: string) => `/admin/${token}/wishlist-deadline`,
     draw: (token: string) => `/admin/${token}/draw`,
     undoDraw: (token: string) => `/admin/${token}/undo-draw`,
   },

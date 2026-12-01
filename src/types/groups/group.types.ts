@@ -20,6 +20,8 @@ export interface PublicGroup {
   budgetAmount: number | null;
   /** `YYYY-MM-DD`. */
   exchangeDate: string | null;
+  /** Instante ISO 8601 en UTC; null = sin límite para editar las listas. */
+  wishlistDeadline: string | null;
   isDrawn: boolean;
   freeParticipants: FreeParticipant[];
   me: MyParticipant | null;
@@ -51,8 +53,14 @@ export interface AdminGroup {
   budgetAmount: number | null;
   exchangeDate: string | null;
   drawnAt: string | null;
+  wishlistDeadline: string | null;
   participants: AdminParticipant[];
   exclusions: AdminExclusion[];
+}
+
+export interface WishlistDeadlinePayload {
+  /** ISO 8601 con offset o UTC; null quita el límite. */
+  wishlistDeadline: string | null;
 }
 
 export interface CreatedGroup {

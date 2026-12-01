@@ -96,7 +96,7 @@ describe('llave de recuperación', () => {
     const key = keyOf((await createRecoveryLink(db, adminToken, ana.id)).path);
     const [, , signature] = key.split('.');
     const swapped = `r.${beto.id}.${signature}`;
-    const flipped = `${key.slice(0, -1)}${key.endsWith('A') ? 'B' : 'A'}`;
+    const flipped = `r.${ana.id}.${signature.startsWith('A') ? 'B' : 'A'}${signature.slice(1)}`;
 
     for (const forged of [swapped, flipped]) {
       expect((await getPublicGroup(db, slug, forged)).me).toBeNull();

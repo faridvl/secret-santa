@@ -157,3 +157,11 @@ La imagen OG de `/g/{slug}` dibuja el nombre sin emojis (`stripEmoji`) porque Sa
 ## Recuperar el lugar con una llave firmada (2026-11-30)
 
 Quien pierde su navegador recupera su lugar desde el panel: `POST /admin/{token}/participants/{id}/recovery` devuelve `/g/{slug}/recuperar/{llave}` y esa ruta pone la cookie `ss_{slug}` con la llave. La llave es `r.<id>.<firma>`, con firma = HMAC-SHA256 (base64url) con clave `groups.admin_token_hash` y mensaje `<id>.<claim_token_hash>`: sin esquema ni variable nueva, solo el servidor la fabrica, vale para una sola persona de un solo grupo y muere sola si el nombre se libera o se vuelve a elegir. No invalida el dispositivo original y no escribe en la base. Liberar un nombre sigue permitido solo antes del sorteo. Se descartó un link personal por persona para todos porque el dueño quiere un solo link para el grupo.
+
+## Fecha límite para editar las listas (2026-11-30)
+
+`groups.wishlist_deadline` (timestamptz, nullable) y `PUT /admin/{token}/wishlist-deadline`. Con la fecha vencida, `PUT /groups/{slug}/me/wishlist` responde 409 `WISHLIST_DEADLINE_PASSED` y la lista se sigue viendo; sin fecha todo igual. La fecha se puede poner, mover o quitar en cualquier momento, también con el sorteo hecho y con una hora pasada: es una excepción a "lo sorteado no se modifica" porque solo escribe esa columna, nunca asignaciones, nombres ni listas. El control es del servidor; la pantalla del participante lo refleja y oculta el editor al vencer.
+
+Hora de Costa Rica (`America/Costa_Rica`, UTC-6 sin horario de verano): la base guarda el instante y el formulario del administrador trabaja en hora local de Costa Rica con conversión explícita (`src/shared/utils/costa-rica-time.ts`, sin librerías de fechas). El API viaja en ISO 8601.
+
+Migración `0003_groups_wishlist_deadline` solo aditiva (`ALTER TABLE "groups" ADD COLUMN "wishlist_deadline" timestamp with time zone`). Debe aplicarse en producción antes de publicar el código: el código nuevo selecciona la columna y fallaría sin ella.

@@ -1,0 +1,1 @@
+ALTER TABLE "groups" ADD COLUMN "wishlist_deadline" timestamp with time zone;

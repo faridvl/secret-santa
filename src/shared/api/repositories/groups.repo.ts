@@ -9,6 +9,7 @@ const GROUP_COLUMNS = {
   budgetAmount: groups.budgetAmount,
   exchangeDate: groups.exchangeDate,
   drawnAt: groups.drawnAt,
+  wishlistDeadline: groups.wishlistDeadline,
 };
 
 export type GroupRow = {
@@ -18,6 +19,7 @@ export type GroupRow = {
   budgetAmount: number | null;
   exchangeDate: string | null;
   drawnAt: Date | null;
+  wishlistDeadline: Date | null;
 };
 
 /** Sin fila si el slug ya existía: quien llama genera otro y reintenta. */
@@ -62,6 +64,15 @@ export async function updateGroup(
 ): Promise<void> {
   if (Object.keys(values).length === 0) return;
   await db.update(groups).set(values).where(eq(groups.id, groupId));
+}
+
+/** Solo toca la fecha límite: sirve también con el sorteo hecho. */
+export async function updateGroupWishlistDeadline(
+  db: Database,
+  groupId: string,
+  wishlistDeadline: Date | null,
+): Promise<void> {
+  await db.update(groups).set({ wishlistDeadline }).where(eq(groups.id, groupId));
 }
 
 /**

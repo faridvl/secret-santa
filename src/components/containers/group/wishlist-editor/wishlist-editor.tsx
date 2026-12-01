@@ -17,23 +17,31 @@ import { TEXT } from '@/static/texts/i18n';
 interface WishlistEditorProps {
   slug: string;
   initialWishlist: string;
+  /** Instante ISO; null = sin límite. */
+  wishlistDeadline: string | null;
 }
 
 /** Mi lista de deseos: la ve solo quien me regala. */
-export const WishlistEditor: React.FC<WishlistEditorProps> = ({ slug, initialWishlist }) => {
+export const WishlistEditor: React.FC<WishlistEditorProps> = ({
+  slug,
+  initialWishlist,
+  wishlistDeadline,
+}) => {
   const { t } = useTranslation();
   const {
     form,
     submit,
     savedWishlist,
     isEditing,
+    isClosed,
+    deadlineLabel,
     canCancel,
     startEditing,
     cancelEditing,
     length,
     isDirty,
     isLoading,
-  } = useWishlistEditor(slug, initialWishlist);
+  } = useWishlistEditor(slug, initialWishlist, wishlistDeadline);
 
   return (
     <>
@@ -74,24 +82,38 @@ export const WishlistEditor: React.FC<WishlistEditorProps> = ({ slug, initialWis
               <SectionHeading icon={<Star className="h-5 w-5 shrink-0" aria-hidden />}>
                 {t(TEXT.GROUP.ME.WISHLIST_TITLE)}
               </SectionHeading>
-              <Badge tone={BadgeTone.DONE}>
-                <Check className="mr-1 h-3.5 w-3.5" aria-hidden />
-                {t(TEXT.GROUP.ME.WISHLIST_SAVED)}
-              </Badge>
+              {savedWishlist !== '' && (
+                <Badge tone={BadgeTone.DONE}>
+                  <Check className="mr-1 h-3.5 w-3.5" aria-hidden />
+                  {t(TEXT.GROUP.ME.WISHLIST_SAVED)}
+                </Badge>
+              )}
             </div>
             <Typography variant={TypographyVariant.BODY} className="whitespace-pre-wrap break-words">
-              {savedWishlist}
+              {savedWishlist === '' ? t(TEXT.GROUP.ME.WISHLIST_CLOSED_EMPTY) : savedWishlist}
             </Typography>
-            <Button
-              variant={ButtonVariant.SECONDARY}
-              onClick={startEditing}
-              icon={<Pencil className="h-4 w-4" aria-hidden />}
-            >
-              {t(TEXT.GROUP.ME.WISHLIST_EDIT)}
-            </Button>
+            {!isClosed && (
+              <Button
+                variant={ButtonVariant.SECONDARY}
+                onClick={startEditing}
+                icon={<Pencil className="h-4 w-4" aria-hidden />}
+              >
+                {t(TEXT.GROUP.ME.WISHLIST_EDIT)}
+              </Button>
+            )}
           </div>
         )}
       </Card>
+      {isClosed && (
+        <Typography variant={TypographyVariant.HELPER} className="text-center">
+          {t(TEXT.GROUP.ME.WISHLIST_CLOSED)}
+        </Typography>
+      )}
+      {!isClosed && deadlineLabel !== null && (
+        <Typography variant={TypographyVariant.HELPER} className="text-center">
+          {t(TEXT.GROUP.ME.WISHLIST_DEADLINE, { date: deadlineLabel })}
+        </Typography>
+      )}
       <Typography variant={TypographyVariant.HELPER} className="text-center">
         {t(TEXT.GROUP.ME.WISHLIST_HINT)}
       </Typography>

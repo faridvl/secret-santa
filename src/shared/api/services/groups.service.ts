@@ -12,6 +12,7 @@ import type {
   DrawState,
   PublicGroup,
   UpdateGroupPayload,
+  WishlistDeadlinePayload,
 } from '@/types/groups/group.types';
 import { listExclusions } from '../repositories/exclusions.repo';
 import {
@@ -20,6 +21,7 @@ import {
   insertGroup,
   markGroupDrawnQuery,
   updateGroup,
+  updateGroupWishlistDeadline,
   type GroupRow,
 } from '../repositories/groups.repo';
 import {
@@ -36,6 +38,10 @@ import { requireAdminGroup, requireGroupBySlug, requireNotDrawn } from './group-
 import { resolveClaimHash } from './recovery.service';
 
 const MAX_SLUG_ATTEMPTS = 5;
+
+function toIsoOrNull(value: Date | null): string | null {
+  return value ? value.toISOString() : null;
+}
 
 function toDrawState(group: GroupRow): DrawState {
   return { drawnAt: group.drawnAt ? group.drawnAt.toISOString() : null };
@@ -82,6 +88,7 @@ export async function getPublicGroup(
     name: group.name,
     budgetAmount: group.budgetAmount,
     exchangeDate: group.exchangeDate,
+    wishlistDeadline: toIsoOrNull(group.wishlistDeadline),
     isDrawn: group.drawnAt !== null,
     freeParticipants,
     me: mine ? { id: mine.id, name: mine.name, wishlist: mine.wishlist } : null,
@@ -100,7 +107,8 @@ export async function getAdminGroup(db: Database, token: string): Promise<AdminG
     name: group.name,
     budgetAmount: group.budgetAmount,
     exchangeDate: group.exchangeDate,
-    drawnAt: group.drawnAt ? group.drawnAt.toISOString() : null,
+    drawnAt: toIsoOrNull(group.drawnAt),
+    wishlistDeadline: toIsoOrNull(group.wishlistDeadline),
     participants,
     exclusions,
   };
@@ -117,6 +125,21 @@ export async function updateAdminGroup(
     ...(payload.budgetAmount !== undefined && { budgetAmount: payload.budgetAmount }),
     ...(payload.exchangeDate !== undefined && { exchangeDate: payload.exchangeDate }),
   });
+  return getAdminGroup(db, token);
+}
+
+/** Sin `requireNotDrawn`: la fecha límite se puede mover en cualquier momento, también tras el sorteo. */
+export async function updateWishlistDeadline(
+  db: Database,
+  token: string,
+  payload: WishlistDeadlinePayload,
+): Promise<AdminGroup> {
+  const group = await requireAdminGroup(db, token);
+  await updateGroupWishlistDeadline(
+    db,
+    group.id,
+    payload.wishlistDeadline === null ? null : new Date(payload.wishlistDeadline),
+  );
   return getAdminGroup(db, token);
 }
 

@@ -25,9 +25,12 @@ Uso personal: pruebas mínimas (lint, typecheck, vitest), sin build local.
 
 ## Qué sigue
 
-- Publicado en producción: nieve más ondulada, exclusiones ocultas tras el sorteo, insignia "Sin lista" en
-  el panel y "Recuperar acceso" (el admin copia un link o entra como la persona, sin liberar el nombre;
-  ver `DECISIONS.md`). Sin migraciones ni variables. Falta que el usuario lo use en el grupo real.
+- Rama `feat/mis-grupos-y-fecha-limite` lista y sin subir (falta el OK del usuario): enlace "Mis grupos" en
+  el panel y en cada grupo, y fecha límite para editar las listas (el organizador la pone en cualquier
+  momento, también con el sorteo hecho; hora de Costa Rica; ver `DECISIONS.md`).
+- **Antes de publicar esa rama hay que aplicar `drizzle/0003_groups_wishlist_deadline.sql` en Neon**: el
+  código nuevo lee la columna y sin ella producción falla. Es una columna opcional; no toca datos.
+- Ya publicado: "Recuperar acceso" e insignia "Sin lista". Falta que el usuario lo use en el grupo real.
 - Hay un grupo real ya sorteado en producción: nada puede cambiar asignaciones, nombres elegidos ni listas.
   Todos entran por el link único del grupo; el usuario no quiere links por persona.
 - Pendiente: probar "Copiar link" en Safari/iOS real. Idea sin pedir: borrar el grupo de prueba

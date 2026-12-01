@@ -24,6 +24,8 @@ export enum ErrorCode {
   DUPLICATE_EXCLUSION = 'DUPLICATE_EXCLUSION',
   /** El grupo llegó al máximo de participantes o de exclusiones. */
   GROUP_LIMIT_REACHED = 'GROUP_LIMIT_REACHED',
+  /** Pasó la fecha límite para editar las listas de deseos. */
+  WISHLIST_DEADLINE_PASSED = 'WISHLIST_DEADLINE_PASSED',
 }
 
 export const ERROR_HTTP_STATUS: Record<ErrorCode, HttpStatus> = {
@@ -42,6 +44,7 @@ export const ERROR_HTTP_STATUS: Record<ErrorCode, HttpStatus> = {
   [ErrorCode.DUPLICATE_NAME]: HttpStatus.CONFLICT,
   [ErrorCode.DUPLICATE_EXCLUSION]: HttpStatus.CONFLICT,
   [ErrorCode.GROUP_LIMIT_REACHED]: HttpStatus.CONFLICT,
+  [ErrorCode.WISHLIST_DEADLINE_PASSED]: HttpStatus.CONFLICT,
 };
 
 /** Error de negocio lanzado por services y repositories; el mensaje ya es texto visible. */

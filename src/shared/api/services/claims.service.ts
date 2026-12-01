@@ -69,8 +69,15 @@ export async function updateMyWishlist(
   slug: string,
   claimToken: string | null,
   wishlist: string,
+  now: Date = new Date(),
 ): Promise<{ wishlist: string }> {
   const group = await requireGroupBySlug(db, slug);
+  if (group.wishlistDeadline && now.getTime() >= group.wishlistDeadline.getTime()) {
+    throw new AppError(
+      ErrorCode.WISHLIST_DEADLINE_PASSED,
+      getT()(TEXT.GROUPS.ERRORS.WISHLIST_DEADLINE_PASSED),
+    );
+  }
   const claimHash = claimToken ? await resolveClaimHash(db, group.id, claimToken) : null;
   const updated = claimHash
     ? await updateWishlistByClaimHash(db, group.id, claimHash, wishlist)

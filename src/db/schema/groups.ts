@@ -10,5 +10,7 @@ export const groups = pgTable('groups', {
   exchangeDate: date('exchange_date'),
   /** Null mientras el sorteo no se ha hecho; después el grupo ya no admite cambios. */
   drawnAt: timestamp('drawn_at', { withTimezone: true }),
+  /** Instante límite para editar las listas de deseos; null = sin límite. Aplica también con el sorteo hecho. */
+  wishlistDeadline: timestamp('wishlist_deadline', { withTimezone: true }),
   createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
 });
