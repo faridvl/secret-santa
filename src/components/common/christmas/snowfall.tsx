@@ -14,18 +14,18 @@ interface Snowflake {
 
 /** Valores fijos (no aleatorios) para que el servidor y el cliente pinten lo mismo. */
 const SNOWFLAKES: Snowflake[] = [
-  { left: 4, size: 5, durationSeconds: 16, delaySeconds: 0, swayPx: 26, swaySeconds: 3.5 },
-  { left: 12, size: 3, durationSeconds: 12, delaySeconds: 4, swayPx: 18, swaySeconds: 2.8 },
-  { left: 21, size: 6, durationSeconds: 18, delaySeconds: 9, swayPx: 32, swaySeconds: 4.2 },
-  { left: 30, size: 4, durationSeconds: 14, delaySeconds: 2, swayPx: 22, swaySeconds: 3.2 },
-  { left: 39, size: 3, durationSeconds: 11, delaySeconds: 7, swayPx: 16, swaySeconds: 2.6 },
-  { left: 48, size: 5, durationSeconds: 17, delaySeconds: 11, swayPx: 28, swaySeconds: 3.9 },
-  { left: 57, size: 4, durationSeconds: 13, delaySeconds: 1, swayPx: 20, swaySeconds: 3 },
-  { left: 65, size: 6, durationSeconds: 19, delaySeconds: 6, swayPx: 34, swaySeconds: 4.5 },
-  { left: 73, size: 3, durationSeconds: 12, delaySeconds: 10, swayPx: 18, swaySeconds: 2.9 },
-  { left: 81, size: 5, durationSeconds: 15, delaySeconds: 3, swayPx: 26, swaySeconds: 3.6 },
-  { left: 89, size: 4, durationSeconds: 14, delaySeconds: 8, swayPx: 22, swaySeconds: 3.3 },
-  { left: 96, size: 6, durationSeconds: 18, delaySeconds: 5, swayPx: 30, swaySeconds: 4.1 },
+  { left: 4, size: 5, durationSeconds: 16, delaySeconds: 0, swayPx: 55, swaySeconds: 2.1 },
+  { left: 12, size: 3, durationSeconds: 12, delaySeconds: 4, swayPx: 38, swaySeconds: 1.7 },
+  { left: 21, size: 6, durationSeconds: 18, delaySeconds: 9, swayPx: 67, swaySeconds: 2.5 },
+  { left: 30, size: 4, durationSeconds: 14, delaySeconds: 2, swayPx: 46, swaySeconds: 1.9 },
+  { left: 39, size: 3, durationSeconds: 11, delaySeconds: 7, swayPx: 34, swaySeconds: 1.6 },
+  { left: 48, size: 5, durationSeconds: 17, delaySeconds: 11, swayPx: 59, swaySeconds: 2.3 },
+  { left: 57, size: 4, durationSeconds: 13, delaySeconds: 1, swayPx: 42, swaySeconds: 1.8 },
+  { left: 65, size: 6, durationSeconds: 19, delaySeconds: 6, swayPx: 71, swaySeconds: 2.7 },
+  { left: 73, size: 3, durationSeconds: 12, delaySeconds: 10, swayPx: 38, swaySeconds: 1.7 },
+  { left: 81, size: 5, durationSeconds: 15, delaySeconds: 3, swayPx: 55, swaySeconds: 2.2 },
+  { left: 89, size: 4, durationSeconds: 14, delaySeconds: 8, swayPx: 46, swaySeconds: 2 },
+  { left: 96, size: 6, durationSeconds: 18, delaySeconds: 5, swayPx: 63, swaySeconds: 2.5 },
 ];
 
 /** Nieve suave de fondo: detrás del contenido, sin recibir toques y quieta (oculta) si se pide menos movimiento. */
