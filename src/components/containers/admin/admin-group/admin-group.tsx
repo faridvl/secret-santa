@@ -11,6 +11,7 @@ import { ExclusionsSection } from '@/components/containers/admin/exclusions-sect
 import { GroupHeader } from '@/components/containers/admin/group-header/group-header';
 import { ParticipantsSection } from '@/components/containers/admin/participants-section/participants-section';
 import { ShareGroupLink } from '@/components/containers/groups/share-group-link/share-group-link';
+import { routesApp } from '@/shared/navigation/routes';
 import { TEXT } from '@/static/texts/i18n';
 
 interface AdminGroupProps {
@@ -73,7 +74,11 @@ export const AdminGroup: React.FC<AdminGroupProps> = ({ token }) => {
   };
 
   return (
-    <PageShell heading={t(TEXT.ADMIN.TITLE)} icon={<Bell className="h-5 w-5" aria-hidden />}>
+    <PageShell
+      heading={t(TEXT.ADMIN.TITLE)}
+      icon={<Bell className="h-5 w-5" aria-hidden />}
+      backLink={{ href: routesApp.home, label: t(TEXT.GENERAL.NAV.MY_GROUPS) }}
+    >
       {renderContent()}
     </PageShell>
   );

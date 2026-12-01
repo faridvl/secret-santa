@@ -9,6 +9,7 @@ import { ClaimName } from '@/components/containers/group/claim-name/claim-name';
 import { GroupSummary } from '@/components/containers/group/group-summary/group-summary';
 import { MyResult } from '@/components/containers/group/my-result/my-result';
 import { useGroupView } from '@/components/containers/group/group-view/use-group-view';
+import { routesApp } from '@/shared/navigation/routes';
 import { TEXT } from '@/static/texts/i18n';
 
 interface GroupViewProps {
@@ -49,6 +50,7 @@ export const GroupView: React.FC<GroupViewProps> = ({ slug }) => {
   return (
     <PageShell
       heading={heading}
+      backLink={{ href: routesApp.home, label: t(TEXT.GENERAL.NAV.MY_GROUPS) }}
       icon={
         hasResult ? (
           <Gift className="h-5 w-5" aria-hidden />

@@ -14,6 +14,9 @@
       "success": "Link copiado",
       "error": "No pudimos copiar. Selecciónalo y cópialo a mano."
     },
+    "nav": {
+      "myGroups": "Mis grupos"
+    },
     "state": {
       "loading": "Cargando...",
       "errorTitle": "No pudimos cargar esto. Inténtalo de nuevo."
@@ -88,6 +91,7 @@
       "title": "Mis grupos",
       "help": "Se guardan en este navegador.",
       "manage": "Administrar",
+      "view": "Ver grupo",
       "remove": "Quitar de esta lista"
     }
   },

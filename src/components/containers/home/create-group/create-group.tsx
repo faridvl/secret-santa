@@ -37,6 +37,8 @@ export const CreateGroup: React.FC = () => {
         <ChristmasTree />
       </div>
 
+      {!createdGroup && <MyGroups />}
+
       {!createdGroup && (
         <FormProvider {...form}>
           <form onSubmit={submit} noValidate className="flex flex-col gap-4">
@@ -98,7 +100,7 @@ export const CreateGroup: React.FC = () => {
         </section>
       )}
 
-      <MyGroups />
+      {createdGroup && <MyGroups />}
     </PageShell>
   );
 };

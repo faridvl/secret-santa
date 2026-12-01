@@ -14,6 +14,9 @@ export const TEXT = {
       SUCCESS: 'common.copy.success',
       ERROR: 'common.copy.error',
     },
+    NAV: {
+      MY_GROUPS: 'common.nav.myGroups',
+    },
     STATE: {
       LOADING: 'common.state.loading',
       ERROR_TITLE: 'common.state.errorTitle',
@@ -88,6 +91,7 @@ export const TEXT = {
       TITLE: 'home.myGroups.title',
       HELP: 'home.myGroups.help',
       MANAGE: 'home.myGroups.manage',
+      VIEW: 'home.myGroups.view',
       REMOVE: 'home.myGroups.remove',
     },
   },

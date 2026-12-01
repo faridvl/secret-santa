@@ -2,7 +2,7 @@
 
 import { useCallback, useMemo, useSyncExternalStore } from 'react';
 import {
-  forgetMyGroup,
+  forgetMyGroupBySlug,
   MY_GROUPS_CHANGE_EVENT,
   MY_GROUPS_STORAGE_KEY,
   parseSavedGroups,
@@ -27,7 +27,7 @@ export function useMyGroups() {
   // El snapshot es el texto crudo (un valor estable); la lista se deriva de él.
   const raw = useSyncExternalStore(subscribe, readMyGroupsRaw, getServerSnapshot);
   const groups = useMemo(() => parseSavedGroups(raw), [raw]);
-  const remove = useCallback((token: string) => forgetMyGroup(token), []);
+  const remove = useCallback((slug: string) => forgetMyGroupBySlug(slug), []);
 
   return { groups, remove };
 }

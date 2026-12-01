@@ -36,6 +36,18 @@ describe('my-groups-storage', () => {
     expect(result[0]).toEqual({ token: 'b', slug: 's', name: 'Nuevo', savedAt: 9 });
   });
 
+  it('guarda un grupo de participante sin token y no duplica por slug', () => {
+    const result = upsertSavedGroup([build('a')], { slug: 'slug-a', name: 'Otro' }, 5);
+    expect(result).toEqual([{ token: 'a', slug: 'slug-a', name: 'Otro', savedAt: 5 }]);
+    const fresh = upsertSavedGroup([], { slug: 'x', name: 'X' }, 5);
+    expect(fresh[0].token).toBeNull();
+  });
+
+  it('acepta entradas guardadas sin token', () => {
+    const raw = JSON.stringify([{ token: null, slug: 's', name: 'N', savedAt: 1 }]);
+    expect(parseSavedGroups(raw)).toHaveLength(1);
+  });
+
   it('respeta el tope', () => {
     const many = Array.from({ length: MY_GROUPS_MAX }, (_, index) => build(`t${index}`));
     const result = upsertSavedGroup(many, { token: 'nuevo', slug: 's', name: 'N' }, 2);

@@ -29,17 +29,23 @@ export const MyGroups: React.FC = () => {
       <ul className="flex flex-col gap-3">
         {groups.map((group) => (
           <li
-            key={group.token}
+            key={group.slug}
             className="flex flex-col gap-2 border-t border-ink-100 pt-3 first:border-t-0 first:pt-0"
           >
             <Typography variant={TypographyVariant.BODY_SEMIBOLD} className="break-words">
               {group.name}
             </Typography>
             <div className="flex flex-wrap gap-2">
-              <ButtonLink href={routesApp.admin(group.token)} variant={ButtonVariant.SECONDARY}>
-                {t(TEXT.HOME.MY_GROUPS.MANAGE)}
-              </ButtonLink>
-              <Button variant={ButtonVariant.GHOST} onClick={() => remove(group.token)}>
+              {group.token ? (
+                <ButtonLink href={routesApp.admin(group.token)} variant={ButtonVariant.SECONDARY}>
+                  {t(TEXT.HOME.MY_GROUPS.MANAGE)}
+                </ButtonLink>
+              ) : (
+                <ButtonLink href={routesApp.group(group.slug)} variant={ButtonVariant.SECONDARY}>
+                  {t(TEXT.HOME.MY_GROUPS.VIEW)}
+                </ButtonLink>
+              )}
+              <Button variant={ButtonVariant.GHOST} onClick={() => remove(group.slug)}>
                 {t(TEXT.HOME.MY_GROUPS.REMOVE)}
               </Button>
             </div>
