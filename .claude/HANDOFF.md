@@ -25,8 +25,13 @@ Uso personal: pruebas mínimas (lint, typecheck, vitest), sin build local.
 
 ## Qué sigue
 
-- Nada pedido. Ideas sin pedir: link de recuperación para un participante que cambia de navegador tras el
-  sorteo; borrar el grupo de prueba "Prueba técnica (borrar)" en producción.
+- Rama `feat/link-personal` lista y sin subir (falta el OK del usuario): nieve más ondulada, exclusiones
+  ocultas tras el sorteo, insignia "Sin lista" en el panel y "Recuperar acceso" (el admin copia un link o
+  entra como la persona, sin liberar el nombre; ver `DECISIONS.md`). No lleva migraciones ni variables.
+- Hay un grupo real ya sorteado en producción: nada puede cambiar asignaciones, nombres elegidos ni listas.
+  Todos entran por el link único del grupo; el usuario no quiere links por persona.
+- Pendiente: probar "Copiar link" en Safari/iOS real. Idea sin pedir: borrar el grupo de prueba
+  "Prueba técnica (borrar)" en producción.
 - Sin probar en navegador: el confeti, y en "Mis grupos" el botón Quitar y la limpieza por 404.
 
 ## Preguntas abiertas

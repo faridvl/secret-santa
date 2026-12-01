@@ -2,7 +2,12 @@ import { and, asc, count, eq, exists, isNull, sql } from 'drizzle-orm';
 import type { Database } from '@/db/client';
 import { groups, participants } from '@/db/schema';
 
-export type AdminParticipantRow = { id: string; name: string; claimed: boolean };
+export type AdminParticipantRow = {
+  id: string;
+  name: string;
+  claimed: boolean;
+  hasWishlist: boolean;
+};
 export type MyParticipantRow = {
   id: string;
   name: string;
@@ -19,11 +24,16 @@ export async function listParticipantsForAdmin(
       id: participants.id,
       name: participants.name,
       claimTokenHash: participants.claimTokenHash,
+      wishlist: participants.wishlist,
     })
     .from(participants)
     .where(eq(participants.groupId, groupId))
     .orderBy(asc(participants.createdAt), asc(participants.name));
-  return rows.map(({ claimTokenHash, ...row }) => ({ ...row, claimed: claimTokenHash !== null }));
+  return rows.map(({ claimTokenHash, wishlist, ...row }) => ({
+    ...row,
+    claimed: claimTokenHash !== null,
+    hasWishlist: wishlist.trim() !== '',
+  }));
 }
 
 export function listFreeParticipants(db: Database, groupId: string) {
@@ -56,6 +66,20 @@ export async function findParticipantByClaimHash(
     })
     .from(participants)
     .where(and(eq(participants.groupId, groupId), eq(participants.claimTokenHash, claimTokenHash)));
+  return row;
+}
+
+/** Lo que hace falta para firmar o verificar una llave; sin fila si la persona no es del grupo. */
+export async function findRecoveryMaterial(
+  db: Database,
+  groupId: string,
+  participantId: string,
+): Promise<{ adminTokenHash: string; claimTokenHash: string | null } | undefined> {
+  const [row] = await db
+    .select({ adminTokenHash: groups.adminTokenHash, claimTokenHash: participants.claimTokenHash })
+    .from(participants)
+    .innerJoin(groups, eq(groups.id, participants.groupId))
+    .where(and(eq(participants.id, participantId), eq(participants.groupId, groupId)));
   return row;
 }
 

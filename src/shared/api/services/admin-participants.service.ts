@@ -59,7 +59,7 @@ export async function addParticipant(
   if (!inserted) {
     throw new AppError(ErrorCode.DUPLICATE_NAME, getT()(TEXT.GROUPS.ERRORS.DUPLICATE_NAME));
   }
-  return { id: inserted.id, name: inserted.name, claimed: false };
+  return { id: inserted.id, name: inserted.name, claimed: false, hasWishlist: false };
 }
 
 export async function addParticipantsBulk(

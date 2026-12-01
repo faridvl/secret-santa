@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { Plus, TreePine, X } from 'lucide-react';
+import { KeyRound, Plus, TreePine, X } from 'lucide-react';
 import { ChristmasTree } from '@/components/common/christmas/christmas-tree';
 import { EmptyHint } from '@/components/common/christmas/empty-hint';
 import { SectionHeading } from '@/components/common/christmas/section-heading';
@@ -11,9 +11,13 @@ import { Button, ButtonVariant } from '@/components/common/button/button';
 import { Card } from '@/components/common/card/card';
 import { ConfirmDialog } from '@/components/common/confirm-dialog/confirm-dialog';
 import { inputBaseClasses } from '@/components/common/input/form-field';
+import { Modal } from '@/components/common/modal/modal';
 import { Typography, TypographyVariant } from '@/components/common/typography/typography';
 import type { PendingParticipant } from '@/components/containers/admin/participants-section/use-participant-queue';
-import { useParticipantsSection } from '@/components/containers/admin/participants-section/use-participants-section';
+import {
+  RecoveryAction,
+  useParticipantsSection,
+} from '@/components/containers/admin/participants-section/use-participants-section';
 import { PARTICIPANT_NAME_MAX_LENGTH } from '@/shared/constants/group-limits';
 import { TEXT } from '@/static/texts/i18n';
 import { tailwind } from '@/utils/tailwind-utils';
@@ -62,6 +66,12 @@ export const ParticipantsSection: React.FC<ParticipantsSectionProps> = ({
     confirmRemove,
     isReleasing,
     isRemoving,
+    participantToRecover,
+    recoveryAction,
+    askRecover,
+    closeRecovery,
+    copyRecoveryLink,
+    enterAsParticipant,
   } = useParticipantsSection(token, group, enqueueParticipant);
   const nameError = form.formState.errors.name?.message;
 
@@ -81,21 +91,26 @@ export const ParticipantsSection: React.FC<ParticipantsSectionProps> = ({
         <ul className="flex flex-col divide-y divide-ink-100">
           {participants.map((participant) => (
             <li key={participant.id} className="flex items-center gap-2 py-1">
-              <Typography
-                variant={TypographyVariant.BODY}
-                as="span"
-                className="min-w-0 flex-1 truncate"
-              >
-                {participant.name}
-              </Typography>
-              <Badge tone={participant.claimed ? BadgeTone.DONE : BadgeTone.PENDING}>
-                {participant.claimed
-                  ? t(TEXT.ADMIN.PARTICIPANTS.CLAIMED)
-                  : t(TEXT.ADMIN.PARTICIPANTS.PENDING)}
-              </Badge>
-              {!isLocked && (
-                <div className="flex shrink-0 items-center gap-3">
-                  {participant.claimed && (
+              <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-2 gap-y-1">
+                <Typography
+                  variant={TypographyVariant.BODY}
+                  as="span"
+                  className="max-w-full min-w-0 truncate"
+                >
+                  {participant.name}
+                </Typography>
+                <Badge tone={participant.claimed ? BadgeTone.DONE : BadgeTone.PENDING}>
+                  {participant.claimed
+                    ? t(TEXT.ADMIN.PARTICIPANTS.CLAIMED)
+                    : t(TEXT.ADMIN.PARTICIPANTS.PENDING)}
+                </Badge>
+                {participant.claimed && !participant.hasWishlist && (
+                  <Badge tone={BadgeTone.PENDING}>{t(TEXT.ADMIN.PARTICIPANTS.NO_WISHLIST)}</Badge>
+                )}
+              </div>
+              {(participant.claimed || !isLocked) && (
+                <div className="flex shrink-0 items-center gap-1">
+                  {participant.claimed && !isLocked && (
                     <Button
                       variant={ButtonVariant.GHOST}
                       onClick={() => askRelease(participant)}
@@ -107,14 +122,30 @@ export const ParticipantsSection: React.FC<ParticipantsSectionProps> = ({
                       {t(TEXT.ADMIN.PARTICIPANTS.RELEASE)}
                     </Button>
                   )}
-                  <button
-                    type="button"
-                    onClick={() => askRemove(participant)}
-                    aria-label={t(TEXT.ADMIN.PARTICIPANTS.REMOVE_ARIA, { name: participant.name })}
-                    className={ICON_BUTTON_CLASSES}
-                  >
-                    <X className="h-5 w-5" aria-hidden />
-                  </button>
+                  {participant.claimed && (
+                    <button
+                      type="button"
+                      onClick={() => askRecover(participant)}
+                      aria-label={t(TEXT.ADMIN.PARTICIPANTS.RECOVER_ARIA, {
+                        name: participant.name,
+                      })}
+                      className={ICON_BUTTON_CLASSES}
+                    >
+                      <KeyRound className="h-5 w-5" aria-hidden />
+                    </button>
+                  )}
+                  {!isLocked && (
+                    <button
+                      type="button"
+                      onClick={() => askRemove(participant)}
+                      aria-label={t(TEXT.ADMIN.PARTICIPANTS.REMOVE_ARIA, {
+                        name: participant.name,
+                      })}
+                      className={ICON_BUTTON_CLASSES}
+                    >
+                      <X className="h-5 w-5" aria-hidden />
+                    </button>
+                  )}
                 </div>
               )}
             </li>
@@ -215,6 +246,41 @@ export const ParticipantsSection: React.FC<ParticipantsSectionProps> = ({
         onConfirm={confirmRemove}
         onCancel={cancelRemove}
       />
+      <Modal
+        isOpen={participantToRecover !== null}
+        title={t(TEXT.ADMIN.PARTICIPANTS.RECOVER_TITLE, { name: participantToRecover?.name })}
+        onClose={closeRecovery}
+        footer={
+          <>
+            <Button
+              variant={ButtonVariant.GHOST}
+              onClick={closeRecovery}
+              disabled={recoveryAction !== null}
+            >
+              {t(TEXT.GENERAL.BUTTONS.CANCEL)}
+            </Button>
+            <Button
+              variant={ButtonVariant.SECONDARY}
+              onClick={enterAsParticipant}
+              isLoading={recoveryAction === RecoveryAction.ENTER}
+              disabled={recoveryAction !== null}
+            >
+              {t(TEXT.ADMIN.PARTICIPANTS.RECOVER_ENTER, { name: participantToRecover?.name })}
+            </Button>
+            <Button
+              onClick={copyRecoveryLink}
+              isLoading={recoveryAction === RecoveryAction.COPY}
+              disabled={recoveryAction !== null}
+            >
+              {t(TEXT.ADMIN.PARTICIPANTS.RECOVER_COPY, { name: participantToRecover?.name })}
+            </Button>
+          </>
+        }
+      >
+        <Typography variant={TypographyVariant.BODY}>
+          {t(TEXT.ADMIN.PARTICIPANTS.RECOVER_DESCRIPTION, { name: participantToRecover?.name })}
+        </Typography>
+      </Modal>
     </Card>
   );
 };

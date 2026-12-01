@@ -12,6 +12,7 @@ import type {
   AdminGroup,
   AdminParticipant,
   DrawState,
+  RecoveryLink,
   UpdateGroupPayload,
 } from '@/types/groups/group.types';
 
@@ -64,6 +65,14 @@ export function useReleaseParticipantMutation(token: string, slug?: string) {
   return useAdminChange(token, slug, (participantId: string) =>
     apiServiceClient.post<null>(API_ENDPOINTS.admin.releaseParticipant(token, participantId)),
   );
+}
+
+/** No cambia datos del grupo: solo pide el link, así que no refresca nada. */
+export function useRecoveryLinkMutation(token: string) {
+  return useMutation({
+    mutationFn: (participantId: string) =>
+      apiServiceClient.post<RecoveryLink>(API_ENDPOINTS.admin.recoveryLink(token, participantId)),
+  });
 }
 
 export function useAddExclusionMutation(token: string, slug?: string) {

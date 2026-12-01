@@ -12,6 +12,7 @@ import {
   updateWishlistByClaimHash,
 } from '../repositories/participants.repo';
 import { requireGroupBySlug } from './group-access';
+import { resolveClaimHash } from './recovery.service';
 
 export interface ClaimResult {
   participant: MyParticipant;
@@ -34,7 +35,10 @@ export async function claimName(
   const id = parseUuidOrNotFound(participantId, t(TEXT.GROUPS.ERRORS.PARTICIPANT_NOT_FOUND));
 
   if (currentClaimToken) {
-    const already = await findParticipantByClaimHash(db, group.id, hashToken(currentClaimToken));
+    const currentHash = await resolveClaimHash(db, group.id, currentClaimToken);
+    const already = currentHash
+      ? await findParticipantByClaimHash(db, group.id, currentHash)
+      : undefined;
     if (already) {
       throw new AppError(
         ErrorCode.DEVICE_ALREADY_CLAIMED,
@@ -67,8 +71,9 @@ export async function updateMyWishlist(
   wishlist: string,
 ): Promise<{ wishlist: string }> {
   const group = await requireGroupBySlug(db, slug);
-  const updated = claimToken
-    ? await updateWishlistByClaimHash(db, group.id, hashToken(claimToken), wishlist)
+  const claimHash = claimToken ? await resolveClaimHash(db, group.id, claimToken) : null;
+  const updated = claimHash
+    ? await updateWishlistByClaimHash(db, group.id, claimHash, wishlist)
     : false;
   if (!updated) {
     throw new AppError(ErrorCode.UNAUTHORIZED, getT()(TEXT.GROUPS.ERRORS.CLAIM_REQUIRED));

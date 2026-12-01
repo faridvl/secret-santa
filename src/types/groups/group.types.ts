@@ -30,6 +30,12 @@ export interface AdminParticipant {
   id: string;
   name: string;
   claimed: boolean;
+  hasWishlist: boolean;
+}
+
+/** Ruta relativa; el origin se antepone en el navegador. */
+export interface RecoveryLink {
+  path: string;
 }
 
 export interface AdminExclusion {

@@ -153,3 +153,7 @@ Después del sorteo, quien entra ve un regalo cerrado y el botón "Abrir mi rega
 ## Imagen del grupo sin emojis y en caché (2026-11-30)
 
 La imagen OG de `/g/{slug}` dibuja el nombre sin emojis (`stripEmoji`) porque Satori descarga cada emoji de un CDN al generarla, y con un nombre lleno de emojis la vista previa de WhatsApp no cargaba. El título del link sí los conserva. La imagen se cachea 10 minutos (`revalidate = 600`). Si el nombre es solo emojis, va la imagen genérica.
+
+## Recuperar el lugar con una llave firmada (2026-11-30)
+
+Quien pierde su navegador recupera su lugar desde el panel: `POST /admin/{token}/participants/{id}/recovery` devuelve `/g/{slug}/recuperar/{llave}` y esa ruta pone la cookie `ss_{slug}` con la llave. La llave es `r.<id>.<firma>`, con firma = HMAC-SHA256 (base64url) con clave `groups.admin_token_hash` y mensaje `<id>.<claim_token_hash>`: sin esquema ni variable nueva, solo el servidor la fabrica, vale para una sola persona de un solo grupo y muere sola si el nombre se libera o se vuelve a elegir. No invalida el dispositivo original y no escribe en la base. Liberar un nombre sigue permitido solo antes del sorteo. Se descartó un link personal por persona para todos porque el dueño quiere un solo link para el grupo.

@@ -33,6 +33,7 @@ import {
   setReceiverQuery,
 } from '../repositories/participants.repo';
 import { requireAdminGroup, requireGroupBySlug, requireNotDrawn } from './group-access';
+import { resolveClaimHash } from './recovery.service';
 
 const MAX_SLUG_ATTEMPTS = 5;
 
@@ -68,9 +69,8 @@ export async function getPublicGroup(
 ): Promise<PublicGroup> {
   const group = await requireGroupBySlug(db, slug);
   const freeParticipants = await listFreeParticipants(db, group.id);
-  const mine = claimToken
-    ? await findParticipantByClaimHash(db, group.id, hashToken(claimToken))
-    : undefined;
+  const claimHash = claimToken ? await resolveClaimHash(db, group.id, claimToken) : null;
+  const mine = claimHash ? await findParticipantByClaimHash(db, group.id, claimHash) : undefined;
 
   let receiver: PublicGroup['receiver'] = null;
   if (mine?.receiverId && group.drawnAt) {
