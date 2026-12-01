@@ -78,6 +78,7 @@
   --animate-fade-in: fade-in 0.2s ease-out;
   --animate-pop-in: pop-in 0.3s ease-out;
   --animate-snow-fall: snow-fall var(--snow-duration, 14s) linear var(--snow-delay, 0s) infinite;
+  --animate-snow-sway: snow-sway var(--snow-sway-duration, 4s) ease-in-out var(--snow-delay, 0s) infinite alternate;
 
   @keyframes snow-fall {
     0% {
@@ -87,15 +88,21 @@
     10% {
       opacity: 0.9;
     }
-    50% {
-      transform: translate3d(14px, 50dvh, 0);
-    }
     90% {
       opacity: 0.9;
     }
     100% {
-      transform: translate3d(-8px, 105dvh, 0);
+      transform: translate3d(0, 105dvh, 0);
       opacity: 0;
+    }
+  }
+
+  @keyframes snow-sway {
+    0% {
+      transform: translateX(calc(var(--snow-sway, 24px) * -1));
+    }
+    100% {
+      transform: translateX(var(--snow-sway, 24px));
     }
   }
 

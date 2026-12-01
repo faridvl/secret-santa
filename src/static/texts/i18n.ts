@@ -211,6 +211,8 @@ export const TEXT = {
       WISHLIST_HINT: 'group.me.wishlistHint',
       WISHLIST_COUNTER: 'group.me.wishlistCounter',
       WISHLIST_SUCCESS: 'group.me.wishlistSuccess',
+      WISHLIST_SAVED: 'group.me.wishlistSaved',
+      WISHLIST_EDIT: 'group.me.wishlistEdit',
     },
   },
 } as const;
