@@ -47,7 +47,8 @@ export const AdminGroup: React.FC<AdminGroupProps> = ({ token }) => {
           pendingParticipants={participantQueue.pendingParticipants}
           enqueueParticipant={participantQueue.enqueueParticipant}
         />
-        <ExclusionsSection token={token} group={group} />
+        {/* Ya sorteado no se pueden cambiar, y a la vista solo delatan parejas. */}
+        {!isDrawn && <ExclusionsSection token={token} group={group} />}
         {isDrawn ? (
           <>
             <DrawSection
