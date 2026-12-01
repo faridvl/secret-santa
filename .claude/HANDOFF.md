@@ -25,9 +25,9 @@ Uso personal: pruebas mínimas (lint, typecheck, vitest), sin build local.
 
 ## Qué sigue
 
-- Rama `feat/link-personal` lista y sin subir (falta el OK del usuario): nieve más ondulada, exclusiones
-  ocultas tras el sorteo, insignia "Sin lista" en el panel y "Recuperar acceso" (el admin copia un link o
-  entra como la persona, sin liberar el nombre; ver `DECISIONS.md`). No lleva migraciones ni variables.
+- Publicado en producción: nieve más ondulada, exclusiones ocultas tras el sorteo, insignia "Sin lista" en
+  el panel y "Recuperar acceso" (el admin copia un link o entra como la persona, sin liberar el nombre;
+  ver `DECISIONS.md`). Sin migraciones ni variables. Falta que el usuario lo use en el grupo real.
 - Hay un grupo real ya sorteado en producción: nada puede cambiar asignaciones, nombres elegidos ni listas.
   Todos entran por el link único del grupo; el usuario no quiere links por persona.
 - Pendiente: probar "Copiar link" en Safari/iOS real. Idea sin pedir: borrar el grupo de prueba
